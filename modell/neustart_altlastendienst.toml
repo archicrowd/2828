@@ -1,0 +1,22 @@
+# Gedanklicher Neustart und zumutbarer Altlastendienst (modell/neustart_altlastendienst.py, Logbuch v4.107). Prüfrechnung.
+# Auftrag der Initiative (16.12.2026): Allgemeingültigkeit erhöhen; Altlasten vom Grundsystem trennen; zumutbaren Altlastendienst definieren;
+# erdrückt die Last künftige Generationen, verzichten Kreditgeber auf Gewinne (Zins) und Rückzahlungen (Schnitt).
+version = "v4.107"
+grundlage = "Modell E, Baranteil ein Drittel, Variante V2 (Nicht-Arbeit 40 %, Vermögensteuer 1,5 % ab 1 Mio. €), v4.106"
+v2_satz = 40
+v2_vermoegen_pct_bip = 0.24                 # PHF-Wert, anteil_drittel.json
+steuern_e_pct_bip = 33.5                    # Steuern Modell E 2028 (modell_e, v4.104; nach Korrektur 97 rund 33,4)
+
+[dienst]
+# Vorschlag „zumutbar“: höchstens ein Zehntel des Steueraufkommens (wie die Erzählung v3.46: „ein Zehntel für das Alte“) und
+# Tilgung innerhalb einer Frist. Fristen: 2063 (35 Jahre, eine Generation), 2098 (70 Jahre, Beschluss v3.46), 2125 (Modell E).
+anteil_steuern = 0.10
+fristen = [2063, 2098, 2125]
+zinsen = [2.45, 3.0]                        # Fondszins geltend (Mittel Euroraum 2006–2025) und Risikofall
+zins_regel = 2.0                            # Vorschlag: Fondszins höchstens nominales Wachstum (3 %) minus 1 Punkt
+
+[grundsystem_hebel]   # alle Hebel des Grundsystems an der bisher gesetzten Grenze (Arbeit bleibt ein Drittel, Boden 2 %)
+satz = 44                                   # Nicht-Arbeit (v4.106: Obergrenze der Zinsregel)
+label_mehr_pct_bip = 0.62                   # Label +2 Punkte auf allen Stufen, statisch (quote_optimum.deckung; Grenze „höchstens +2“ aus v4.103)
+vermoegen_mehr_phf = 0.22                   # 2 % ab 1 Mio. € gegen 1,5 % ab 1 Mio. € (anteil_drittel.json: 0,46 − 0,24)
+vermoegen_mehr_diw = 0.45                   # dito DIW (0,77 − 0,32)

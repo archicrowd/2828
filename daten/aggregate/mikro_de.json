@@ -10,7 +10,7 @@
   "beihilfe_je_beamter": 4735,
   "selbst_netto_lognormal": {
    "mu": 8.003373913615667,
-   "sigma": 0.7083343959845348,
+   "sigma": 0.7083343959845327,
    "kum_anteile": [
     0.172,
     0.403,
@@ -561,7 +561,7 @@
     0.442,
     2.371
    ],
-   "restfehler_max": 4.028832470929181e-12
+   "restfehler_max": 4.0265329090165505e-12
   },
   "validierung_2025": {
    "bruttolohnsumme": {

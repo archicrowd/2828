@@ -1,0 +1,228 @@
+{
+ "version": "v4.107",
+ "status": "Prüfrechnung",
+ "grundlage": "Modell E, Baranteil ein Drittel, Variante V2 (Nicht-Arbeit 40 %, Vermögensteuer 1,5 % ab 1 Mio. €), v4.106",
+ "grundsystem": {
+  "zuschlag_heute_pct_bip": 5.32,
+  "davon_fonds_pct_bip": 2.99,
+  "davon_an_dividende_pct_bip": 2.38,
+  "anteil_mit_zuschlag_pct": 33.3,
+  "anteil_ohne_altlasten_pct": 21.8,
+  "bar_2028_ohne_altlasten": 214,
+  "anteil_ohne_altlasten_mit_uebergangskosten_pct": 18.9,
+  "mehraufkommen_fuer_ein_drittel_pct_bip": 1.93,
+  "dividende_2028_pct_bip": 9.62,
+  "mit_allen_hebeln": {
+   "PHF": {
+    "mehr_gegen_v2_pct_bip": 0.84,
+    "anteil_tragbar_pct": 28.5,
+    "bar_2028": 280,
+    "drittel_erreicht": 2050,
+    "fortschritt": [
+     [
+      2028,
+      28.5
+     ],
+     [
+      2030,
+      28.5
+     ],
+     [
+      2035,
+      28.5
+     ],
+     [
+      2040,
+      28.5
+     ],
+     [
+      2045,
+      28.5
+     ],
+     [
+      2050,
+      33.5
+     ],
+     [
+      2055,
+      38.5
+     ],
+     [
+      2060,
+      43.5
+     ]
+    ],
+    "bip_2045_pct": 5.79,
+    "ruecklage_min_pct_bip": -0.04
+   },
+   "DIW": {
+    "mehr_gegen_v2_pct_bip": 1.07,
+    "anteil_tragbar_pct": 29.9,
+    "bar_2028": 293,
+    "drittel_erreicht": 2050,
+    "fortschritt": [
+     [
+      2028,
+      29.9
+     ],
+     [
+      2030,
+      29.9
+     ],
+     [
+      2035,
+      29.9
+     ],
+     [
+      2040,
+      29.9
+     ],
+     [
+      2045,
+      29.9
+     ],
+     [
+      2050,
+      34.9
+     ],
+     [
+      2055,
+      39.9
+     ],
+     [
+      2060,
+      44.9
+     ]
+    ],
+    "bip_2045_pct": 5.78,
+    "ruecklage_min_pct_bip": -0.07
+   }
+  }
+ },
+ "altlastendienst": {
+  "staatsschuld_2028_pct_bip": 81.3,
+  "altrenten_ueber_dividende_2028_pct_bip": 8.4,
+  "altrenten_2040": 7.63,
+  "altrenten_2060": 4.17,
+  "deckel_pct_bip": 3.35,
+  "faelle": [
+   {
+    "zins": 2.45,
+    "mit_deckel_unter_60": 2100,
+    "schnitt_fuer_60_bis_2098_pct": 12,
+    "frist": 2063,
+    "beitrag_noetig_pct_bip": 8.49,
+    "spitze_noetig_pct_bip": 80,
+    "mit_deckel_schuld_zur_frist": 160.7,
+    "mit_deckel_getilgt": 2117,
+    "mit_deckel_spitze": 161,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": null,
+    "schnitt_reicht": false
+   },
+   {
+    "zins": 2.45,
+    "mit_deckel_unter_60": 2100,
+    "schnitt_fuer_60_bis_2098_pct": 12,
+    "frist": 2098,
+    "beitrag_noetig_pct_bip": 4.49,
+    "spitze_noetig_pct_bip": 132,
+    "mit_deckel_schuld_zur_frist": 66.2,
+    "mit_deckel_getilgt": 2117,
+    "mit_deckel_spitze": 161,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": null,
+    "schnitt_reicht": false
+   },
+   {
+    "zins": 2.45,
+    "mit_deckel_unter_60": 2100,
+    "schnitt_fuer_60_bis_2098_pct": 12,
+    "frist": 2125,
+    "beitrag_noetig_pct_bip": 2.99,
+    "spitze_noetig_pct_bip": 172,
+    "mit_deckel_schuld_zur_frist": -27.2,
+    "mit_deckel_getilgt": 2117,
+    "mit_deckel_spitze": 161,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": 0,
+    "schnitt_reicht": true
+   },
+   {
+    "zins": 3.0,
+    "mit_deckel_unter_60": 2115,
+    "schnitt_fuer_60_bis_2098_pct": 72,
+    "frist": 2063,
+    "beitrag_noetig_pct_bip": 8.78,
+    "spitze_noetig_pct_bip": 80,
+    "mit_deckel_schuld_zur_frist": 185.4,
+    "mit_deckel_getilgt": 2133,
+    "mit_deckel_spitze": 186,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": null,
+    "schnitt_reicht": false
+   },
+   {
+    "zins": 3.0,
+    "mit_deckel_unter_60": 2115,
+    "schnitt_fuer_60_bis_2098_pct": 72,
+    "frist": 2098,
+    "beitrag_noetig_pct_bip": 5.0,
+    "spitze_noetig_pct_bip": 134,
+    "mit_deckel_schuld_zur_frist": 114.2,
+    "mit_deckel_getilgt": 2133,
+    "mit_deckel_spitze": 186,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": null,
+    "schnitt_reicht": false
+   },
+   {
+    "zins": 3.0,
+    "mit_deckel_unter_60": 2115,
+    "schnitt_fuer_60_bis_2098_pct": 72,
+    "frist": 2125,
+    "beitrag_noetig_pct_bip": 3.6,
+    "spitze_noetig_pct_bip": 177,
+    "mit_deckel_schuld_zur_frist": 23.7,
+    "mit_deckel_getilgt": 2133,
+    "mit_deckel_spitze": 186,
+    "zins_fuer_60_bis_2098_pct": 2.36,
+    "schnitt_staatsschuld_pct": 31,
+    "schnitt_reicht": true
+   }
+  ],
+  "weit": {
+   "beschreibung": "Deckel ein Zehntel umfasst Fondsbeitrag, Altersausgleich R4, Stundung und Übergangskredit",
+   "an_fonds_2028_pct_bip": 3.21,
+   "an_fonds_2045_pct_bip": 2.98,
+   "an_fonds_2060_pct_bip": 3.08,
+   "unter_60": 2106,
+   "getilgt": 2124,
+   "spitze": 172,
+   "schuld_2098": 84.5,
+   "zins_fuer_60_bis_2098_pct": 2.11,
+   "schnitt_fuer_60_bis_2098_pct": 47,
+   "zins_2_0_wachstum_minus_1": {
+    "unter_60": 2097,
+    "getilgt": 2114,
+    "spitze": 156,
+    "schuld_2098": 53.5
+   },
+   "zins_3_0": {
+    "unter_60": 2123,
+    "spitze": 200,
+    "schuld_2098": 136.6,
+    "schnitt_fuer_60_bis_2098_pct": 100
+   }
+  },
+  "anteile_2098_2_45": {
+   "nur_altrenten_pct_bip": 3.6,
+   "nur_staatsschuld_pct_bip": 0.89
+  }
+ },
+ "modell_e_fonds": {
+  "beitrag_pct_bip": 2.99,
+  "schuld_spitze_pct_bip": 172
+ },
+ "hinweis": "Prozent des BIP; Euro je Monat, Kaufkraft 2026, Deutschland. Fondsschuld wie stellschrauben.fonds_c (Zins konstant, Wachstum nominal 3 % zuzüglich Dynamik von Modell E). Der Schnitt trifft nur die Staatsschuld 2028; Altrenten über der Dividende bleiben geschützt. Deckel = ein Zehntel der Steuern von Modell E (Setzung)."
+}

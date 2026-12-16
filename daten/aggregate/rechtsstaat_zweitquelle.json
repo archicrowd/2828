@@ -2,7 +2,7 @@
  "version": "v4.93",
  "status": "Prüfrechnung; zweite, nichtstaatliche Quelle",
  "quelle": "WEF TTDI 2024, Indikator WEF_TTDI_RULELAWIEF (Weltbank Data360)",
- "rohdatei_geprueft": true,
+ "rohdatei_geprueft": false,
  "staaten_mit_beiden_werten": 27,
  "spearman": 0.929,
  "ohne_wjp": {
@@ -88,7 +88,7 @@
  "wgi": {
   "quelle": "Weltbank, Worldwide Governance Indicators, Rule of Law: Estimate (WDI über Data360)",
   "jahr": "2025",
-  "rohdatei_geprueft": true,
+  "rohdatei_geprueft": false,
   "staaten_mit_beiden_werten": 28,
   "spearman": 0.984,
   "ohne_wjp": {

@@ -5925,6 +5925,44 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v4.107 — Neustart: Grundsystem und zumutbarer Altlastendienst getrennt; Beteiligung der Kreditgeber; Ausrichtung an den Nachhaltigkeitszielen
+
+**Art der Änderung: MINOR (neue Prüfrechnung, Überarbeitungsvorschläge), geltende Zahlen unverändert.** 16. Dezember 2026.
+
+**Auftrag der Initiative (16.12.2026):**
+- Allgemeingültigkeit erhöhen; das Altlastenthema ins Abseits stellen.
+- Die Grundverhältnisse nach einem gedanklichen Neustart perfektionieren.
+- Einen zumutbaren Altlastendienst definieren. Erdrückt die Schuldenlast künftige Generationen, verzichten Kreditgeber gegebenenfalls auf Gewinne und Rückzahlungen.
+- Konsequente Ausrichtung an den Nachhaltigkeitszielen; auf zwei Seiten, einfach, logisch, kommunizierbar.
+
+**Rechnung:** `modell/neustart_altlastendienst.py` (+ `.toml`) → `neustart_altlastendienst.json`. Grundlage Modell E, ein Drittel, V2 (v4.106).
+1. **Grundsystem ohne Altlasten:** ohne den Teil des Zuschlags, der über die kleineren Altrenten an die Dividende geht (fonds_entlastung, 2,38 % BIP), ohne R4, Stundung und Übergang. Dazu mit allen Hebeln an ihrer Grenze: Nicht-Arbeit 44 %, Label +2 (+0,62 % BIP statisch, `quote_optimum.deckung`), Vermögensteuer 2 % ab 1 Mio. €.
+2. **Altlastendienst:** Fondspfad wie `stellschrauben.fonds_c` mit festem oder zeitabhängigem Beitrag.
+   - Deckel ein Zehntel der Steuern (3,35 % BIP), im weiten Sinn einschließlich R4, Stundung und Übergangskredit.
+   - Jahr unter 60 % BIP; nötiger Zinsverzicht oder Schnitt der Staatsschuld 2028 für 60 % bis 2098; Fondszins 2,45 / 2,0 / 3,0 %.
+
+**Ergebnis:**
+- **Grundsystem allein:** 21,8 % des Grundbedarfs (214 €). Mit allen Hebeln 28,5 bis 29,9 % (280 bis 293 €); ein Drittel über die Fortschrittsregel zwischen 2045 und 2050. Für ein Drittel ab Start fehlen 0,9 bis 1,1 % BIP.
+  - Näherung: Der Abzug des Zuschlagsanteils ist konstant mit 2,38 % BIP angesetzt; bei kleinerer Dividende wären es 2,17 bis 2,29. Der Anteil liegt deshalb um 0,5 bis 1 Punkt zu niedrig.
+- **Zusammensetzung der Altlast:** 80 % Renten. Für 2098 entfallen 3,6 der nötigen 4,49 % BIP auf die Altrenten über der Dividende und 0,89 auf die Staatsschuld.
+- **Deckel ein Zehntel (weit):**
+  - Bei 2,45 %: unter 60 % im Jahr 2106, Spitze 172 %; für 2098 ist ein Zins von höchstens 2,11 % oder ein Schnitt von 47 % der Staatsschuld nötig.
+  - Bei 2,0 % (Regel Wachstum − 1 Punkt): 2097, Spitze 156 %.
+  - Bei 3,0 %: 2123, Spitze 200 %; ein Schnitt der Staatsschuld allein reicht nicht.
+
+**Vorschläge (Papier, zwei Seiten):**
+- Zwei Ebenen: Grundsystem (allgemeingültig) und Altlastendienst (national, befristet, höchstens ein Zehntel, bis unter 60 % BIP, spätestens 2098).
+- Beteiligung der Kreditgeber in zwei Stufen: Zinsdeckel Wachstum − 1 Punkt, dann Schnitt per Mehrheitsklausel.
+- Jede Regel mit einem UN-Indikator.
+
+**Datenquelle:** Projektrechnungen; UN Statistics Division, SDG-Metadaten 10.4.2 und 17.1.2, Extended Report 2025 Ziel 17 (Websuche 16.12.2026); AEUV Protokoll Nr. 12; ESM-Vertrag Art. 12 Abs. 3.
+
+**Bewegte Zahl:** keine geltende. Neu: Grundsystem ohne Altlasten 21,8 % des Grundbedarfs.
+
+**Wodurch aufgefallen:** Auftrag der Initiative. Befund beim Rechnen: Die Dividende von einem Drittel stützt sich mit 2,4 % BIP auf den Altlastenzuschlag.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6013,7 +6051,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v4.106
+## 7 | Offene Punkte, Stand v4.107
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6053,6 +6091,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R28 | **Bodenabgabe und Zinsregel (v4.105):** Eigentümerquote und Bodenwert nach Einkommen und Region belegen (EVS/Mikrozensus Wohnen, Gutachterausschüsse); Rückflüsse der Stundung; Härtefall für Eigentümer im Erwerbsalter; Kapitalseite der Zinsregel (**v4.106: erledigt**, die frühere Aussage, `stellschrauben.kapital` liefere keine Abstufung, war falsch, Korrektur 99); Grundstücksabgabe von Stand C (0,82 % BIP) gegen den kapitalisierten Wert prüfen (Korrektur 97); CO₂-Kosten in die geltende Haushaltsrechnung (R18) | Haushalte, Dividende, geltender Stand | v4.105 |
 | R29 | **Nicht-Arbeit und Vermögen (v4.106):** Mieteinkünfte aus der Position Einkommen lösen und mit dem Satz für Nicht-Arbeit belasten; Anrechnung der Bodenabgabe auf die Vermögensteuer rechnen; höheren Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation; Ausweichen der Vermögensteuer gegen Literatur (Jakobsen u. a. 2020, Brülhart u. a. 2022) belegen; Bewertung (BVerfG 1995) | oberes Dezil, Dividende | v4.106 |
 | R30 | **Fortschrittsregel mit Vorschau (v4.106):** Anteil nur anheben, wenn die Rücklage in der Zehnjahresvorschau nicht unter null fällt; schnellere Anhebung über 4 % BIP, Überschuss über 6 % BIP an den Fonds | Dividende, Rücklage | v4.106 |
+| R31 | **Neustart (v4.107):** Zuschlagsanteil an der Dividende abhängig vom Anteil statt konstant rechnen; Label +2 mit Ausweichen und Wachstum; Indikatoren 1.3.1, 3.8.1, 10.4.1, 10.4.2, 12.c.1, 17.1.1/17.1.2 aus dem Modell ausweisen; Altlastendienst je Staat (zehn Staaten); rechtliche Prüfung des Zinsdeckels für den Fonds | Grundsystem, Altlastendienst, Länder | v4.107 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 
@@ -6082,6 +6121,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | E22 | **entschieden v4.104 (21.11.2026):** Die Dividende ist ein Paket aus steuerfinanziertem Netz und Baranteil; Baranteil mindestens 100 € je Erwachsenem und je Kind; Kommunikation mit dem Gesamtwert, davon X für das Netz |
 | E23 | **entschieden v4.105 (21.11.2026):** Fester Baranteil 30 % des Grundbedarfs in Modell E; Empfehlungen v4.104 übernommen (Modell E als Arbeitsgrundlage, Zinsregel, Obergrenze der Rücklage, Bodenabgabe durchrechnen). Offen: Spanne der Zinsregel, Obergrenze (Vorschlag 4 % / 6 % BIP), Umlageverbot, Stundung ab 65, Einführung bis 2030 mit Kassenkredit (`projekt/CO2-und-Bodenabgabe-Haushalte-2026-11-21.md`) |
 | E24 | **entschieden v4.106 (21.11.2026), ersetzt den Anteil aus E23:** Baranteil ein Drittel des Grundbedarfs; Boden höchstens 2 %; Mehrbedarf und Zinsregel über eine gleichmäßige Belastung aller Einkommensarten außer Arbeit, Vermögensteuer prüfen; Übergang über den Fonds. Offen: Wahl V1/V2/V3, Spanne der Zinsregel (Vorschlag 40–44 %) (`projekt/Baranteil-ein-Drittel-2026-11-21.md`) |
+| E25 | **offen (v4.107):** (a) Grundsystem ehrlich trennen: Start mit rund 30 % des Grundbedarfs, ein Drittel über die Fortschrittsregel (2045–2050); oder (b) ein Drittel sofort mit offen ausgewiesener Brücke von 0,9 bis 1,1 % BIP aus dem Altlastendienst. Dazu: Deckel ein Zehntel, Ende unter 60 % BIP, spätestens 2098; Zinsdeckel Wachstum − 1 Punkt (`projekt/Neustart-Grundsystem-und-Altlastendienst-2026-12-16.md`) |
 
 ### 7.3 Offen – Prüfungen von außen, Texte, Verwaltung
 
