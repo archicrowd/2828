@@ -1,0 +1,165 @@
+{
+ "version": "v4.108",
+ "status": "Prüfrechnung",
+ "ergebnis": {
+  "rente_je_rentner_de_pct_bip_je_kopf": 52.7,
+  "dividende_je_erwachsenem_pct_bip_je_kopf": 10.5,
+  "politischer_anteil_je_rentner_de": 16.3,
+  "regeln": {
+   "G": {
+    "z_2028": 8.4,
+    "z_2040": 7.63,
+    "z_2060": 4.17,
+    "z_summe_2028_2100": 276.8,
+    "zins_2.45": {
+     "unter_60": 2106,
+     "spitze": 172,
+     "schuld_2098": 84.5,
+     "dienst_noetig_pct_bip": 3.77,
+     "dienst_noetig_anteil_steuern_pct": 11.3
+    },
+    "zins_2.0": {
+     "unter_60": 2097,
+     "spitze": 156,
+     "schuld_2098": 53.5,
+     "dienst_noetig_pct_bip": 3.22,
+     "dienst_noetig_anteil_steuern_pct": 9.6
+    }
+   },
+   "B1 p=0.31": {
+    "z_2028": 5.77,
+    "z_2040": 5.23,
+    "z_2060": 2.85,
+    "z_summe_2028_2100": 189.7,
+    "zins_2.45": {
+     "unter_60": 2086,
+     "spitze": 115,
+     "schuld_2098": 18.8,
+     "dienst_noetig_pct_bip": 2.64,
+     "dienst_noetig_anteil_steuern_pct": 7.9,
+     "rueckgabequote_zumutbar": 1.0
+    },
+    "zins_2.0": {
+     "unter_60": 2079,
+     "spitze": 106,
+     "schuld_2098": 0.3,
+     "dienst_noetig_pct_bip": 2.17,
+     "dienst_noetig_anteil_steuern_pct": 6.5,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   },
+   "B2 p=0.31": {
+    "z_2028": 8.01,
+    "z_2040": 7.28,
+    "z_2060": 3.99,
+    "z_summe_2028_2100": 264.4,
+    "zins_2.45": {
+     "unter_60": 2103,
+     "spitze": 164,
+     "schuld_2098": 75.1,
+     "dienst_noetig_pct_bip": 3.61,
+     "dienst_noetig_anteil_steuern_pct": 10.8,
+     "rueckgabequote_zumutbar": 0.922
+    },
+    "zins_2.0": {
+     "unter_60": 2095,
+     "spitze": 149,
+     "schuld_2098": 45.9,
+     "dienst_noetig_pct_bip": 3.07,
+     "dienst_noetig_anteil_steuern_pct": 9.2,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   },
+   "B1 p=0.25": {
+    "z_2028": 6.45,
+    "z_2040": 5.85,
+    "z_2060": 3.19,
+    "z_summe_2028_2100": 212.2,
+    "zins_2.45": {
+     "unter_60": 2091,
+     "spitze": 129,
+     "schuld_2098": 35.8,
+     "dienst_noetig_pct_bip": 2.93,
+     "dienst_noetig_anteil_steuern_pct": 8.8,
+     "rueckgabequote_zumutbar": 1.0
+    },
+    "zins_2.0": {
+     "unter_60": 2085,
+     "spitze": 118,
+     "schuld_2098": 14.0,
+     "dienst_noetig_pct_bip": 2.44,
+     "dienst_noetig_anteil_steuern_pct": 7.3,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   },
+   "B2 p=0.25": {
+    "z_2028": 8.69,
+    "z_2040": 7.9,
+    "z_2060": 4.32,
+    "z_summe_2028_2100": 286.9,
+    "zins_2.45": {
+     "unter_60": 2108,
+     "spitze": 180,
+     "schuld_2098": 92.1,
+     "dienst_noetig_pct_bip": 3.9,
+     "dienst_noetig_anteil_steuern_pct": 11.7,
+     "rueckgabequote_zumutbar": 0.849
+    },
+    "zins_2.0": {
+     "unter_60": 2098,
+     "spitze": 163,
+     "schuld_2098": 59.7,
+     "dienst_noetig_pct_bip": 3.34,
+     "dienst_noetig_anteil_steuern_pct": 10.0,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   },
+   "B1 p=0.35": {
+    "z_2028": 5.31,
+    "z_2040": 4.82,
+    "z_2060": 2.63,
+    "z_summe_2028_2100": 174.7,
+    "zins_2.45": {
+     "unter_60": 2082,
+     "spitze": 106,
+     "schuld_2098": 7.6,
+     "dienst_noetig_pct_bip": 2.45,
+     "dienst_noetig_anteil_steuern_pct": 7.3,
+     "rueckgabequote_zumutbar": 1.0
+    },
+    "zins_2.0": {
+     "unter_60": 2076,
+     "spitze": 98,
+     "schuld_2098": -8.9,
+     "dienst_noetig_pct_bip": 1.99,
+     "dienst_noetig_anteil_steuern_pct": 5.9,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   },
+   "B2 p=0.35": {
+    "z_2028": 7.56,
+    "z_2040": 6.87,
+    "z_2060": 3.76,
+    "z_summe_2028_2100": 249.4,
+    "zins_2.45": {
+     "unter_60": 2100,
+     "spitze": 153,
+     "schuld_2098": 63.8,
+     "dienst_noetig_pct_bip": 3.42,
+     "dienst_noetig_anteil_steuern_pct": 10.2,
+     "rueckgabequote_zumutbar": 0.979
+    },
+    "zins_2.0": {
+     "unter_60": 2092,
+     "spitze": 140,
+     "schuld_2098": 36.8,
+     "dienst_noetig_pct_bip": 2.89,
+     "dienst_noetig_anteil_steuern_pct": 8.6,
+     "rueckgabequote_zumutbar": 1.0
+    }
+   }
+  }
+ },
+ "deckel_pct_bip": 3.35,
+ "hinweis": "Prozent des BIP (Klub, Mischland), real wie stellschrauben.fonds_c. Politischer Anteil 31 % aus der deutschen gesetzlichen Rente für alle Staaten und Beamtenpensionen übernommen (Annahme). Kosten der Mindestrente im Netz für Rentner, die mit dem Beitragsanspruch unter den Grundbedarf fallen, sind nicht gegengerechnet (R32)."
+}

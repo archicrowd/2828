@@ -99,6 +99,7 @@ STUFEN = [
     ("CO₂ und Bodenabgabe in den Haushalten, fester Anteil 30 % (Prüfrechnung)", ["modell/co2_boden_haushalte.py"]),
     ("Baranteil ein Drittel: Nicht-Arbeit einheitlich, Vermögensteuer, Übergang über den Fonds (Prüfrechnung)", ["modell/anteil_drittel.py"]),
     ("Neustart: Grundsystem ohne Altlasten, zumutbarer Altlastendienst, Kreditgeber (Prüfrechnung)", ["modell/neustart_altlastendienst.py"]),
+    ("Rentner als Kreditgeber: Beitragsanspruch und politische Zusage (Prüfrechnung)", ["modell/rentenanspruch_neustart.py"]),
     ("Gesamtlast Stand C mit Fonds und Pflichtvorsorge", ["modell/gesamtlast33.py"]),
     ("Gemeinsame Aufgaben: Pflichtquote, Kasse und Anrechnung", ["modell/dach_beitrag.py"]),
     ("Gemeindeformel je Kreis (Deutschland), Strukturzuschlag", ["modell/regionen_de.py"]),

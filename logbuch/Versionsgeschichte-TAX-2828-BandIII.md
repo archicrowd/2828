@@ -5963,6 +5963,39 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v4.108 — Rentner als Kreditgeber: Beitragsanspruch und politische Zusage getrennt; zumutbare Rückgabe
+
+**Art der Änderung: MINOR (neue Prüfrechnung, Vorschlag), geltende Zahlen unverändert.** 16. Dezember 2026.
+
+**Auftrag der Initiative (16.12.2026):**
+- Rentner sind gedanklich Kreditgeber.
+- Der Anspruch aus eingezahlter oder eingebrachter Leistung wird von politischen Zuwendungsversprechen getrennt; diese müssen beim Neustart nicht übernommen werden.
+- Eingebrachte Leistung wird konkret erfasst und als zumutbarer Anteil am BIP zurückgegeben; Zumutbarkeit für kommende Generationen.
+
+**Rechnung:** `modell/rentenanspruch_neustart.py` (+ `.toml`) → `rentenanspruch_neustart.json`.
+- Altrenten über der Dividende wie `sozialschutz.z_pfad` (anteilige Verrechnung T1).
+- Regeln: geltend (BS35); B1 nur Beitragsanspruch, Dividende angerechnet; B2 nur Beitragsanspruch, Dividende ersetzt die politische Zusage (ohne Anrechnung).
+- Politischer Anteil p = 31 % (Spanne 25–35 %), für alle Staaten und Beamte.
+- Altlastendienst weit wie v4.107: nötiger Dienst für 60 % bis 2098; mit Deckel ein Zehntel Jahr unter 60 %, Spitze; zumutbare Rückgabequote q.
+
+**Ergebnis (Fondszins 2,45 %):**
+- Geltend: Dienst 3,77 % BIP (11,3 % der Steuern), unter 60 % im Jahr 2106, Spitze 172 %.
+- B1: 2,64 (7,9 %), 2086, Spitze 115 %, q = 100 %.
+- B2: 3,61 (10,8 %), 2103, Spitze 164 %, q = 92 %; mit Zinsregel (2,0 %) 3,07 % BIP, q = 100 %.
+- Die Ersparnis von B1 (1,1 % BIP) entspricht der Lücke des Grundsystems für ein Drittel ab Start (v4.107).
+
+**Datenquelle:**
+- DRV Bund, nicht beitragsgedeckte Leistungen 2023: 124,1 Mrd. € (erweiterte Abgrenzung; über Ihre-Vorsorge und Berliner Zeitung, Sekundärquellen).
+- Ausgaben 2024: 397,4 Mrd. €, Beiträge 305,3 Mrd. € (Ihre-Vorsorge nach DRV).
+- BT-Drs. 20/14454 (2020: 112 Mrd. €). Websuche 16.12.2026.
+
+**Bewegte Zahl:** keine geltende. Neu: nötiger Altlastendienst 3,77 → 2,64 % BIP (B1).
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+- Beim Rechnen zuerst die Dividende ohne die anteilige Verrechnung (T1) angerechnet. Der geltende Fall wich deshalb von v4.107 ab (unter 60 % im Jahr 2095 statt 2106); auf T1 umgestellt, vor der Veröffentlichung, keine Korrektur.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6051,7 +6084,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v4.107
+## 7 | Offene Punkte, Stand v4.108
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6092,6 +6125,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R29 | **Nicht-Arbeit und Vermögen (v4.106):** Mieteinkünfte aus der Position Einkommen lösen und mit dem Satz für Nicht-Arbeit belasten; Anrechnung der Bodenabgabe auf die Vermögensteuer rechnen; höheren Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation; Ausweichen der Vermögensteuer gegen Literatur (Jakobsen u. a. 2020, Brülhart u. a. 2022) belegen; Bewertung (BVerfG 1995) | oberes Dezil, Dividende | v4.106 |
 | R30 | **Fortschrittsregel mit Vorschau (v4.106):** Anteil nur anheben, wenn die Rücklage in der Zehnjahresvorschau nicht unter null fällt; schnellere Anhebung über 4 % BIP, Überschuss über 6 % BIP an den Fonds | Dividende, Rücklage | v4.106 |
 | R31 | **Neustart (v4.107):** Zuschlagsanteil an der Dividende abhängig vom Anteil statt konstant rechnen; Label +2 mit Ausweichen und Wachstum; Indikatoren 1.3.1, 3.8.1, 10.4.1, 10.4.2, 12.c.1, 17.1.1/17.1.2 aus dem Modell ausweisen; Altlastendienst je Staat (zehn Staaten); rechtliche Prüfung des Zinsdeckels für den Fonds | Grundsystem, Altlastendienst, Länder | v4.107 |
+| R32 | **Beitragsanspruch (v4.108):** Mehrkosten der Mindestrente im Netz für Rentner, die nach der Trennung unter den Grundbedarf fallen (Mikrosimulation der Rentner); politischen Anteil je Person aus der Verteilung der Entgeltpunkte nach Art (DRV-Statistik) statt pauschal 31 %; Beamtenversorgung mit Maßstab Nachversicherung rechnen; Übergangsregel für Hinterbliebene, Erwerbsgeminderte, Hochbetagte; juristische Prüfung (Art. 14, Art. 33 Abs. 5 GG) | Rentner, Altlastendienst | v4.108 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 
@@ -6122,6 +6156,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | E23 | **entschieden v4.105 (21.11.2026):** Fester Baranteil 30 % des Grundbedarfs in Modell E; Empfehlungen v4.104 übernommen (Modell E als Arbeitsgrundlage, Zinsregel, Obergrenze der Rücklage, Bodenabgabe durchrechnen). Offen: Spanne der Zinsregel, Obergrenze (Vorschlag 4 % / 6 % BIP), Umlageverbot, Stundung ab 65, Einführung bis 2030 mit Kassenkredit (`projekt/CO2-und-Bodenabgabe-Haushalte-2026-11-21.md`) |
 | E24 | **entschieden v4.106 (21.11.2026), ersetzt den Anteil aus E23:** Baranteil ein Drittel des Grundbedarfs; Boden höchstens 2 %; Mehrbedarf und Zinsregel über eine gleichmäßige Belastung aller Einkommensarten außer Arbeit, Vermögensteuer prüfen; Übergang über den Fonds. Offen: Wahl V1/V2/V3, Spanne der Zinsregel (Vorschlag 40–44 %) (`projekt/Baranteil-ein-Drittel-2026-11-21.md`) |
 | E25 | **offen (v4.107):** (a) Grundsystem ehrlich trennen: Start mit rund 30 % des Grundbedarfs, ein Drittel über die Fortschrittsregel (2045–2050); oder (b) ein Drittel sofort mit offen ausgewiesener Brücke von 0,9 bis 1,1 % BIP aus dem Altlastendienst. Dazu: Deckel ein Zehntel, Ende unter 60 % BIP, spätestens 2098; Zinsdeckel Wachstum − 1 Punkt (`projekt/Neustart-Grundsystem-und-Altlastendienst-2026-12-16.md`) |
+| E26 | **offen (v4.108):** Systematik Beitragsanspruch / politische Zusage; Rückgabe nach B1 (Dividende angerechnet, Dienst 2,64 % BIP) oder B2 (Dividende ersetzt die politische Zusage, Dienst 3,61 % BIP, mit Zinsregel 3,07); Anteilsrente bei bindendem Deckel; Gleichrang von Rentnern und Anleihegläubigern nach dem Zinsverzicht (`projekt/Rentner-als-Kreditgeber-2026-12-16.md`) |
 
 ### 7.3 Offen – Prüfungen von außen, Texte, Verwaltung
 

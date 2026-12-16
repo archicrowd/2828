@@ -1,0 +1,24 @@
+# Rentner als Kreditgeber: Beitragsanspruch und politische Zusage trennen (modell/rentenanspruch_neustart.py, Logbuch v4.108). Prüfrechnung.
+# Auftrag der Initiative (16.12.2026): sauber trennen zwischen dem Anspruch aus eingezahlter bzw. eingebrachter Leistung und politischen
+# Zuwendungsversprechen. Politische Versprechen müssen beim Neustart nicht übernommen werden; eingebrachte Leistung konkret erfassen und als
+# zumutbarer Anteil am BIP zurückgeben; Zumutbarkeit für die kommenden Generationen.
+version = "v4.108"
+
+[gesetzliche_rente_de]
+# Nicht beitragsgedeckte Leistungen der allgemeinen Rentenversicherung 2023, erweiterte Abgrenzung: 124,1 Mrd. € (DRV Bund, Presseseminar
+# Mai 2025, nach Ihre-Vorsorge/DRV und Berliner Zeitung; die Abgrenzung hängt nach DRV von politischen Werturteilen ab). 2020: 112 Mrd. €
+# (BT-Drs. 20/14454 nach DRV Bund). Ausgaben der Rentenversicherung 2024: 397,4 Mrd. €, davon 305,3 Mrd. € aus Beiträgen (rund 77 %).
+nbl_2023_mrd = 124.1
+ausgaben_2024_mrd = 397.4
+beitraege_2024_mrd = 305.3
+# Anteil der politischen Zusagen an den Rentenausgaben: 124,1 / 397,4 = 31 % (Jahre gemischt; Annahme: gleicher Anteil in allen zehn Staaten
+# und für Beamtenpensionen, die in COFOG GF1002 enthalten sind). Spanne für die enge Abgrenzung und Unsicherheit.
+anteil_politisch = 0.31
+spanne = [0.25, 0.35]
+
+[zumutbar]
+deckel_anteil_steuern = 0.10                # wie v4.107
+steuern_pct_bip = 33.5
+ziel_jahr = 2098
+ziel_quote = 60.0
+zinsen = [2.45, 2.0]                        # Fondszins geltend und Zinsregel Wachstum − 1 Punkt (v4.107)
