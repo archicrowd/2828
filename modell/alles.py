@@ -100,6 +100,7 @@ STUFEN = [
     ("Baranteil ein Drittel: Nicht-Arbeit einheitlich, Vermögensteuer, Übergang über den Fonds (Prüfrechnung)", ["modell/anteil_drittel.py"]),
     ("Neustart: Grundsystem ohne Altlasten, zumutbarer Altlastendienst, Kreditgeber (Prüfrechnung)", ["modell/neustart_altlastendienst.py"]),
     ("Rentner als Kreditgeber: Beitragsanspruch und politische Zusage (Prüfrechnung)", ["modell/rentenanspruch_neustart.py"]),
+    ("Herleitung des Zehntels, Mindestrente nach B2 (Prüfrechnung)", ["modell/zehntel_herleitung.py"]),
     ("Gesamtlast Stand C mit Fonds und Pflichtvorsorge", ["modell/gesamtlast33.py"]),
     ("Gemeinsame Aufgaben: Pflichtquote, Kasse und Anrechnung", ["modell/dach_beitrag.py"]),
     ("Gemeindeformel je Kreis (Deutschland), Strukturzuschlag", ["modell/regionen_de.py"]),

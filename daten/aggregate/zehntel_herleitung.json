@@ -1,0 +1,250 @@
+{
+ "version": "v4.109",
+ "status": "Prüfrechnung",
+ "noetiger_anteil": [
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.0,
+   "frist": 2078,
+   "dienst_pct_bip": 5.18,
+   "anteil_steuern_pct": 15.5
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.0,
+   "frist": 2098,
+   "dienst_pct_bip": 3.34,
+   "anteil_steuern_pct": 10.0
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.0,
+   "frist": 2125,
+   "dienst_pct_bip": 1.95,
+   "anteil_steuern_pct": 5.8
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.45,
+   "frist": 2078,
+   "dienst_pct_bip": 5.63,
+   "anteil_steuern_pct": 16.8
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.45,
+   "frist": 2098,
+   "dienst_pct_bip": 3.9,
+   "anteil_steuern_pct": 11.7
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 2.45,
+   "frist": 2125,
+   "dienst_pct_bip": 2.58,
+   "anteil_steuern_pct": 7.7
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 3.0,
+   "frist": 2078,
+   "dienst_pct_bip": 6.19,
+   "anteil_steuern_pct": 18.5
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 3.0,
+   "frist": 2098,
+   "dienst_pct_bip": 4.6,
+   "anteil_steuern_pct": 13.7
+  },
+  {
+   "politischer_anteil": 0.25,
+   "zins": 3.0,
+   "frist": 2125,
+   "dienst_pct_bip": 3.38,
+   "anteil_steuern_pct": 10.1
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.0,
+   "frist": 2078,
+   "dienst_pct_bip": 4.78,
+   "anteil_steuern_pct": 14.3
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.0,
+   "frist": 2098,
+   "dienst_pct_bip": 3.07,
+   "anteil_steuern_pct": 9.2
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.0,
+   "frist": 2125,
+   "dienst_pct_bip": 1.78,
+   "anteil_steuern_pct": 5.3
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.45,
+   "frist": 2078,
+   "dienst_pct_bip": 5.21,
+   "anteil_steuern_pct": 15.6
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.45,
+   "frist": 2098,
+   "dienst_pct_bip": 3.61,
+   "anteil_steuern_pct": 10.8
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 2.45,
+   "frist": 2125,
+   "dienst_pct_bip": 2.39,
+   "anteil_steuern_pct": 7.1
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 3.0,
+   "frist": 2078,
+   "dienst_pct_bip": 5.75,
+   "anteil_steuern_pct": 17.2
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 3.0,
+   "frist": 2098,
+   "dienst_pct_bip": 4.28,
+   "anteil_steuern_pct": 12.8
+  },
+  {
+   "politischer_anteil": 0.31,
+   "zins": 3.0,
+   "frist": 2125,
+   "dienst_pct_bip": 3.16,
+   "anteil_steuern_pct": 9.4
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.0,
+   "frist": 2078,
+   "dienst_pct_bip": 4.5,
+   "anteil_steuern_pct": 13.4
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.0,
+   "frist": 2098,
+   "dienst_pct_bip": 2.89,
+   "anteil_steuern_pct": 8.6
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.0,
+   "frist": 2125,
+   "dienst_pct_bip": 1.67,
+   "anteil_steuern_pct": 5.0
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.45,
+   "frist": 2078,
+   "dienst_pct_bip": 4.93,
+   "anteil_steuern_pct": 14.7
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.45,
+   "frist": 2098,
+   "dienst_pct_bip": 3.42,
+   "anteil_steuern_pct": 10.2
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 2.45,
+   "frist": 2125,
+   "dienst_pct_bip": 2.26,
+   "anteil_steuern_pct": 6.7
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 3.0,
+   "frist": 2078,
+   "dienst_pct_bip": 5.46,
+   "anteil_steuern_pct": 16.3
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 3.0,
+   "frist": 2098,
+   "dienst_pct_bip": 4.07,
+   "anteil_steuern_pct": 12.1
+  },
+  {
+   "politischer_anteil": 0.35,
+   "zins": 3.0,
+   "frist": 2125,
+   "dienst_pct_bip": 3.0,
+   "anteil_steuern_pct": 9.0
+  }
+ ],
+ "barwert_2028_pct_bip": {
+  "staatsschuld": 81.3,
+  "altrenten_b2": 312.1,
+  "uebergang_r4_stundung": 28.7,
+  "summe": 422.1,
+  "rest_2098_60_pct": 94.1,
+  "steuern_70_jahre": 3043.2,
+  "anteil_gleichmaessig_pct": 10.8,
+  "in_jahressteuern": 12.6
+ },
+ "spielraum_unter_zehntel_pct_bip": {
+  "zins_2.0": 0.27,
+  "zins_2.45": -0.27,
+  "zins_3.0": -0.94
+ },
+ "r32": {
+  "aufstockung_geltend_mrd": 2.22,
+  "aufstockung_b2_mrd": 0.94,
+  "mehr_b2_pct_bip": -0.027,
+  "anteil_aufgestockt_geltend_pct": 6.3,
+  "anteil_aufgestockt_b2_pct": 4.2,
+  "mit_mehr_als_heute_geltend_pct": 23.1,
+  "mit_mehr_als_heute_b2_pct": 19.8,
+  "mittel_monat_geltend": -197,
+  "mittel_monat_b2": -312,
+  "hinweis": "Rentnerhaushalte Deutschland, 2028, Kaufkraft 2026, Steuern und Label wie geltend (Stand C); B2: 69 % der Zusage + Dividende 325 € je Person."
+ },
+ "anker": {
+  "stabilitaetsrat_bund_zsq_schwelle_pct": [
+   11.6,
+   10.5,
+   9.4
+  ],
+  "bund_zsq_pct": {
+   "1990": 13.2,
+   "2011": 21.3,
+   "2015": 7.2,
+   "2021": 1.5,
+   "2025": 7.7
+  },
+  "lic_dsf_schuldendienst_zu_einnahmen_pct": [
+   14,
+   18,
+   23
+  ],
+  "londoner_abkommen_1953_export_pct": [
+   3,
+   5
+  ],
+  "bundesmittel_rente_2024_mrd": 116,
+  "steuern_2024_mrd": 1012.663,
+  "rentenreform_dynamisch": 1957,
+  "bundesmittel_rente_anteil_steuern_pct": 11.5
+ },
+ "hinweis": "Prozent des BIP (Mischland); Anteil der Steuern bei 33,5 % BIP. Altlastendienst weit (Fonds, Altersausgleich, Stundung, Übergang)."
+}

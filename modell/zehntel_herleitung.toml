@@ -1,0 +1,25 @@
+# Herleitung des Zehntels für Altaufgaben und Gesamtrechnung zu B2 (modell/zehntel_herleitung.py, Logbuch v4.109). Prüfrechnung.
+# Beschluss der Initiative (17.12.2026): B2 (Dividende ersetzt die politische Zusage, Beitragsanspruch voll obendrauf) ist nachvollziehbar;
+# Grundentscheidung: höchstens 10 % für Altaufgaben. Den Grenzwert nachvollziehbar herleiten, prüfen und untermauern.
+version = "v4.109"
+
+[anker]   # äußere Maßstäbe (Quellen im Papier; Werte wie dort zitiert)
+stabilitaetsrat_bund_zsq_schwelle_pct = [11.6, 10.5, 9.4]    # Schwellenwert Zins-Steuer-Quote des Bundes, Bericht 16.12.2022 (BMF-Monatsbericht 1/2023)
+bund_zsq_pct = { 1990 = 13.2, 2011 = 21.3, 2015 = 7.2, 2021 = 1.5, 2025 = 7.7 }  # bpb (1990–2015), IMK/Böckler 2026 (2021, 2025)
+lic_dsf_schuldendienst_zu_einnahmen_pct = [14, 18, 23]        # IWF/Weltbank LIC-DSF, schwach/mittel/stark (Auslandsschuld, Niedrigeinkommensländer)
+londoner_abkommen_1953_export_pct = [3, 5]                    # Schuldendienst höchstens 3 % (NBER w22557) bzw. 5 % (CADTM, Sekundärquelle) der Exporterlöse
+bundesmittel_rente_2024_mrd = 116                             # IG Metall nach DRV (Sekundärquelle)
+steuern_2024_mrd = 1012.663                                   # D2+D5+D91 (einnahmen_belege.toml)
+rentenreform_dynamisch = 1957                                 # Einführung der dynamischen Umlagerente (eigene Kenntnis, nicht erneut geprüft)
+
+[innen]
+steuern_pct_bip = 33.5
+politischer_anteil = [0.25, 0.31, 0.35]
+fristen = [2078, 2098, 2125]
+zinsen = [2.0, 2.45, 3.0]
+ziel_quote = 60.0
+
+[r32]   # Mindestrente: Aufstockung der Rentnerhaushalte bis zum Grundauskommen (mikro_rentner_de), geltend gegen B2
+dividende_bar_monat = 325          # Modell E, ein Drittel, 2028, Kaufkraft 2026 (anteil_drittel.json)
+politischer_anteil = 0.31
+bip_2028_mrd = 4724.0

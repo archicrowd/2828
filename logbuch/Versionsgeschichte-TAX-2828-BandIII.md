@@ -5996,6 +5996,48 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v4.109 — Beschlüsse B2 und Zehntel; Herleitung des Zehntels; Mindestrente nach B2 (R32); Vorschlag zur Webseite
+
+**Art der Änderung: MINOR (Beschlüsse, neue Prüfrechnung, Vorschlag), geltende Zahlen unverändert.** 17. Dezember 2026.
+
+**Beschlüsse der Initiative (17.12.2026):**
+- E26: Rückgabe nach B2.
+- E27: höchstens 10 % der Steuern für Altaufgaben, mit nachvollziehbarer Herleitung.
+- Auftrag: alles rechnen, Vorschlag zur Überarbeitung der Webseite.
+
+**Rechnung:** `modell/zehntel_herleitung.py` (+ `.toml`) → `zehntel_herleitung.json`.
+- **A:** nötiger fester Anteil der Steuern nach B2 für 60 % BIP zur Frist (2078/2098/2125) × Fondszins (2,0/2,45/3,0) × politischer Anteil (25/31/35 %); Barwert der Altlast 2028.
+- **B:** Spielraum unter dem Zehntel für eine Brücke (E25).
+- **C:** R32, Aufstockung der Rentnerhaushalte bis zum Grundauskommen in `mikro_rentner_de`, geltend (BS35) gegen B2 (69 % der Zusage + Dividende 325 € je Person).
+- **D:** äußere Anker.
+
+**Ergebnis:**
+- Barwert der Altlast 422 % BIP (Staatsschuld 81, Altrenten B2 312, Übergang 29) = 12,6 Jahressteuern.
+- Gleichmäßig über 70 Jahre: 10,8 % der Steuern bei 2,45 %, 9,2 % bei 2,0 %, 12,8 % bei 3,0 %; 50 Jahre 14 bis 17 %, 97 Jahre 5 bis 9 %.
+- Anker:
+  - Stabilitätsrat: Schwelle der Zins-Steuer-Quote des Bundes 9,4 % (2022).
+  - Zins-Steuer-Quote des Bundes 1,5 bis 21,3 % (1990–2025).
+  - LIC-DSF 14/18/23 %.
+  - London 1953: 3–5 % der Exporterlöse.
+  - Bundesmittel an die Rente 11,5 % aller Steuern (2024).
+- Spielraum unter dem Zehntel: +0,27 % BIP (2,0 %), −0,27 (2,45 %) ⇒ E25 (a) empfohlen.
+- **R32:** Aufstockung 2,2 → 0,9 Mrd. € (−0,03 % BIP); Rentnerhaushalte im Mittel −312 € gegen heute (geltend −197 €); mit mehr 20 % statt 23 %.
+
+**Vorschlag Webseite:** `projekt/Webseite-Ueberarbeitung-Vorschlag-2026-12-17.md`.
+- Drei Zahlen; Abschnitte „Kapital und Arbeit gleich behandelt“ und „Transformationsdividende“ ersetzen.
+- Neue Bausteine „Ein Zehntel für das Alte“ und „Was Sie eingezahlt haben, bekommen Sie zurück“; Geldfluss mit zwei Bändern.
+- Voraussetzung: Umstellung der geltenden Rechnung (Stand D).
+
+**Datenquelle:**
+- Stabilitätsrat (BMF-Monatsbericht 1/2023); bpb; IMK Policy Brief 219 (2026); IWF LIC-DSF (2026).
+- NBER w22557; Guinnane (Yale EGC 880); CADTM (Sekundärquelle); IG Metall nach DRV (Sekundärquelle). Websuche 17.12.2026.
+
+**Bewegte Zahl:** keine geltende. Neu: Herleitung 10,8 % / 9,2 % der Steuern.
+
+**Wodurch aufgefallen:** Auftrag der Initiative. Befund: B2 senkt die Aufstockung; die vermutete Lücke (R32) entsteht nicht.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6084,7 +6126,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v4.108
+## 7 | Offene Punkte, Stand v4.109
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6125,7 +6167,8 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R29 | **Nicht-Arbeit und Vermögen (v4.106):** Mieteinkünfte aus der Position Einkommen lösen und mit dem Satz für Nicht-Arbeit belasten; Anrechnung der Bodenabgabe auf die Vermögensteuer rechnen; höheren Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation; Ausweichen der Vermögensteuer gegen Literatur (Jakobsen u. a. 2020, Brülhart u. a. 2022) belegen; Bewertung (BVerfG 1995) | oberes Dezil, Dividende | v4.106 |
 | R30 | **Fortschrittsregel mit Vorschau (v4.106):** Anteil nur anheben, wenn die Rücklage in der Zehnjahresvorschau nicht unter null fällt; schnellere Anhebung über 4 % BIP, Überschuss über 6 % BIP an den Fonds | Dividende, Rücklage | v4.106 |
 | R31 | **Neustart (v4.107):** Zuschlagsanteil an der Dividende abhängig vom Anteil statt konstant rechnen; Label +2 mit Ausweichen und Wachstum; Indikatoren 1.3.1, 3.8.1, 10.4.1, 10.4.2, 12.c.1, 17.1.1/17.1.2 aus dem Modell ausweisen; Altlastendienst je Staat (zehn Staaten); rechtliche Prüfung des Zinsdeckels für den Fonds | Grundsystem, Altlastendienst, Länder | v4.107 |
-| R32 | **Beitragsanspruch (v4.108):** Mehrkosten der Mindestrente im Netz für Rentner, die nach der Trennung unter den Grundbedarf fallen (Mikrosimulation der Rentner); politischen Anteil je Person aus der Verteilung der Entgeltpunkte nach Art (DRV-Statistik) statt pauschal 31 %; Beamtenversorgung mit Maßstab Nachversicherung rechnen; Übergangsregel für Hinterbliebene, Erwerbsgeminderte, Hochbetagte; juristische Prüfung (Art. 14, Art. 33 Abs. 5 GG) | Rentner, Altlastendienst | v4.108 |
+| R32 | **teilweise erledigt v4.109** (Aufstockung nach B2 sinkt, 2,2 → 0,9 Mrd. €) – **Beitragsanspruch (v4.108):** Mehrkosten der Mindestrente im Netz für Rentner, die nach der Trennung unter den Grundbedarf fallen (Mikrosimulation der Rentner); politischen Anteil je Person aus der Verteilung der Entgeltpunkte nach Art (DRV-Statistik) statt pauschal 31 %; Beamtenversorgung mit Maßstab Nachversicherung rechnen; Übergangsregel für Hinterbliebene, Erwerbsgeminderte, Hochbetagte; juristische Prüfung (Art. 14, Art. 33 Abs. 5 GG) | Rentner, Altlastendienst | v4.108 |
+| R33 | **Webseite (v4.109):** Umstellung der geltenden Rechnung auf Modell E (Stand D) beschließen; danach Texte (sechs Sprachen), Geldfluss mit zwei Bändern, Grafik der Dividende, Rechner; externe Prüfung und Beteiligung Betroffener | Webseite, Konzept, Kennzahlen | v4.109 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 
@@ -6156,7 +6199,8 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | E23 | **entschieden v4.105 (21.11.2026):** Fester Baranteil 30 % des Grundbedarfs in Modell E; Empfehlungen v4.104 übernommen (Modell E als Arbeitsgrundlage, Zinsregel, Obergrenze der Rücklage, Bodenabgabe durchrechnen). Offen: Spanne der Zinsregel, Obergrenze (Vorschlag 4 % / 6 % BIP), Umlageverbot, Stundung ab 65, Einführung bis 2030 mit Kassenkredit (`projekt/CO2-und-Bodenabgabe-Haushalte-2026-11-21.md`) |
 | E24 | **entschieden v4.106 (21.11.2026), ersetzt den Anteil aus E23:** Baranteil ein Drittel des Grundbedarfs; Boden höchstens 2 %; Mehrbedarf und Zinsregel über eine gleichmäßige Belastung aller Einkommensarten außer Arbeit, Vermögensteuer prüfen; Übergang über den Fonds. Offen: Wahl V1/V2/V3, Spanne der Zinsregel (Vorschlag 40–44 %) (`projekt/Baranteil-ein-Drittel-2026-11-21.md`) |
 | E25 | **offen (v4.107):** (a) Grundsystem ehrlich trennen: Start mit rund 30 % des Grundbedarfs, ein Drittel über die Fortschrittsregel (2045–2050); oder (b) ein Drittel sofort mit offen ausgewiesener Brücke von 0,9 bis 1,1 % BIP aus dem Altlastendienst. Dazu: Deckel ein Zehntel, Ende unter 60 % BIP, spätestens 2098; Zinsdeckel Wachstum − 1 Punkt (`projekt/Neustart-Grundsystem-und-Altlastendienst-2026-12-16.md`) |
-| E26 | **offen (v4.108):** Systematik Beitragsanspruch / politische Zusage; Rückgabe nach B1 (Dividende angerechnet, Dienst 2,64 % BIP) oder B2 (Dividende ersetzt die politische Zusage, Dienst 3,61 % BIP, mit Zinsregel 3,07); Anteilsrente bei bindendem Deckel; Gleichrang von Rentnern und Anleihegläubigern nach dem Zinsverzicht (`projekt/Rentner-als-Kreditgeber-2026-12-16.md`) |
+| E26 | **entschieden v4.109 (17.12.2026): B2.** Vorlage (v4.108): Systematik Beitragsanspruch / politische Zusage; Rückgabe nach B1 (Dividende angerechnet, Dienst 2,64 % BIP) oder B2 (Dividende ersetzt die politische Zusage, Dienst 3,61 % BIP, mit Zinsregel 3,07); Anteilsrente bei bindendem Deckel; Gleichrang von Rentnern und Anleihegläubigern nach dem Zinsverzicht (`projekt/Rentner-als-Kreditgeber-2026-12-16.md`) |
+| E27 | **entschieden v4.109 (17.12.2026):** Höchstens 10 % der Steuern für Altaufgaben (Fonds, Altersausgleich, Stundung, Übergang). Herleitung: gleichmäßige Verteilung über 70 Jahre (9,2–10,8 %), Stabilitätsrat 9,4 %, LIC-DSF 14 %, London 1953 (`projekt/Ein-Zehntel-fuer-das-Alte-Herleitung-2026-12-17.md`) |
 
 ### 7.3 Offen – Prüfungen von außen, Texte, Verwaltung
 
