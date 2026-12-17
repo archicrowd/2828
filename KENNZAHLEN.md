@@ -1,4 +1,24 @@
-# Kennzahlen Stand C – welche Zahl gilt, und was sie bedeutet
+# Kennzahlen – welche Zahl gilt, und was sie bedeutet
+
+## Stand D (geltend seit v5.0.0, 17.12.2026)
+
+Quelle jeder Zahl: `daten/aggregate/stand_d.json` (geprüft mit `modell/pruefe_stand_d.py`). 2028, Kaufkraft 2026, Deutschland; % BIP im Mischland der zehn Staaten.
+
+| Größe | Wert | Bedeutung |
+|---|---|---|
+| Dividendenpaket je Erwachsenem | **679 €** (bar 231 €, Netz X 448 €) | Gesamtwert (E22); Netz X ist ein Versicherungswert je Einwohner, keine Auszahlung |
+| Dividendenpaket je Kind | **633 €** (bar 185 €) | Kinderanteil 0,8 |
+| Fester Anteil am Grundbedarf | **23.7 %**, ein Drittel um 2060; 2060 37.7 % (414 € bar) | sinkt nie; Fortschrittsregel; ohne KI-Trend bleibt er bei 23.7 % |
+| Steuern des Grundsystems | 33.75 % BIP | Arbeit ⅓, Nicht-Arbeit 40 %, Boden 2 %, Vermögensteuer 1,5 % ab 1 Mio. €, Label 7/13/19/27, CO₂ 150 €/t |
+| Altlastendienst | **3.38 % BIP** = ein Zehntel der Steuern | Staatsschuld 2028 (81.3 % BIP), Beitragsansprüche B2, Übergang (E27, E28) |
+| Anteilsrente | **93 %** des Beitragsanspruchs (mit Zinsregel 100 %, bei 3 % Zins 75 %) | Rückgabe der eingezahlten Leistung, Anteil am Zehntel |
+| Fondsschuld | Spitze 150 % BIP (2058), unter 60 % im Jahr 2098, getilgt 2117 | Fondszins 2,45 % |
+| Gesamtlast | **41.2 % BIP** (Grundsystem 33.75, Altlastendienst 3.38, Vorsorge 4.1) | geltend Stand C: 40,6 % |
+| Haushalte mit mehr als heute | 59.4 % (Erwerbsalter 78.0 %, Rentner 15.1 %); Mittel 161 € (Rentner -394 €) | mit CO₂, Boden (Stundung ab 65, keine Umlage), B2; Satz auf Kapitaleinkommen und Vermögensteuer der Haushalte nicht enthalten |
+
+Die folgenden Abschnitte beschreiben **Stand C** (Vorläufer, bis v4.109) und bleiben als Referenz.
+
+# Kennzahlen Stand C (Vorläufer)
 
 Angelegt mit v4.21 (21. Oktober 2026), fortgeschrieben bis v4.97 (16. November 2026); tragende Werte seit v4.53 maschinell geprüft (`modell/pruefe_kennzahlen.py`). Anlass: Prüfbericht vom 20.10.2026, Befunde B11, B12, B15 und B16. Dieselbe Größe erscheint in mehreren Dateien
 mit verschiedenen Werten, weil die Abgrenzungen verschieden sind. Hier steht je Größe, **welcher Wert gilt** und wie die anderen zu lesen sind.

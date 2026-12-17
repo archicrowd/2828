@@ -39,18 +39,26 @@ def gew_quantil(x, w, q):
     return x[o][np.searchsorted(c, q)]
 
 
-def main():
-    a = P["anteil_fest"]
-    D = ME.ziel_eur(P["jahr"], a)                               # Dividende je Erwachsenem vor Kinderanteil
+def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False):
+    """v5.0: Parameter für Stand D (stand_d.py): Anteil a, Dividende D, Zuschlagsfaktor f, Ersatz der Rentenkürzung kuerze (B2);
+    nur_haushalte gibt die Haushaltsergebnisse zurück, ohne die Fiskalprüfung und ohne Datei."""
+    a = P["anteil_fest"] if a is None else a
+    D = ME.ziel_eur(P["jahr"], a) if D is None else D             # Dividende je Erwachsenem vor Kinderanteil
     steuern_e = 31.17 + sum(ME.SCHRAUBEN[n]["wirkung"][2028] for n in ("Boden 2.0 %", "Kapital 38 %", "Subventionen mittel")) + ST.P["co2"]["k3_minus_k2_2028"]
-    f = (QO.FONDS / steuern_e) / (QO.FONDS / 31.22)
+    f = (QO.FONDS / steuern_e) / (QO.FONDS / 31.22) if f is None else f
     S38.setze(D, f, 1.0)
     pop = MD.ziehe(MD.P["seeds"][0], MD.P["partner"]["basis_korrelation"])
     hh, rr = pop[0], pop[1]
     w, wr, _ = MD.eiche(*pop)
     wg = MD.P["szenarien"]["basis_weitergabe"]
-    Z = MD.rechne(hh, rr, w, wr, [wg])
-    S38.setze()
+    alt_k = MD.MR.H.kuerze
+    if kuerze is not None:
+        MD.MR.H.kuerze = kuerze
+    try:
+        Z = MD.rechne(hh, rr, w, wr, [wg])
+    finally:
+        MD.MR.H.kuerze = alt_k
+        S38.setze()
     assert len(Z) == len(hh) + len(rr)
     n = len(Z)
     wv = np.array([z["w"] for z in Z]); pv = np.array([z["p"] for z in Z])
@@ -133,6 +141,11 @@ def main():
     stund_mrd = float((wv * p_own * boden_eig * rent).sum() / 1e9)
     bestand = stund_mrd * S_["dauer_jahre"]                      # Bestand im eingeschwungenen Zustand (Zufluss × Laufzeit; Annahme)
     zinsvorteil = bestand * (S_["fondszins"] - S_["zins"])
+    if nur_haushalte:
+        return dict(dividende_vor_kinderanteil=D, bar_erwachsen=round(D * ME.TOPF), bar_kind=round(D * ME.S * ME.TOPF), zuschlag_faktor=round(f, 3), faelle=faelle,
+                    co2_je_haushalt_monat=round(ww(co2) / 12), co2_dezile=co2_dez, boden_mehr_je_eigentuemer_monat=round(float((wv * p_own * boden_eig).sum() / (wv * p_own).sum()) / 12),
+                    mieter_umlage_heute_monat=round(mieter_heute / 12), wertverlust_pct=round(wertverlust * 100, 1),
+                    stundung_zufluss_mrd=round(stund_mrd, 1), stundung_zinsvorteil_mrd=round(zinsvorteil, 1))
     # ---------------- Wirkung auf den festen Anteil (Modell E)
     # Kasse: Altersausgleich R4 jedes Jahr; Stundung als Zufluss in den ersten 'dauer' Jahren ohne Rückflüsse danach (vorsichtig), Zinsvorteil laufend
     ausg_kasse = {j: P["rentner"]["altersausgleich_pct_bip"] + zinsvorteil / BIP * 100 + (stund_mrd / BIP * 100 if j - 2028 < S_["dauer_jahre"] else 0.0) for j in ME.JAHRE}

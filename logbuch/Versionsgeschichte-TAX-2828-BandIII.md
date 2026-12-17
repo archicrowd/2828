@@ -6038,6 +6038,54 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.0.0 — Stand D wird geltend: Grundsystem und Altlastendienst getrennt; Begriff der Altlasten; Webseite als Vorentwurf (deutsch); Korrektur 100
+
+**Art der Änderung: MAJOR (Wechsel der geltenden Rechnung von Stand C auf Stand D).** 17. Dezember 2026.
+
+**Beschlüsse der Initiative (17.12.2026):**
+- **E28 Begriff der Altlasten:** „Altlasten sind alle Zahlungspflichten aus der Zeit vor dem Neustart: Staatsschulden, Rentenansprüche aus eingezahlten Beiträgen und die Kosten des Übergangs. Fällige Garantien kommen hinzu. Laufende Aufgaben wie der Erhalt von Straßen und Schulen gehören nicht dazu.“
+- Version 5.0 mit umgestellter Rechnung; deutsche Webseite als Vorentwurf.
+- **E24 entschieden: V2** (Nicht-Arbeit 40 %, Vermögensteuer 1,5 % ab 1 Mio. €).
+  - Grundlage der Entscheidung: Rückfrage nach Korrektur 100, Antwort „V2 wie bisher“.
+- **E25 entschieden:** Die Dividende startet mit dem, was das Grundsystem trägt; ein Drittel ist Ziel über die Fortschrittsregel.
+
+**Rechnung:** `modell/stand_d.py` (+ `.toml`) → `stand_d.json`; Prüfung `modell/pruefe_stand_d.py` (acht Regeln, Kette).
+- `co2_boden_haushalte.main` nimmt Parameter (Anteil, Dividende, Zuschlagsfaktor, Rentenkürzung) und kann nur die Haushalte liefern; die eigene Ausgabe ist unverändert.
+- **Grundsystem:** Modell E mit V2, ohne den Zuschlagsanteil, der bisher über die Altrenten an die Dividende ging. Dieser Anteil ist abhängig vom Anteil iteriert (2,06 % BIP; v4.107 nahm 2,38 konstant).
+  - Fester Anteil = größter tragbarer Anteil in Schritten von 0,1 Punkten mit Rücklage ≥ 0.
+- **Altlastendienst:** Deckel ein Zehntel der Steuern des Grundsystems.
+  - Er umfasst Staatsschuld, Beitragsansprüche nach B2 mit Anteilsrente q (für 60 % BIP bis 2098 bei 2,45 %), Altersausgleich R4, Stundung und Übergangskredit der Bodenabgabe.
+- **Haushalte:**
+  - Mikrosimulation mit der Dividende des Grundsystems und dem Zuschlag ein Zehntel (Faktor 0,587 auf den alten Zuschlag).
+  - CO₂, Bodenabgabe (Stundung ab 65, keine Umlage), Rentner nach B2: 69 % × q der Zusage + Dividende.
+
+**Ergebnis (2028, Kaufkraft 2026, DE):**
+- **Dividende:** fester Anteil 23.7 % des Grundbedarfs.
+  - Paket 679 € je Erwachsenem (bar 231, Netz 448), 633 € je Kind (bar 185).
+  - Ein Drittel um 2060; ohne KI-Trend bleibt der Anteil bei 23.7 %.
+- **Altlastendienst:** 3.38 % BIP; Anteilsrente 93 % (Zinsregel 100 %, Zins 3 %: 75 %).
+  - Fondsspitze 150 % BIP (2058), unter 60 % im Jahr 2098, getilgt 2117.
+- **Gesamtlast:** 41.2 % BIP.
+- **Haushalte:**
+  - 59.4 % mit mehr, Mittel +161 €.
+  - Erwerbsalter 78.0 % / +395 €.
+  - **Rentner 15.1 % / -394 €** (Eigentümer -532 €, Mieter -248 €).
+- **Befund zu den Rentnern:** Unter B2 mit pauschal 31 % politischem Anteil, Anteilsrente 93 % und einer Dividende von 231 € stehen nur 15 % der Rentnerhaushalte besser als heute (R35).
+
+**Umgestellt:** README (Abschnitt „Aktueller Stand“), `CLAUDE.md` (geltende Rechnung), `KENNZAHLEN.md` (neuer Abschnitt Stand D vorne), `alles.py` (Stufen stand_d, pruefe_stand_d).
+**Noch auf Stand C (R34):** Konzept, Kurzfassung, Working Paper, Forschungsseite, Webseite in sechs Sprachen, Rechner, übrige Abschnitte der Kennzahlen.
+**Webseite:** Vorentwurf deutsch `seite/werkzeuge/stand_d_bau.py` → `seite/stand-d/de.html`, Zahlen aus `stand_d.json`. Nicht veröffentlicht; ohne Impressum.
+
+**Korrektur 100:** siehe Tabelle.
+
+**Datenquelle:** Projektrechnungen v4.104 bis v4.109; Quellen dort.
+
+**Bewegte Zahl (geltend):** Dividende 2028 je Erwachsenem bar 232 € (Stand C) → 231 € (Stand D); 2060 99 € → 414 €. Gesamtlast 40,6 → 41.2 % BIP. Altlast: Zuschlag 17 % → Altlastendienst ein Zehntel.
+
+**Wodurch aufgefallen:** Auftrag der Initiative; Korrektur 100 beim Zusammenführen der Hebel.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6087,6 +6135,7 @@ besetzt (Band I). Punkt B1 ist seit v3.12 Korrektur 52.
 | 97 | Bodenabgabe in `stellschrauben.boden` (v4.103, übernommen in v4.104 Modell E): kapitalisiert gegen den Satz von Stand C (0,82 % BIP / Bodenwert = 0,53 %), obwohl der beobachtete Bodenwert 2024 nur die heutige Grundsteuer enthält (0,24 %) | gegen den heutigen Satz: Boden 2 % +1,13 statt +1,25 % BIP (1,5 %: +0,81 statt +0,93; 1 %: +0,41 statt +0,52); Wertverlust 37 statt 33 %; Modell E 33,7 statt 34,5 %, Stresstests −0,7 bis −0,8 Punkte; Papiere v4.103/v4.104 mit Hinweis versehen. Offen: Auch die Grundstücksabgabe von Stand C (0,82 % BIP) ist auf den unkapitalisierten Wert gerechnet (R28) | Aufbau der Haushaltsrechnung, v4.105 |
 | 98 | Fixpunkt in `modell_e.rechne` (v4.104): Abbruch, sobald der Baranteil konvergiert, auch wenn der Nachfrageimpuls noch aus dem Startwert stammt | Abbruch erst, wenn auch das Haushaltsmittel stabil ist. In v4.104 ohne Wirkung (Konvergenz erst im zweiten Schritt); nach Korrektur 97 hätte der Impuls 0,92 statt 1,84 % BIP betragen | Gegenprobe nach Korrektur 97, v4.105 |
 | 99 | Papier `CO2-und-Bodenabgabe-Haushalte-2026-11-21.md` (v4.105), Abschnitt 5, und R28: `stellschrauben.kapital` liefere über 38 % keine plausible Abstufung | Bedienfehler: Satz als Anteil (0,38) statt in Prozent (38) übergeben. Die Funktion ist richtig: +0,08 % BIP je Punkt, Wachstum −0,1 % BIP je Punkt (`anteil_drittel.json`). Papier und R28 berichtigt; keine Zahl der Rechnung betroffen | Rechnung der Kapitalseite, v4.106 |
+| 100 | `neustart_altlastendienst.toml` und Papiere v4.107 (Grundsystem „mit allen Hebeln 28,5–29,9 %“) und v4.109 (Empfehlung E25 (a) „rund 29–30 %“): Label +2 Punkte als verfügbarer Hebel mit Verweis auf die Grenze „höchstens +2“ (v4.103) | Die +2 Punkte sind seit v4.97 (Label 7/13/19/27) ausgeschöpft. Ohne Label: Nicht-Arbeit 44 % und Vermögensteuer 2 % ab 1 Mio. € tragen 25,6–27,3 %; V2 (Beschluss) trägt 23,7 % (`stand_d.json`). Papiere mit Hinweis versehen | Zusammenführen der Hebel für Stand D, v5.0.0 |
 | 84 | `DATENZUGANG.md`, Prüfmappe, Forschungsseite, Working Paper: Repository „privat, Zugang auf Anfrage“; Webseite: Datum des Modellstands fest „18. Oktober 2026“ seit v4.8 | Repository seit 02.11.2026 öffentlich; Datum aus dem Logbuch je Version | Prüfbericht 4 (B28, B29); Vorschau der Webseite (v4.65) |
 | 83 | Forschungsseite v4.56/v4.57 (deutsch und englisch, Übersicht und Kit): „bisher 81 Korrekturen“, „68 Stufen“, beide von Hand geschrieben | 82 Korrekturen (Korrektur 82 in v4.56), 69 Stufen; seit v4.58 aus den Korrekturtabellen des Logbuchs und aus `modell/alles.py` gelesen | Rückmeldung der intern veranlassten Prüfung vom 01.11.2026 („Korrekturlog bei 81“), Gegenprobe gegen das Logbuch (v4.58) |
 | 82 | `DATENZUGANG.md`, Prüfmappe: Repository „öffentlich“ (Stand 24.10.2026) | am 01.11.2026 privat; Zugang für Prüfende auf Anfrage | Abfrage der Repository-Einstellungen für GitHub Pages (v4.56) |
@@ -6126,7 +6175,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v4.109
+## 7 | Offene Punkte, Stand v5.0.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6169,6 +6218,8 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R31 | **Neustart (v4.107):** Zuschlagsanteil an der Dividende abhängig vom Anteil statt konstant rechnen; Label +2 mit Ausweichen und Wachstum; Indikatoren 1.3.1, 3.8.1, 10.4.1, 10.4.2, 12.c.1, 17.1.1/17.1.2 aus dem Modell ausweisen; Altlastendienst je Staat (zehn Staaten); rechtliche Prüfung des Zinsdeckels für den Fonds | Grundsystem, Altlastendienst, Länder | v4.107 |
 | R32 | **teilweise erledigt v4.109** (Aufstockung nach B2 sinkt, 2,2 → 0,9 Mrd. €) – **Beitragsanspruch (v4.108):** Mehrkosten der Mindestrente im Netz für Rentner, die nach der Trennung unter den Grundbedarf fallen (Mikrosimulation der Rentner); politischen Anteil je Person aus der Verteilung der Entgeltpunkte nach Art (DRV-Statistik) statt pauschal 31 %; Beamtenversorgung mit Maßstab Nachversicherung rechnen; Übergangsregel für Hinterbliebene, Erwerbsgeminderte, Hochbetagte; juristische Prüfung (Art. 14, Art. 33 Abs. 5 GG) | Rentner, Altlastendienst | v4.108 |
 | R33 | **Webseite (v4.109):** Umstellung der geltenden Rechnung auf Modell E (Stand D) beschließen; danach Texte (sechs Sprachen), Geldfluss mit zwei Bändern, Grafik der Dividende, Rechner; externe Prüfung und Beteiligung Betroffener | Webseite, Konzept, Kennzahlen | v4.109 |
+| R34 | **Dokumente auf Stand D (v5.0.0):** Konzept und Kurzfassung (`konzept33-bau.js`), Working Paper, Forschungsseite, Webseite in sechs Sprachen, Rechner, Geldfluss-Grafik, übrige Abschnitte von `KENNZAHLEN.md`; fällige Garantien (E28) beziffern | Dokumente, Webseite | v5.0.0 |
+| R35 | **Rentner in Stand D (v5.0.0):** 15 % der Rentnerhaushalte besser als heute, im Mittel −394 €. Politischen Anteil je Person aus der Art der Entgeltpunkte statt pauschal 31 %; Altersausgleich und Übergang für Bestandsrentner prüfen; Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation | Rentner, Akzeptanz | v5.0.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 
@@ -6197,10 +6248,11 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | E21 | **entschieden v4.97 (16.11.2026):** Lücke der belegten Einnahmen (B-1, E5 der Vorlage vom 15.11.2026): Satz ein Drittel, Grundbedarf im Tarif 12.072 €, Label 7/13/19/27 + Stufenwanderung, Erbschaftsfreibetrag 2 × Grundbedarf, Stundungskredit Elternhaus 1 % bis 20 Jahre; Verlustvorträge 5 Jahre, über 1 Mio. € höchstens 50 % Verrechnung; Personengesellschaften in Einkommen; Brücke 25 → 33 → 50 % |
 | E22 | **entschieden v4.104 (21.11.2026):** Die Dividende ist ein Paket aus steuerfinanziertem Netz und Baranteil; Baranteil mindestens 100 € je Erwachsenem und je Kind; Kommunikation mit dem Gesamtwert, davon X für das Netz |
 | E23 | **entschieden v4.105 (21.11.2026):** Fester Baranteil 30 % des Grundbedarfs in Modell E; Empfehlungen v4.104 übernommen (Modell E als Arbeitsgrundlage, Zinsregel, Obergrenze der Rücklage, Bodenabgabe durchrechnen). Offen: Spanne der Zinsregel, Obergrenze (Vorschlag 4 % / 6 % BIP), Umlageverbot, Stundung ab 65, Einführung bis 2030 mit Kassenkredit (`projekt/CO2-und-Bodenabgabe-Haushalte-2026-11-21.md`) |
-| E24 | **entschieden v4.106 (21.11.2026), ersetzt den Anteil aus E23:** Baranteil ein Drittel des Grundbedarfs; Boden höchstens 2 %; Mehrbedarf und Zinsregel über eine gleichmäßige Belastung aller Einkommensarten außer Arbeit, Vermögensteuer prüfen; Übergang über den Fonds. Offen: Wahl V1/V2/V3, Spanne der Zinsregel (Vorschlag 40–44 %) (`projekt/Baranteil-ein-Drittel-2026-11-21.md`) |
-| E25 | **offen (v4.107):** (a) Grundsystem ehrlich trennen: Start mit rund 30 % des Grundbedarfs, ein Drittel über die Fortschrittsregel (2045–2050); oder (b) ein Drittel sofort mit offen ausgewiesener Brücke von 0,9 bis 1,1 % BIP aus dem Altlastendienst. Dazu: Deckel ein Zehntel, Ende unter 60 % BIP, spätestens 2098; Zinsdeckel Wachstum − 1 Punkt (`projekt/Neustart-Grundsystem-und-Altlastendienst-2026-12-16.md`) |
+| E24 | **entschieden v4.106 (21.11.2026), ersetzt den Anteil aus E23:** Baranteil ein Drittel des Grundbedarfs; Boden höchstens 2 %; Mehrbedarf und Zinsregel über eine gleichmäßige Belastung aller Einkommensarten außer Arbeit, Vermögensteuer prüfen; Übergang über den Fonds. **v5.0.0: V2 gewählt.** Vorher offen: Wahl V1/V2/V3, Spanne der Zinsregel (Vorschlag 40–44 %) (`projekt/Baranteil-ein-Drittel-2026-11-21.md`) |
+| E25 | **entschieden v5.0.0 (17.12.2026):** Start mit dem, was das Grundsystem trägt (23.7 % mit V2), ein Drittel über die Fortschrittsregel. Vorlage: (a) Grundsystem ehrlich trennen: Start mit rund 30 % des Grundbedarfs, ein Drittel über die Fortschrittsregel (2045–2050); oder (b) ein Drittel sofort mit offen ausgewiesener Brücke von 0,9 bis 1,1 % BIP aus dem Altlastendienst. Dazu: Deckel ein Zehntel, Ende unter 60 % BIP, spätestens 2098; Zinsdeckel Wachstum − 1 Punkt (`projekt/Neustart-Grundsystem-und-Altlastendienst-2026-12-16.md`) |
 | E26 | **entschieden v4.109 (17.12.2026): B2.** Vorlage (v4.108): Systematik Beitragsanspruch / politische Zusage; Rückgabe nach B1 (Dividende angerechnet, Dienst 2,64 % BIP) oder B2 (Dividende ersetzt die politische Zusage, Dienst 3,61 % BIP, mit Zinsregel 3,07); Anteilsrente bei bindendem Deckel; Gleichrang von Rentnern und Anleihegläubigern nach dem Zinsverzicht (`projekt/Rentner-als-Kreditgeber-2026-12-16.md`) |
 | E27 | **entschieden v4.109 (17.12.2026):** Höchstens 10 % der Steuern für Altaufgaben (Fonds, Altersausgleich, Stundung, Übergang). Herleitung: gleichmäßige Verteilung über 70 Jahre (9,2–10,8 %), Stabilitätsrat 9,4 %, LIC-DSF 14 %, London 1953 (`projekt/Ein-Zehntel-fuer-das-Alte-Herleitung-2026-12-17.md`) |
+| E28 | **entschieden v5.0.0 (17.12.2026):** Begriff der Altlasten: Staatsschulden, Rentenansprüche aus eingezahlten Beiträgen, Kosten des Übergangs; fällige Garantien kommen hinzu; laufender Erhalt gehört nicht dazu. Dazu: Version 5.0 mit Stand D als geltender Rechnung |
 
 ### 7.3 Offen – Prüfungen von außen, Texte, Verwaltung
 

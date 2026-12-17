@@ -13,7 +13,27 @@ auf GitHub zeigt auf den Stand des übernommenen Logbuchs (Commit `a5808b1`).
 
 Einstieg: `INDEX.md` (Wegweiser, Stand A und Stand B, Naht zwischen beiden).
 
-## Aktueller Stand: Stand C „Das Goldene Drittel“ (Fassung 4.x, seit v3.43)
+## Aktueller Stand: Stand D „Das Goldene Drittel“, Grundsystem und Altlastendienst (Fassung 5.x, seit v5.0.0)
+
+**Geltend ist seit v5.0.0 (17.12.2026) Stand D.** Er trennt das Grundsystem, das in jedem Staat gleich gilt, vom Altlastendienst, der national
+und befristet ist und höchstens ein Zehntel der Steuern beansprucht. Beschlüsse E22 bis E28 (Logbuch Band III, Abschnitt 7).
+
+| Baustein | Skript |
+|---|---|
+| **Gesamtrechnung Stand D** (Grundsystem, Dividende, Altlastendienst, Haushalte, Gesamtlast) | `modell/stand_d.py` (+ `.toml`) → `stand_d.json`; Prüfung `modell/pruefe_stand_d.py` |
+| Grundsystem: Modell E (Arbeit ⅓, Nicht-Arbeit 40 %, Boden 2 %, Vermögensteuer 1,5 % ab 1 Mio. €, Label 7/13/19/27, CO₂ 150 €/t, Digitalisierung) | `modell/modell_e.py`, `modell/stellschrauben.py`, `modell/anteil_drittel.py`, `modell/dynamik_satz.py` |
+| Altlastendienst: Fonds, Rückgabe der Beitragsansprüche (B2, Anteilsrente), Herleitung des Zehntels | `modell/neustart_altlastendienst.py`, `modell/rentenanspruch_neustart.py`, `modell/zehntel_herleitung.py` |
+| Haushalte: Mikrosimulation mit CO₂, Bodenabgabe, Rentnern | `modell/co2_boden_haushalte.py`, `modell/mikro_de.py`, `modell/mikro_rentner_de.py` |
+| Webseite Stand D (Vorentwurf, deutsch) | `seite/werkzeuge/stand_d_bau.py` → `seite/stand-d/de.html` |
+
+**Kernzahlen (2028, Kaufkraft 2026, Deutschland):** Dividendenpaket 679 € je Erwachsenem (bar 231 €, Netz 448 €), 633 € je Kind
+(bar 185 €); fester Anteil 23.7 % des Grundbedarfs, ein Drittel um 2060 über die Fortschrittsregel. Altlastendienst
+3.38 % BIP (ein Zehntel der Steuern), Anteilsrente 93 %, Fondsschuld unter 60 % BIP im Jahr 2098. Gesamtlast 41.2 % BIP.
+
+**Noch auf Stand C (R34):** Konzept und Kurzfassung (`konzept33-bau.js`), Working Paper, Forschungsseite, Webseite in sechs Sprachen, `KENNZAHLEN.md`
+ab dem Abschnitt „Transformationsdividende“. Bis zum Neubau gilt für jede Zahl `stand_d.json`.
+
+## Vorläufer: Stand C „Das Goldene Drittel“ (Fassung 4.x, v3.43 bis v4.109)
 
 **Die Webseite (www.archicrowd.de, „Das Goldene Drittel“) und das Konzept Fassung 4.x rechnen mit Stand C, nicht mit der
 28:28-Gesamtrechnung.** Stand A (national) und Stand B (europäisch, `modell/gesamtrechnung.py`, Quote 30,2 %) sind Vorläufer und bleiben als

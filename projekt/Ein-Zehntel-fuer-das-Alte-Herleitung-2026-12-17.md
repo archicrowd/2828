@@ -1,6 +1,8 @@
 # Ein Zehntel für das Alte: Herleitung und Prüfung des Grenzwerts
 
 Initiative 28:28 · 17. Dezember 2026 · Modellstand v4.109 (Prüfrechnung; geltende Zahlen unverändert)
+> **Berichtigt in v5.0.0 (Korrektur 100):** Das Label war hier als zusätzlicher Hebel (+2 Punkte) angesetzt; die +2 Punkte sind seit v4.97 ausgeschöpft. Ohne ihn trägt das Grundsystem mit V2 (Beschluss) 23,7 % des Grundbedarfs (231 € bar 2028); maßgeblich ist `stand_d.json`.
+
 Rechnung: `modell/zehntel_herleitung.py` → `daten/aggregate/zehntel_herleitung.json`. Grundlage: Modell E, ein Drittel, V2, Rückgabe nach B2 (v4.108). % BIP, Durchschnitt der zehn Staaten; Anteil der Steuern bei 33,5 % BIP.
 
 **Beschlüsse der Initiative (17.12.2026):**

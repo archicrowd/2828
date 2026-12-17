@@ -1,0 +1,677 @@
+{
+ "version": "v5.0.0",
+ "status": "geltend (Stand D)",
+ "parameter": {
+  "grundsystem": {
+   "arbeit_spitzensatz": 33.333333,
+   "nicht_arbeit_satz": 40,
+   "vermoegen": {
+    "satz": 1.5,
+    "schwelle_eur": 1000000,
+    "mehr_pct_bip": 0.24,
+    "mehr_pct_bip_diw": 0.32
+   },
+   "boden_satz": 2.0,
+   "label": [
+    7,
+    13,
+    19,
+    27
+   ],
+   "co2_preis": 150,
+   "schritt_anteil": 0.1
+  },
+  "altlastendienst": {
+   "deckel_anteil_steuern": 0.1,
+   "politischer_anteil": 0.31,
+   "fondszins": 2.45,
+   "zinsregel": 2.0,
+   "ziel_quote": 60.0,
+   "ziel_jahr": 2098,
+   "begriff": "Altlasten sind alle Zahlungspflichten aus der Zeit vor dem Neustart: Staatsschulden, Rentenansprüche aus eingezahlten Beiträgen und die Kosten des Übergangs. Fällige Garantien kommen hinzu. Laufende Aufgaben wie der Erhalt von Straßen und Schulen gehören nicht dazu."
+  }
+ },
+ "grundsystem": {
+  "anteil_fest_pct": 23.7,
+  "anteil_tragbar_pct": 23.7,
+  "zuschlagsanteil_abgezogen_pct_bip": 2.06,
+  "drittel_erreicht": 2060,
+  "fortschritt": [
+   [
+    2028,
+    23.7
+   ],
+   [
+    2030,
+    23.7
+   ],
+   [
+    2035,
+    23.7
+   ],
+   [
+    2040,
+    23.7
+   ],
+   [
+    2045,
+    23.7
+   ],
+   [
+    2050,
+    27.7
+   ],
+   [
+    2055,
+    32.7
+   ],
+   [
+    2060,
+    37.7
+   ]
+  ],
+  "ruecklage_min_pct_bip": 0.03,
+  "ruecklage_max_pct_bip": 5.68,
+  "paket": {
+   "2028": {
+    "anteil_grundbedarf_pct": 23.7,
+    "bar_erwachsen": 231,
+    "bar_kind": 185,
+    "netz_x_je_einwohner": 448,
+    "gesamt_erwachsen": 679,
+    "gesamt_kind": 633,
+    "halber_grundbedarf": 515
+   },
+   "2035": {
+    "anteil_grundbedarf_pct": 23.7,
+    "bar_erwachsen": 239,
+    "bar_kind": 191,
+    "netz_x_je_einwohner": 506,
+    "gesamt_erwachsen": 745,
+    "gesamt_kind": 697,
+    "halber_grundbedarf": 531
+   },
+   "2045": {
+    "anteil_grundbedarf_pct": 23.7,
+    "bar_erwachsen": 247,
+    "bar_kind": 198,
+    "netz_x_je_einwohner": 592,
+    "gesamt_erwachsen": 839,
+    "gesamt_kind": 790,
+    "halber_grundbedarf": 551
+   },
+   "2060": {
+    "anteil_grundbedarf_pct": 37.7,
+    "bar_erwachsen": 414,
+    "bar_kind": 331,
+    "netz_x_je_einwohner": 718,
+    "gesamt_erwachsen": 1132,
+    "gesamt_kind": 1049,
+    "halber_grundbedarf": 579
+   }
+  },
+  "dynamik": {
+   "2028": 0.3,
+   "2030": 1.4,
+   "2035": 3.91,
+   "2045": 6.23,
+   "2060": 8.66
+  },
+  "dynamik_2045_kanaele": {
+   "A1": 0.69,
+   "B1": 1.35,
+   "M1": 0.7,
+   "I1": -1.15,
+   "Z1": 0.0,
+   "N1": 0.0,
+   "F1": 0.13,
+   "KI": 4.44
+  },
+  "mit_diw_vermoegen": {
+   "anteil_tragbar_pct": 24.2
+  },
+  "ohne_ki": {
+   "anteil_tragbar_pct": 21.5,
+   "drittel_erreicht": null,
+   "anteil_2060": 23.7
+  }
+ },
+ "altlastendienst": {
+  "deckel_pct_bip": 3.38,
+  "steuern_pct_bip": 33.75,
+  "staatsschuld_2028_pct_bip": 81.3,
+  "altrenten_b2_2028_pct_bip": 7.49,
+  "altrenten_b2_2045_pct_bip": 6.14,
+  "altrenten_b2_2060_pct_bip": 3.71,
+  "uebergang_2028_pct_bip": -0.24,
+  "uebergang_2035_pct_bip": 0.61,
+  "uebergangskredit": {
+   "kredit_pct_bip": 1.17,
+   "annuitaet_pct_bip": 0.094,
+   "rueckzahlung": "2031–2045"
+  },
+  "anteilsrente_q": 0.931,
+  "anteilsrente_q_zinsregel": 1.0,
+  "anteilsrente_q_zins_3": 0.754,
+  "fondsschuld": {
+   "2030": 88,
+   "2040": 123,
+   "2050": 145,
+   "2060": 150,
+   "2070": 142,
+   "2080": 119,
+   "2090": 88,
+   "2098": 60
+  },
+  "unter_60": 2098,
+  "spitze": 150,
+  "spitze_jahr": 2058,
+  "getilgt": 2117,
+  "begriff": "Altlasten sind alle Zahlungspflichten aus der Zeit vor dem Neustart: Staatsschulden, Rentenansprüche aus eingezahlten Beiträgen und die Kosten des Übergangs. Fällige Garantien kommen hinzu. Laufende Aufgaben wie der Erhalt von Straßen und Schulen gehören nicht dazu."
+ },
+ "haushalte": {
+  "dividende_vor_kinderanteil": 245.18170125075903,
+  "bar_erwachsen": 232,
+  "bar_kind": 186,
+  "zuschlag_faktor": 0.587,
+  "faelle": {
+   "E ohne CO₂ und Boden (wie Mikrosimulation)": {
+    "gesamt": {
+     "mit_mehr_pct": 64.3,
+     "mittel_eur": 290
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 84.1,
+     "mittel_eur": 560
+    },
+    "rentner": {
+     "mit_mehr_pct": 17.1,
+     "mittel_eur": -354
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 10.7,
+     "mittel_eur": -477
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 23.8,
+     "mittel_eur": -224
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 58.8,
+     "mittel_eur": 226
+    },
+    "mieter": {
+     "mit_mehr_pct": 68.3,
+     "mittel_eur": 335
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 48.7,
+      "mittel_eur": 28
+     },
+     {
+      "mit_mehr_pct": 74.8,
+      "mittel_eur": 238
+     },
+     {
+      "mit_mehr_pct": 54.9,
+      "mittel_eur": 226
+     },
+     {
+      "mit_mehr_pct": 61.0,
+      "mittel_eur": 273
+     },
+     {
+      "mit_mehr_pct": 65.7,
+      "mittel_eur": 338
+     },
+     {
+      "mit_mehr_pct": 68.8,
+      "mittel_eur": 393
+     },
+     {
+      "mit_mehr_pct": 71.2,
+      "mittel_eur": 447
+     },
+     {
+      "mit_mehr_pct": 70.5,
+      "mittel_eur": 446
+     },
+     {
+      "mit_mehr_pct": 69.5,
+      "mittel_eur": 420
+     },
+     {
+      "mit_mehr_pct": 63.6,
+      "mittel_eur": 189
+     }
+    ]
+   },
+   "E mit CO₂": {
+    "gesamt": {
+     "mit_mehr_pct": 61.8,
+     "mittel_eur": 228
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 82.0,
+     "mittel_eur": 493
+    },
+    "rentner": {
+     "mit_mehr_pct": 13.7,
+     "mittel_eur": -404
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 8.5,
+     "mittel_eur": -532
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 19.3,
+     "mittel_eur": -270
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 56.8,
+     "mittel_eur": 158
+    },
+    "mieter": {
+     "mit_mehr_pct": 65.5,
+     "mittel_eur": 277
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 38.8,
+      "mittel_eur": -3
+     },
+     {
+      "mit_mehr_pct": 70.5,
+      "mittel_eur": 200
+     },
+     {
+      "mit_mehr_pct": 54.5,
+      "mittel_eur": 178
+     },
+     {
+      "mit_mehr_pct": 60.3,
+      "mittel_eur": 220
+     },
+     {
+      "mit_mehr_pct": 65.5,
+      "mittel_eur": 276
+     },
+     {
+      "mit_mehr_pct": 68.4,
+      "mittel_eur": 327
+     },
+     {
+      "mit_mehr_pct": 70.7,
+      "mittel_eur": 375
+     },
+     {
+      "mit_mehr_pct": 68.8,
+      "mittel_eur": 370
+     },
+     {
+      "mit_mehr_pct": 67.7,
+      "mittel_eur": 336
+     },
+     {
+      "mit_mehr_pct": 61.3,
+      "mittel_eur": 89
+     }
+    ]
+   },
+   "E mit CO₂ und Boden (Stundung ab 65, keine Umlage)": {
+    "gesamt": {
+     "mit_mehr_pct": 59.4,
+     "mittel_eur": 161
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 78.0,
+     "mittel_eur": 395
+    },
+    "rentner": {
+     "mit_mehr_pct": 15.1,
+     "mittel_eur": -394
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 8.5,
+     "mittel_eur": -532
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 22.2,
+     "mittel_eur": -248
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 51.1,
+     "mittel_eur": 6
+    },
+    "mieter": {
+     "mit_mehr_pct": 65.4,
+     "mittel_eur": 273
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 40.0,
+      "mittel_eur": 1
+     },
+     {
+      "mit_mehr_pct": 70.5,
+      "mittel_eur": 199
+     },
+     {
+      "mit_mehr_pct": 54.0,
+      "mittel_eur": 172
+     },
+     {
+      "mit_mehr_pct": 59.5,
+      "mittel_eur": 204
+     },
+     {
+      "mit_mehr_pct": 63.9,
+      "mittel_eur": 246
+     },
+     {
+      "mit_mehr_pct": 66.1,
+      "mittel_eur": 278
+     },
+     {
+      "mit_mehr_pct": 67.4,
+      "mittel_eur": 304
+     },
+     {
+      "mit_mehr_pct": 65.3,
+      "mittel_eur": 275
+     },
+     {
+      "mit_mehr_pct": 63.1,
+      "mittel_eur": 199
+     },
+     {
+      "mit_mehr_pct": 51.6,
+      "mittel_eur": -187
+     }
+    ]
+   },
+   "E mit CO₂ und Boden ohne Stundung": {
+    "gesamt": {
+     "mit_mehr_pct": 58.4,
+     "mittel_eur": 138
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 78.0,
+     "mittel_eur": 395
+    },
+    "rentner": {
+     "mit_mehr_pct": 11.6,
+     "mittel_eur": -472
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 1.6,
+     "mittel_eur": -684
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 22.2,
+     "mittel_eur": -248
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 48.6,
+     "mittel_eur": -49
+    },
+    "mieter": {
+     "mit_mehr_pct": 65.4,
+     "mittel_eur": 273
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 34.2,
+      "mittel_eur": -11
+     },
+     {
+      "mit_mehr_pct": 67.5,
+      "mittel_eur": 184
+     },
+     {
+      "mit_mehr_pct": 54.0,
+      "mittel_eur": 149
+     },
+     {
+      "mit_mehr_pct": 59.5,
+      "mittel_eur": 180
+     },
+     {
+      "mit_mehr_pct": 63.9,
+      "mittel_eur": 222
+     },
+     {
+      "mit_mehr_pct": 66.1,
+      "mittel_eur": 254
+     },
+     {
+      "mit_mehr_pct": 67.4,
+      "mittel_eur": 279
+     },
+     {
+      "mit_mehr_pct": 65.3,
+      "mittel_eur": 247
+     },
+     {
+      "mit_mehr_pct": 63.1,
+      "mittel_eur": 171
+     },
+     {
+      "mit_mehr_pct": 51.6,
+      "mittel_eur": -218
+     }
+    ]
+   },
+   "E mit CO₂ und Boden, Umlage auf Mieter erlaubt": {
+    "gesamt": {
+     "mit_mehr_pct": 54.4,
+     "mittel_eur": 96
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 74.6,
+     "mittel_eur": 325
+    },
+    "rentner": {
+     "mit_mehr_pct": 6.4,
+     "mittel_eur": -449
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 8.5,
+     "mittel_eur": -532
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 4.2,
+     "mittel_eur": -360
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 51.1,
+     "mittel_eur": 6
+    },
+    "mieter": {
+     "mit_mehr_pct": 56.8,
+     "mittel_eur": 161
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 18.0,
+      "mittel_eur": -88
+     },
+     {
+      "mit_mehr_pct": 58.4,
+      "mittel_eur": 116
+     },
+     {
+      "mit_mehr_pct": 53.0,
+      "mittel_eur": 96
+     },
+     {
+      "mit_mehr_pct": 58.7,
+      "mittel_eur": 131
+     },
+     {
+      "mit_mehr_pct": 62.6,
+      "mittel_eur": 177
+     },
+     {
+      "mit_mehr_pct": 64.0,
+      "mittel_eur": 215
+     },
+     {
+      "mit_mehr_pct": 65.6,
+      "mittel_eur": 246
+     },
+     {
+      "mit_mehr_pct": 63.9,
+      "mittel_eur": 224
+     },
+     {
+      "mit_mehr_pct": 62.2,
+      "mittel_eur": 153
+     },
+     {
+      "mit_mehr_pct": 50.5,
+      "mittel_eur": -226
+     }
+    ]
+   },
+   "E mit CO₂ und Boden, ohne Altersausgleich": {
+    "gesamt": {
+     "mit_mehr_pct": 55.8,
+     "mittel_eur": 137
+    },
+    "erwerbsalter": {
+     "mit_mehr_pct": 78.0,
+     "mittel_eur": 395
+    },
+    "rentner": {
+     "mit_mehr_pct": 2.8,
+     "mittel_eur": -476
+    },
+    "rentner_eigentuemer": {
+     "mit_mehr_pct": 1.5,
+     "mittel_eur": -616
+    },
+    "rentner_mieter": {
+     "mit_mehr_pct": 4.3,
+     "mittel_eur": -328
+    },
+    "eigentuemer": {
+     "mit_mehr_pct": 48.6,
+     "mittel_eur": -25
+    },
+    "mieter": {
+     "mit_mehr_pct": 61.0,
+     "mittel_eur": 254
+    },
+    "dezile": [
+     {
+      "mit_mehr_pct": 18.9,
+      "mittel_eur": -26
+     },
+     {
+      "mit_mehr_pct": 61.0,
+      "mittel_eur": 172
+     },
+     {
+      "mit_mehr_pct": 54.0,
+      "mittel_eur": 138
+     },
+     {
+      "mit_mehr_pct": 59.5,
+      "mittel_eur": 172
+     },
+     {
+      "mit_mehr_pct": 63.9,
+      "mittel_eur": 220
+     },
+     {
+      "mit_mehr_pct": 66.1,
+      "mittel_eur": 256
+     },
+     {
+      "mit_mehr_pct": 67.4,
+      "mittel_eur": 284
+     },
+     {
+      "mit_mehr_pct": 65.3,
+      "mittel_eur": 255
+     },
+     {
+      "mit_mehr_pct": 63.1,
+      "mittel_eur": 181
+     },
+     {
+      "mit_mehr_pct": 51.6,
+      "mittel_eur": -203
+     }
+    ]
+   }
+  },
+  "co2_je_haushalt_monat": 62,
+  "co2_dezile": [
+   {
+    "dezil": 1,
+    "eur_monat": 32,
+    "anteil_netto_pct": 2.17
+   },
+   {
+    "dezil": 2,
+    "eur_monat": 38,
+    "anteil_netto_pct": 1.83
+   },
+   {
+    "dezil": 3,
+    "eur_monat": 48,
+    "anteil_netto_pct": 1.86
+   },
+   {
+    "dezil": 4,
+    "eur_monat": 53,
+    "anteil_netto_pct": 1.65
+   },
+   {
+    "dezil": 5,
+    "eur_monat": 62,
+    "anteil_netto_pct": 1.71
+   },
+   {
+    "dezil": 6,
+    "eur_monat": 66,
+    "anteil_netto_pct": 1.58
+   },
+   {
+    "dezil": 7,
+    "eur_monat": 72,
+    "anteil_netto_pct": 1.52
+   },
+   {
+    "dezil": 8,
+    "eur_monat": 76,
+    "anteil_netto_pct": 1.38
+   },
+   {
+    "dezil": 9,
+    "eur_monat": 84,
+    "anteil_netto_pct": 1.28
+   },
+   {
+    "dezil": 10,
+    "eur_monat": 100,
+    "anteil_netto_pct": 1.01
+   }
+  ],
+  "boden_mehr_je_eigentuemer_monat": 166,
+  "mieter_umlage_heute_monat": 21,
+  "wertverlust_pct": 37.0,
+  "stundung_zufluss_mrd": 11.3,
+  "stundung_zinsvorteil_mrd": 2.0
+ },
+ "gesamtlast_pct_bip": {
+  "steuern_grundsystem": 33.75,
+  "altlastendienst": 3.38,
+  "vorsorge": 4.1,
+  "zusammen": 41.2
+ },
+ "hinweis": "Prozent des BIP; Euro je Monat, 2028, Kaufkraft 2026, Deutschland (Ausgaben im Mischland der zehn Staaten). Haushalte mit dem Steuersystem der Mikrosimulation (Satz auf Kapitaleinkommen und Vermögensteuer der Haushalte nicht enthalten). Altlastendienst ohne Zinsverzicht der Kreditgeber (vorsichtig); mit Zinsregel steigt die Anteilsrente."
+}

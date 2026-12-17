@@ -1,6 +1,8 @@
 # Neustart: Grundsystem, zumutbarer Altlastendienst und Nachhaltigkeitsziele
 
 Initiative 28:28 · 16. Dezember 2026 · Überarbeitungsvorschläge, Modellstand v4.107 (Prüfrechnung; geltende Zahlen unverändert)
+> **Berichtigt in v5.0.0 (Korrektur 100):** Das Label war hier als zusätzlicher Hebel (+2 Punkte) angesetzt; die +2 Punkte sind seit v4.97 ausgeschöpft. Ohne ihn trägt das Grundsystem mit V2 (Beschluss) 23,7 % des Grundbedarfs (231 € bar 2028); maßgeblich ist `stand_d.json`.
+
 Rechnung: `modell/neustart_altlastendienst.py` → `daten/aggregate/neustart_altlastendienst.json`. Grundlage: Modell E, Baranteil ein Drittel, Variante V2 (v4.106). % BIP; Euro je Erwachsenem und Monat, 2028, Kaufkraft 2026, Deutschland.
 
 ## 1 Befund: Altes und Neues sind heute vermischt
