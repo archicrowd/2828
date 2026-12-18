@@ -1,0 +1,54 @@
+# Altvermögen und Altlasten als Paar: Aufgabenheft der Umstellung mit Zielbudget (Logbuch v5.2.0). modell/altvermoegen.py
+# Prüfrechnung; Mobilisierungsquoten sind Annahmen der Initiative zur Größenordnung, keine Verkaufsentscheidung.
+version = "v5.2.0"
+bip_2028_mrd = 4724.0               # Kaufkraft 2026 (stand_d.toml)
+start_jahr = 2032                   # frühester Start (Vorgabe 18.12.2026)
+
+[bestand]
+# Destatis, Pressemitteilung Nr. 335 vom 22.09.2026: Finanzvermögen des Öffentlichen Gesamthaushalts beim nicht-öffentlichen Bereich, Ende 2025, Mrd. €
+# (Kern- und Extrahaushalte; konsolidiert gegenüber dem öffentlichen Bereich)
+quelle = "Destatis, PM Nr. 335 vom 22.09.2026"
+jahr = 2025
+bund = 457.2
+laender = 307.5
+gemeinden = 252.8
+sozialversicherung = 181.6
+gesamt = 1199.1
+
+[struktur]
+# Deutsche Bundesbank, Finanzierungsrechnung, Tabelle VIII.2 Staat (S.13, unkonsolidiert), Stand 01.06.2026, Ende 2025, Mrd. €.
+# Maschinell aus dem PDF gelesen, an der Quelle zu prüfen. Unkonsolidiert: enthält Forderungen innerhalb des Staates; nur als Struktur verwendet.
+quelle = "Deutsche Bundesbank, Finanzierungsrechnung VIII.2 (01.06.2026), maschinell gelesen"
+geldvermoegen = 2019.6
+einlagen = 361.3
+schuldverschreibungen = 156.0
+kredite = 350.7
+aktien_boerse_inland = 93.7
+aktien_boerse_ausland = 49.3
+aktien_nicht_boerse = 29.8
+sonstige_anteilsrechte = 722.4
+investmentfonds = 109.4
+sonstige_forderungen = 171.1
+verbindlichkeiten = 3004.4
+
+[quote]
+# Mobilisierbarer Anteil je Instrument (Annahme): was nicht für laufende öffentliche Aufgaben, Liquidität oder zweckgebundene Pflichten gebraucht wird
+einlagen = 0.25                     # Kassenreserven bleiben überwiegend
+wertpapiere_und_fonds = 0.50        # Schuldverschreibungen, börsennotierte Aktien, Investmentfonds
+kredite = 0.10                      # Förder- und Haushaltskredite laufen aus, Verkauf nur zum Teil
+anteilsrechte_unternehmen = 0.10    # nicht börsennotiert und sonstige: öffentliche Unternehmen mit Aufgabe bleiben (Stadtwerke, Netze, Bahn, Förderbanken)
+sonstige_forderungen = 0.0
+sozialversicherung = 0.80           # Rücklagen der Beitragssysteme werden mit dem Wegfall der Beiträge frei; 20 % für den Übergang (Annahme)
+
+[zweckgebunden]
+# Abzug: Vermögen mit fester Verpflichtung, das nicht frei wird (Mrd. €, Ende 2025)
+kenfo = 25.6                        # Fonds zur Finanzierung der kerntechnischen Entsorgung (Geschäftsbericht 2025, Sekundärquelle: Fachpresse)
+
+[merkposten]
+# Nicht im Potenzial: rechtlich nicht verfügbar oder nicht beziffert
+bundesbank_gold_mrd = 395.2         # Deutsche Bundesbank, Geschäftsbericht 2025 (Bilanzwert Ende 2025); Eigentum der Bundesbank, nicht des Staates
+rv_nachhaltigkeitsruecklage_mrd = 41.3   # DRV, Kennzahlen der Finanzentwicklung, Dezember 2025: 41.302,9 Mio. € (in der Sozialversicherung enthalten)
+
+[bedarf]
+# Übergangsmaßnahmen (Barwerte aus treffgenauigkeit.json) und Altlastendienst; Zinssatz wie Altlastendienst
+fondszins = 2.45

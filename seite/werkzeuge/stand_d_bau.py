@@ -119,7 +119,7 @@ NEUCSS = """
 </style>
 </head>"""
 ersetze("</head>", NEUCSS)
-ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.1.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
+ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.2.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
 zwischen('<div class="tb-right">', '<span class="langsel">',
          '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
          '      <a class="opt" href="#chancen">Verteilung</a>\n      <a href="#ziele">17 Ziele</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
@@ -261,6 +261,11 @@ ersetze("im Goldenen Drittel tragen die Steuern, und ein eigener Fonds trägt di
         "im Goldenen Drittel tragen die Steuern aus allen Quellen, und ein eigener, begrenzter Dienst trägt die alten Renten und Schulden ab.</p>")
 zwischen('<p class="gf-fuss">', '</p>', f'<p class="gf-fuss">{e(T["fuss"])}</p>')
 
+# ---------------------------------------------------------------- Kürzung (Initiative, 18.12.2026): Ebenen Staat–Kommune–Einzelner und
+# Kommunenrechner bleiben Teil des Konzepts, aber nicht auf der Seite; verborgen, weil die Skripte der Seite ihre Elemente suchen.
+verbergen('<section id="ebenen">', '</section>')
+verbergen('<section id="gemeinde">', '</section>')
+
 # ---------------------------------------------------------------- Chancen: Verteilung nach Zehnteln statt Gini und Tabelle aus Stand C
 verbergen('<div class="bess">', 'an einer Stelle der Kommunen und Regionen</span></div></div>')
 zwischen('<p class="fineprint">Modellrechnung des Projekts, 2028, heutige Kaufkraft. Heute mit Bürgergeld', '</p>', '')
@@ -365,7 +370,7 @@ ersetze('<span class="t">Mitarbeiten</span><span class="d">Rechnungen, Daten und
 # ---------------------------------------------------------------- Fuß: Stand, ohne Impressum
 zwischen('<div><h4>Impressum und Datenschutz</h4><p>', '</p></div>',
          '<div><h4>Impressum und Datenschutz</h4><p>Im Vorentwurf ausgelassen; auf der veröffentlichten Seite wie bisher. Diese Seite verwendet keine Cookies und keine Tracker. Alle Modellrechnungen sind Illustrationen ohne Gewähr und ersetzen keine Steuer- oder Rechtsberatung.</p></div>')
-zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.1.0 · Vorentwurf</b></p>')
+zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.2.0 · Vorentwurf</b></p>')
 ersetze("Die internen Prüfungen erfassen den Modellstand bis v4.42; die Änderungen seither werden nachgeprüft.",
         "Die internen Prüfungen erfassen den Modellstand bis v4.42; Stand D wird vor der Veröffentlichung geprüft.")
 

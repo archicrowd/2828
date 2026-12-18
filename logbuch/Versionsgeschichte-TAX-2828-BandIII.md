@@ -6116,6 +6116,60 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.2.0 — Treffgenauigkeit (unterstes Zehntel, Rentner); Altvermögen und Altlasten als Paar, Aufgabenheft mit Zielbudget; Webseite gekürzt
+
+**Art der Änderung: MINOR (zwei Prüfrechnungen, Arbeitspapier, Webseitenentwurf; geltende Zahlen unverändert).** 18. Dezember 2026.
+
+**Auftrag der Initiative (18.12.2026):**
+- Seite kürzen: Das Thema Staat–Kommune–Einzelner bleibt Teil des Konzepts, aber nicht auf der Seite.
+- Frage, ob die Länderkarte ihre Funktion geändert hat.
+- Bessere Lösung für arme Rentner und das unterste Einkommenszehntel: Sind die Haushalte treffgenau genug abgebildet? Zeitliche Effekte und befristete Übergänge berücksichtigen; kein Start innerhalb der nächsten fünf Jahre.
+- Ein Werkzeug im Altlastenbaukasten: Staatsreserven und nicht benötigtes Vermögen auflösen, als allgemein gehaltenes Aufgabenheft mit Zielbudget; Altvermögen und Altlasten als Paar.
+
+**Webseite:** Abschnitte „Starke Kommunen und Regionen …“ (Ebenen) und „Kommunen und Regionen rechnen selbst“ verborgen; die Seite ist rund 11 % kürzer.
+- Weltkarte: gegen Stand C geprüft, gleiches Skript, gleiche Staaten, gleiche Schaltflächen und Zahlen (41 mit Partnern / 34 ohne). Keine Funktionsänderung gefunden.
+
+**Rechnung 1:** `modell/treffgenauigkeit.py` (+ `.toml`) → `treffgenauigkeit.json`. Zerlegung des geltenden Falls von Stand D; Gegenprobe gegen `stand_d.json` bestanden.
+- `co2_boden_haushalte.main` liefert auf Wunsch die Zeilen (`zeilen=True`); die übrigen Ausgaben sind unverändert.
+- **Zehntel 1** (5.25 Mio. Haushalte):
+  - Zusammensetzung: Bürgergeld 44,6 % (−63 €), Rentner 37,9 % (+44 €), Minijob 10,4 % (−31 €).
+  - Aufstockung heute 77.2 %, neu 76.5 %.
+  - Ursachen der Verluste: das Grundauskommen Kinderloser liegt unter dem heutigen Bürgergeld (allein 1.024 statt 1.083 €, Paar 1.530 statt 1.632 €), und CO₂ kostet im Mittel 32 €.
+- **Rentner:** im Mittel −395 €. Nach Fünfteln des Netto heute: −16 / −115 / −259 / −457 / −1.127 €.
+  - Variante „nur GRV“ (kleine Renten realistischer): −89 / −278 / −491 / −751 / −1.648 €.
+  - Die verwundbare Gruppe ist das zweite Fünftel knapp über dem Grundauskommen.
+- **Hebel (2028, Mrd. € je Jahr):**
+  - H0 Grundauskommen ≥ heute: 1,5.
+  - H1 CO₂ im Grundbedarf: 2,5.
+  - H3 Besitzstand der unteren Hälfte der Rentner: 8,5.
+  - H4 Einschleifzone bis zum 3. Quartil: 15,2.
+  - H0 + H1 + H3: Zehntel 1 mit 80 % mehr (Mittel +52 €), alle Haushalte 64,7 %.
+- **Zeitpfad (Start 2032):** Bestand nach Gompertz (e65 19,6, Annahme); Inflation 2 %; rentennahe Jahrgänge 5 % Zugang je Jahr, zehn Jahre auslaufend.
+  - Barwert der Einschleifzone: nominal eingefroren 51 Mrd. € (nur GRV 137), real lebenslang 187 (366).
+
+**Rechnung 2:** `modell/altvermoegen.py` (+ `.toml`) → `altvermoegen.json`.
+- Potenzial rund 321 Mrd. € (6.8 % BIP), Spanne 148–458.
+  - Grundlage: Finanzvermögen 1.199,1 Mrd. € (Destatis, Ende 2025) mal Quoten je Instrument (Annahme, Struktur nach Bundesbank), Rücklagen der Sozialversicherung 80 %, abzüglich KENFO.
+- Altlastendienst: Anteilsrente 100 % bräuchte einen Einmalbetrag von 20.89 % BIP; je 1 % BIP steigt sie nur um 0,33 Punkte.
+- **Zielbudget-Vorschlag 150 Mrd. € (3.2 % BIP):** sanfte Landung der Bestandsrentner (obere Spanne) plus Reserve; Ausbaustufe 400 Mrd. €.
+- Arbeitspapier: `projekt/Aufgabenheft-Altvermoegen-und-Altlasten-2026-12-18.md`.
+
+**Vorgeschlagene Entscheidungen:** E29 (Paar, Einmalvermögen nur für Einmalaufgaben), E30 (sanfte Landung, Zielbudget), E31 (Grundauskommen ≥ heute, CO₂ im Grundbedarf).
+
+**Datenquelle:**
+- Destatis, PM Nr. 335 vom 22.09.2026.
+- Deutsche Bundesbank, Finanzierungsrechnung VIII.2 (01.06.2026, maschinell gelesen; Positionen 1,2 % über der Summe, an der Quelle zu prüfen).
+- Bundesbank, Geschäftsbericht 2025 (Gold, nur als Merkposten).
+- DRV, Kennzahlen (Nachhaltigkeitsrücklage 41,3 Mrd. €).
+- KENFO 25,6 Mrd. € (Sekundärquelle).
+- Projektrechnungen.
+
+**Bewegte Zahl:** keine geltende Zahl. Neu: Zehntel 1 im Mittel 0 € (Zerlegung), Rentner im 2. Fünftel −115 € (nur GRV −278 €), Potenzial Altvermögen ≈ 320 Mrd. €, Zielbudget 150 Mrd. €.
+
+**Wodurch aufgefallen:** Auftrag der Initiative; Untergrenze der Erwerbshaushalte beim Vergleich der Typhaushalte ohne Einkommen.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6205,7 +6259,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.1.0
+## 7 | Offene Punkte, Stand v5.2.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6252,6 +6306,9 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R35 | **Rentner in Stand D (v5.0.0):** 15 % der Rentnerhaushalte besser als heute, im Mittel −394 €. Politischen Anteil je Person aus der Art der Entgeltpunkte statt pauschal 31 %; Altersausgleich und Übergang für Bestandsrentner prüfen; Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation | Rentner, Akzeptanz | v5.0.0 |
 | R36 | **Rest im Haushalt Deutschland (v5.1.0):** Stand D lässt in Deutschland 2028 nach allen Ausgaben 2,55 % BIP übrig, im Mischland von Modell E nur rund 0,2 % BIP Rücklage. Abgrenzung der Staatsebene, Basis DE gegen Durchschnitt und Verrechnung je Staat klären; vor Veröffentlichung entscheiden, ob der Rest in die Rücklage, an die Gemeinschaft oder an die Dividende geht | Dividende DE, Geldfluss der Seite | v5.1.0 |
 | R37 | **Unterstes Zehntel (v5.1.0):** im Mittel +1 €, nur 40 % der Haushalte mit mehr. Ursachen trennen (Rentner, Bezieher von Bürgergeld, Studierende); Aussage „untere 9 von 10“ erst nach Klärung verwenden | Akzeptanz, Text der Seite | v5.1.0 |
+| R38 | **Treffgenauigkeit (v5.2.0):** Zusammensetzung der Alterseinkommen nach Einkommenshöhe statt einheitlich (ASID); politischer Anteil je Person (mit R35); Wohnkosten-Härtefall H1 in der Mikrosimulation; verdeckte Armut im Alter; Grundauskommen Kinderloser unter heutigem Bürgergeld klären (E31) | unterste Zehntel, Rentner im 2. Fünftel | v5.2.0 |
+| R39 | **Startjahr 2032 (v5.2.0):** Stand D vom Basisjahr 2028 auf den Start 2032 umstellen (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme; Vorlauf 2027–2031 | alle Zahlen | v5.2.0 |
+| R40 | **Altvermögen belegen (v5.2.0):** Finanzvermögen nach Instrument und Ebene (Destatis 71411), Sachvermögen, Versorgungsrücklagen, Struktur der Bundesbank an der Quelle prüfen; Zugriff auf Rücklagen der Sozialversicherung rechtlich prüfen (Art. 14 GG) | Zielbudget | v5.2.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 

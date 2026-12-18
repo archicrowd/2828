@@ -39,9 +39,10 @@ def gew_quantil(x, w, q):
     return x[o][np.searchsorted(c, q)]
 
 
-def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False):
+def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False):
     """v5.0: Parameter für Stand D (stand_d.py): Anteil a, Dividende D, Zuschlagsfaktor f, Ersatz der Rentenkürzung kuerze (B2);
-    nur_haushalte gibt die Haushaltsergebnisse zurück, ohne die Fiskalprüfung und ohne Datei."""
+    nur_haushalte gibt die Haushaltsergebnisse zurück, ohne die Fiskalprüfung und ohne Datei.
+    v5.2: zeilen=True gibt zusätzlich die Zeilen (Gewichte, Bestandteile) für die Zerlegung zurück (treffgenauigkeit.py)."""
     a = P["anteil_fest"] if a is None else a
     D = ME.ziel_eur(P["jahr"], a) if D is None else D             # Dividende je Erwachsenem vor Kinderanteil
     steuern_e = 31.17 + sum(ME.SCHRAUBEN[n]["wirkung"][2028] for n in ("Boden 2.0 %", "Kapital 38 %", "Subventionen mittel")) + ST.P["co2"]["k3_minus_k2_2028"]
@@ -141,6 +142,12 @@ def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False):
     stund_mrd = float((wv * p_own * boden_eig * rent).sum() / 1e9)
     bestand = stund_mrd * S_["dauer_jahre"]                      # Bestand im eingeschwungenen Zustand (Zufluss × Laufzeit; Annahme)
     zinsvorteil = bestand * (S_["fondszins"] - S_["zins"])
+    if zeilen:
+        bg = np.array([z.get("bg_heute", 0.0) for z in Z]); gs = np.array([z.get("gs_heute", 0.0) for z in Z])
+        auf = np.array([z["neu"][wg][1] for z in Z])
+        return dict(w=wv, p=pv, p_own=p_own, rent=rent, dez=dez, aeq=aeq, y0=y0, y1=y1, co2=co2, boden_eig=boden_eig * np.where(rent, 0.0, 1.0),
+                    boden_verm=boden_verm, mieter_heute=mieter_heute, r4=r4, bg_heute=bg, gs_heute=gs, auf_neu=auf,
+                    status=[z["status"] for z in Z], typ=[z["typ"] for z in Z], kinder=np.array([z["kinder"] for z in Z]), D=D)
     if nur_haushalte:
         return dict(dividende_vor_kinderanteil=D, bar_erwachsen=round(D * ME.TOPF), bar_kind=round(D * ME.S * ME.TOPF), zuschlag_faktor=round(f, 3), faelle=faelle,
                     co2_je_haushalt_monat=round(ww(co2) / 12), co2_dezile=co2_dez, boden_mehr_je_eigentuemer_monat=round(float((wv * p_own * boden_eig).sum() / (wv * p_own).sum()) / 12),

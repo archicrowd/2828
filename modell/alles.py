@@ -104,6 +104,8 @@ STUFEN = [
     ("Stand D: geltende Gesamtrechnung (Grundsystem, Altlastendienst, Haushalte)", ["modell/stand_d.py"]),
     ("Stand D: Prüfung der Regeln", ["modell/pruefe_stand_d.py"]),
     ("Stand D: Haushalt Deutschland (Flussbild, Vorzeichenwechsel)", ["modell/haushaltsplan_d.py"]),
+    ("Stand D: Treffgenauigkeit (unterstes Zehntel, Rentner, Zeitpfad Besitzstand)", ["modell/treffgenauigkeit.py"]),
+    ("Stand D: Altvermögen und Altlasten (Potenzial, Zielbudget)", ["modell/altvermoegen.py"]),
     ("Gesamtlast Stand C mit Fonds und Pflichtvorsorge", ["modell/gesamtlast33.py"]),
     ("Gemeinsame Aufgaben: Pflichtquote, Kasse und Anrechnung", ["modell/dach_beitrag.py"]),
     ("Gemeindeformel je Kreis (Deutschland), Strukturzuschlag", ["modell/regionen_de.py"]),

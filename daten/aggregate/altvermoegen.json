@@ -1,0 +1,98 @@
+{
+ "version": "v5.2.0",
+ "status": "Prüfrechnung (Aufgabenheft; Quoten und Zielbudget sind Vorschläge, nicht beschlossen)",
+ "start_jahr": 2032,
+ "kaufkraft": "Bestände nominal Ende 2025, Bedarf in Kaufkraft 2026 (Abweichung vernachlässigt)",
+ "potenzial": {
+  "bestand_mrd": 1199.1,
+  "quote_gewichtet_ohne_sv": 0.198,
+  "koerbe_mrd": {
+   "einlagen": 45.0,
+   "wertpapiere_und_fonds": 101.7,
+   "kredite": 17.5,
+   "anteilsrechte_unternehmen": 37.4,
+   "sonstige_forderungen": 0.0
+  },
+  "sozialversicherung_mrd": 145.3,
+  "zweckgebunden_abzug_mrd": 25.6,
+  "summe_mrd": 321.0,
+  "summe_pct_bip_2028": 6.8,
+  "anteile_struktur": {
+   "einlagen": 0.177,
+   "wertpapiere_und_fonds": 0.2,
+   "kredite": 0.172,
+   "anteilsrechte_unternehmen": 0.368,
+   "sonstige_forderungen": 0.084
+  },
+  "abweichung_positionen_summe_pct": 1.2,
+  "spanne_mrd": {
+   "niedrig": 148.0,
+   "hoch": 458.0
+  }
+ },
+ "bedarf": {
+  "besitzstand_untere_haelfte_abschmelzend": {
+   "barwert_mrd": 31.0,
+   "spanne_nur_grv_mrd": 88.0
+  },
+  "besitzstand_untere_haelfte_lebenslang": {
+   "barwert_mrd": 105.0,
+   "spanne_nur_grv_mrd": 219.0
+  },
+  "einschleifzone_abschmelzend": {
+   "barwert_mrd": 51.0,
+   "spanne_nur_grv_mrd": 137.0,
+   "start_mrd_jahr": 15.2
+  },
+  "einschleifzone_lebenslang": {
+   "barwert_mrd": 187.0,
+   "spanne_nur_grv_mrd": 366.0
+  },
+  "besitzstand_alle_abschmelzend": {
+   "barwert_mrd": 275.0,
+   "spanne_nur_grv_mrd": 577.0
+  },
+  "dauerhaft_grundsystem": {
+   "hinweis": "Grundauskommen mindestens heutiges Bürgergeldniveau (H0) und CO₂-Mehrkosten im Grundbedarf (H1): dauerhafte Regel, nicht aus Einmalvermögen",
+   "kosten_mrd_jahr": 4.0,
+   "pct_bip": 0.085,
+   "anteil_punkte_ueberschlag": 0.43
+  },
+  "altlastendienst_q100": {
+   "barwert_mrd": 987.0,
+   "pct_bip": 20.89
+  }
+ },
+ "altlastendienst": {
+  "anfangsschuld_pct_bip": 81.3,
+  "q_heute": 0.931,
+  "einmalbetrag_fuer_q100_pct_bip": 20.89,
+  "einmalbetrag_fuer_q100_mrd": 987.0,
+  "q_bei_einmalbetrag": {
+   "2_pct_bip": 0.938,
+   "4_pct_bip": 0.944,
+   "6_pct_bip": 0.951
+  },
+  "fondsspitze_vorher_pct_bip": 150,
+  "fondsspitze_nachher_pct_bip": 146
+ },
+ "zielbudget": {
+  "mrd": 150,
+  "pct_bip_2028": 3.2,
+  "zusammensetzung": "Sanfte Landung: Besitzstand der Bestandsrentner bis zum Median voll, bis zum 3. Quartil abnehmend, nominal eingefroren; obere Spanne (kleine Renten nur GRV) + 10 % Reserve",
+  "ausbaustufe_mrd": 400,
+  "ausbaustufe": "Besitzstand der Einschleifzone real und lebenslang (obere Spanne) + 10 % Reserve",
+  "deckung_durch_potenzial_pct": 214,
+  "rest_fuer_altlastendienst_mrd": 171,
+  "rest_q_wirkung_punkte": 1.2,
+  "q_punkte_je_pct_bip": 0.33
+ },
+ "merkposten": {
+  "bundesbank_gold_mrd": 395.2,
+  "rv_nachhaltigkeitsruecklage_mrd": 41.3
+ },
+ "quellen": {
+  "bestand": "Destatis, PM Nr. 335 vom 22.09.2026",
+  "struktur": "Deutsche Bundesbank, Finanzierungsrechnung VIII.2 (01.06.2026), maschinell gelesen"
+ }
+}

@@ -1,0 +1,821 @@
+{
+ "version": "v5.2.0",
+ "status": "Prüfrechnung (Zerlegung des geltenden Falls von Stand D, Hebel nicht beschlossen)",
+ "jahr": 2028,
+ "kaufkraft": 2026,
+ "fall": "E mit CO₂ und Boden (Stundung ab 65, keine Umlage)",
+ "gesamt": {
+  "anteil_pct": null,
+  "mit_mehr_pct": 59.4,
+  "etwa_gleich_pct": 2.7,
+  "weniger_pct": 39.0,
+  "mittel_eur": 161,
+  "haushalte_mio": 41.1
+ },
+ "zehntel1": {
+  "gesamt": {
+   "anteil_pct": null,
+   "mit_mehr_pct": 39.9,
+   "etwa_gleich_pct": 13.1,
+   "weniger_pct": 51.2,
+   "mittel_eur": 0,
+   "haushalte_mio": 5.25
+  },
+  "gruppen": {
+   "Hauptperson Beamte": {
+    "anteil_pct": 0.0,
+    "mit_mehr_pct": 100.0,
+    "etwa_gleich_pct": 0.0,
+    "weniger_pct": 0.0,
+    "mittel_eur": 263,
+    "haushalte_mio": 0.0
+   },
+   "Hauptperson Minijob": {
+    "anteil_pct": 10.4,
+    "mit_mehr_pct": 15.2,
+    "etwa_gleich_pct": 16.8,
+    "weniger_pct": 70.8,
+    "mittel_eur": -31,
+    "haushalte_mio": 0.55
+   },
+   "Hauptperson Teilzeit": {
+    "anteil_pct": 4.5,
+    "mit_mehr_pct": 90.5,
+    "etwa_gleich_pct": 14.7,
+    "weniger_pct": 8.1,
+    "mittel_eur": 189,
+    "haushalte_mio": 0.24
+   },
+   "Hauptperson Vollzeit": {
+    "anteil_pct": 1.0,
+    "mit_mehr_pct": 100.0,
+    "etwa_gleich_pct": 0.0,
+    "weniger_pct": 0.0,
+    "mittel_eur": 493,
+    "haushalte_mio": 0.05
+   },
+   "Hauptperson selbständig": {
+    "anteil_pct": 1.5,
+    "mit_mehr_pct": 56.3,
+    "etwa_gleich_pct": 9.0,
+    "weniger_pct": 37.2,
+    "mittel_eur": 88,
+    "haushalte_mio": 0.08
+   },
+   "Rentner": {
+    "anteil_pct": 37.9,
+    "mit_mehr_pct": 72.9,
+    "etwa_gleich_pct": 16.4,
+    "weniger_pct": 18.2,
+    "mittel_eur": 44,
+    "haushalte_mio": 1.99
+   },
+   "ohne Erwerb (Bürgergeld)": {
+    "anteil_pct": 44.6,
+    "mit_mehr_pct": 10.6,
+    "etwa_gleich_pct": 9.7,
+    "weniger_pct": 80.8,
+    "mittel_eur": -63,
+    "haushalte_mio": 2.34
+   }
+  },
+  "aufstockung_heute_pct": 77.2,
+  "aufstockung_neu_pct": 76.5,
+  "mit_aufstockung_neu": {
+   "anteil_pct": null,
+   "mit_mehr_pct": 34.9,
+   "etwa_gleich_pct": 9.1,
+   "weniger_pct": 58.0,
+   "mittel_eur": -19,
+   "haushalte_mio": 4.02
+  },
+  "ohne_aufstockung_neu": {
+   "anteil_pct": null,
+   "mit_mehr_pct": 56.3,
+   "etwa_gleich_pct": 26.3,
+   "weniger_pct": 29.2,
+   "mittel_eur": 65,
+   "haushalte_mio": 1.23
+  },
+  "co2_eur_monat": 32,
+  "boden_eur_monat": -4,
+  "mittel_ohne_co2_eur": 32
+ },
+ "rentner": {
+  "mittel_eur": -395,
+  "mit_mehr_pct": 15.1,
+  "heute_netto_eur": 3236,
+  "neu_ohne_dividende_eur": 2456,
+  "dividende_eur": 344,
+  "altersausgleich_eur": 81,
+  "co2_eur": 50,
+  "boden_eur": -10,
+  "aufstockung_neu_pct": 6.8,
+  "eigentuemer": {
+   "anteil_pct": null,
+   "mit_mehr_pct": 8.4,
+   "etwa_gleich_pct": 2.3,
+   "weniger_pct": 90.3,
+   "mittel_eur": -533,
+   "haushalte_mio": 6.23
+  },
+  "mieter": {
+   "anteil_pct": null,
+   "mit_mehr_pct": 22.1,
+   "etwa_gleich_pct": 5.6,
+   "weniger_pct": 75.0,
+   "mittel_eur": -249,
+   "haushalte_mio": 5.92
+  },
+  "fuenftel": [
+   {
+    "fuenftel": 1,
+    "netto_heute_eur": 1316,
+    "anteil_pct": null,
+    "mit_mehr_pct": 44.3,
+    "etwa_gleich_pct": 13.4,
+    "weniger_pct": 48.4,
+    "mittel_eur": -16,
+    "haushalte_mio": 2.43
+   },
+   {
+    "fuenftel": 2,
+    "netto_heute_eur": 1943,
+    "anteil_pct": null,
+    "mit_mehr_pct": 26.7,
+    "etwa_gleich_pct": 0.2,
+    "weniger_pct": 73.3,
+    "mittel_eur": -115,
+    "haushalte_mio": 2.43
+   },
+   {
+    "fuenftel": 3,
+    "netto_heute_eur": 2725,
+    "anteil_pct": null,
+    "mit_mehr_pct": 4.4,
+    "etwa_gleich_pct": 6.1,
+    "weniger_pct": 92.5,
+    "mittel_eur": -259,
+    "haushalte_mio": 2.43
+   },
+   {
+    "fuenftel": 4,
+    "netto_heute_eur": 3710,
+    "anteil_pct": null,
+    "mit_mehr_pct": 0.0,
+    "etwa_gleich_pct": 0.0,
+    "weniger_pct": 100.0,
+    "mittel_eur": -457,
+    "haushalte_mio": 2.43
+   },
+   {
+    "fuenftel": 5,
+    "netto_heute_eur": 6482,
+    "anteil_pct": null,
+    "mit_mehr_pct": 0.0,
+    "etwa_gleich_pct": 0.0,
+    "weniger_pct": 100.0,
+    "mittel_eur": -1127,
+    "haushalte_mio": 2.43
+   }
+  ],
+  "verlust_summe_mrd_jahr": 59.0,
+  "verlierer_haushalte_mio": 10.32
+ },
+ "hebel": {
+  "H1_grundbedarf_co2": {
+   "kosten_mrd_jahr": 2.5,
+   "zehntel1": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 46.9,
+    "etwa_gleich_pct": 11.3,
+    "weniger_pct": 46.7,
+    "mittel_eur": 25,
+    "haushalte_mio": 5.25
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 60.4,
+    "etwa_gleich_pct": 2.5,
+    "weniger_pct": 38.3,
+    "mittel_eur": 166,
+    "haushalte_mio": 41.1
+   },
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 3.9,
+    "weniger_pct": 82.8,
+    "mittel_eur": -393,
+    "haushalte_mio": 12.15
+   }
+  },
+  "H2_besitzstand_rentner": {
+   "kosten_mrd_jahr_start": 59.0,
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 86.8,
+    "weniger_pct": 0.0,
+    "mittel_eur": 10,
+    "haushalte_mio": 12.15
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 59.4,
+    "etwa_gleich_pct": 27.2,
+    "weniger_pct": 14.5,
+    "mittel_eur": 280,
+    "haushalte_mio": 41.1
+   }
+  },
+  "H3_besitzstand_untere_haelfte": {
+   "median_netto_eur_monat": 2717,
+   "kosten_mrd_jahr_start": 8.5,
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 36.8,
+    "weniger_pct": 50.0,
+    "mittel_eur": -336,
+    "haushalte_mio": 12.15
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 59.4,
+    "etwa_gleich_pct": 12.4,
+    "weniger_pct": 29.2,
+    "mittel_eur": 178,
+    "haushalte_mio": 41.1
+   }
+  },
+  "H1_und_H3": {
+   "kosten_mrd_jahr_start": 11.1,
+   "zehntel1": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 46.9,
+    "etwa_gleich_pct": 18.1,
+    "weniger_pct": 39.9,
+    "mittel_eur": 28,
+    "haushalte_mio": 5.25
+   },
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 36.8,
+    "weniger_pct": 50.0,
+    "mittel_eur": -334,
+    "haushalte_mio": 12.15
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 60.4,
+    "etwa_gleich_pct": 12.2,
+    "weniger_pct": 28.6,
+    "mittel_eur": 183,
+    "haushalte_mio": 41.1
+   },
+   "dezile": [
+    28,
+    240,
+    225,
+    245,
+    296,
+    284,
+    303,
+    274,
+    198,
+    -187
+   ]
+  },
+  "H0_boden_mindestens_heute": {
+   "kosten_mrd_jahr": 1.5,
+   "zehntel1": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 39.9,
+    "etwa_gleich_pct": 47.1,
+    "weniger_pct": 17.3,
+    "mittel_eur": 24,
+    "haushalte_mio": 5.25
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 59.4,
+    "etwa_gleich_pct": 7.1,
+    "weniger_pct": 34.6,
+    "mittel_eur": 164,
+    "haushalte_mio": 41.1
+   },
+   "betroffene_haushalte_mio": 2.31
+  },
+  "H0_H1_H3": {
+   "kosten_mrd_jahr_start": 12.6,
+   "zehntel1": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 80.0,
+    "etwa_gleich_pct": 14.3,
+    "weniger_pct": 9.1,
+    "mittel_eur": 52,
+    "haushalte_mio": 5.25
+   },
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 36.8,
+    "weniger_pct": 50.0,
+    "mittel_eur": -334,
+    "haushalte_mio": 12.15
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 64.7,
+    "etwa_gleich_pct": 11.6,
+    "weniger_pct": 24.6,
+    "mittel_eur": 186,
+    "haushalte_mio": 41.1
+   },
+   "dezile": [
+    52,
+    240,
+    225,
+    245,
+    296,
+    284,
+    303,
+    274,
+    198,
+    -187
+   ],
+   "dezile_mit_mehr": [
+    80.0,
+    71.5,
+    54.2,
+    59.5,
+    63.9,
+    66.0,
+    67.4,
+    65.3,
+    63.1,
+    51.6
+   ]
+  },
+  "H4_einschleifzone": {
+   "bis_netto_eur_monat": 4015,
+   "kosten_mrd_jahr_start": 15.2,
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 15.1,
+    "etwa_gleich_pct": 39.5,
+    "weniger_pct": 47.3,
+    "mittel_eur": -290,
+    "haushalte_mio": 12.15
+   },
+   "fuenftel": [
+    20,
+    30,
+    -25,
+    -349,
+    -1127
+   ]
+  }
+ },
+ "grenzen": [
+  "Rentner: gleiche Zusammensetzung der Alterseinkommen für alle (Anteile GRV, andere, bAV, privat aus ASID); kleine Renten bestehen in Wirklichkeit fast ganz aus GRV, große haben mehr Betriebs-, Privat- und Beamtenversorgung.",
+  "B2: politischer Anteil pauschal 31 % für jede Rente; in Wirklichkeit konzentrieren sich nicht beitragsgedeckte Teile (Hinterbliebenenrente, Mütterrente, Grundrente, Zurechnungszeiten) bei Frauen und kleinen Renten.",
+  "Boden heute und neu: Rentner werden heute nur bis zur Grundsicherung aufgestockt, wenn sie unter dem Bedarf liegen (volle Inanspruchnahme angenommen); verdeckte Armut im Alter ist nicht abgebildet.",
+  "Zehntel nach dem Äquivalenzeinkommen heute: Rentner und Erwerbshaushalte stehen in derselben Rangfolge; Vermögen bleibt außer Betracht (Eigentum nur über eine Quote nach Rang).",
+  "Zeit: eine Momentaufnahme 2028 ohne Kohorten. Bestandsrentner, rentennahe Jahrgänge und künftige Rentner unterscheiden sich in B2 stark; der Start ist frühestens 2032 (Vorgabe der Initiative 18.12.2026).",
+  "CO₂ und Label treffen auch Haushalte am Boden, deren Aufstockung den Grundbedarf zu heutigen Preisen sichert, nicht zu Preisen mit CO₂-Preis 150 €/t."
+ ],
+ "zeitpfad_besitzstand": {
+  "abschmelzend": {
+   "H3_untere_haelfte": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 8.5,
+     "2033": 6.4,
+     "2034": 4.6,
+     "2037": 1.1,
+     "2042": 0.0,
+     "2047": 0.0,
+     "2052": 0.0,
+     "2057": 0.0,
+     "2062": 0.0,
+     "2072": 0.0
+    },
+    "barwert_mrd": 26.0,
+    "rentennah_barwert_mrd": 5.0,
+    "summe_barwert_mrd": 31.0,
+    "halbiert_nach_jahren": 3,
+    "unter_10_pct_nach_jahren": 6
+   },
+   "H4_einschleifzone": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 15.2,
+     "2033": 10.7,
+     "2034": 7.1,
+     "2037": 1.8,
+     "2042": 0.0,
+     "2047": 0.0,
+     "2052": 0.0,
+     "2057": 0.0,
+     "2062": 0.0,
+     "2072": 0.0
+    },
+    "barwert_mrd": 42.0,
+    "rentennah_barwert_mrd": 9.0,
+    "summe_barwert_mrd": 51.0,
+    "halbiert_nach_jahren": 2,
+    "unter_10_pct_nach_jahren": 6
+   },
+   "H2_alle": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 59.0,
+     "2033": 48.0,
+     "2034": 38.2,
+     "2037": 16.2,
+     "2042": 1.4,
+     "2047": 0.0,
+     "2052": 0.0,
+     "2057": 0.0,
+     "2062": 0.0,
+     "2072": 0.0
+    },
+    "barwert_mrd": 228.0,
+    "rentennah_barwert_mrd": 47.0,
+    "summe_barwert_mrd": 275.0,
+    "halbiert_nach_jahren": 4,
+    "unter_10_pct_nach_jahren": 8
+   },
+   "annahmen": {
+    "ueberleben": {
+     "5": 0.758,
+     "10": 0.536,
+     "20": 0.192,
+     "30": 0.029
+    },
+    "gompertz_a": 0.01154,
+    "start_jahr": 2032,
+    "jahre": 45,
+    "inflation": 0.02,
+    "fondszins": 2.45,
+    "e65": 19.6,
+    "gompertz_b": 0.095,
+    "zugang_anteil": 0.05,
+    "zugang_auslauf_jahre": 10,
+    "einschleif_bis_quantil": 0.75
+   }
+  },
+  "real_lebenslang": {
+   "H3_untere_haelfte": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 8.5,
+     "2033": 8.1,
+     "2034": 7.7,
+     "2037": 6.5,
+     "2042": 4.6,
+     "2047": 2.9,
+     "2052": 1.4,
+     "2057": 0.5,
+     "2062": 0.1,
+     "2072": 0.0
+    },
+    "barwert_mrd": 87.0,
+    "rentennah_barwert_mrd": 18.0,
+    "summe_barwert_mrd": 105.0,
+    "halbiert_nach_jahren": 11,
+    "unter_10_pct_nach_jahren": 23
+   },
+   "H4_einschleifzone": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 15.2,
+     "2033": 14.5,
+     "2034": 13.7,
+     "2037": 11.5,
+     "2042": 8.2,
+     "2047": 5.3,
+     "2052": 2.4,
+     "2057": 0.8,
+     "2062": 0.2,
+     "2072": 0.0
+    },
+    "barwert_mrd": 155.0,
+    "rentennah_barwert_mrd": 32.0,
+    "summe_barwert_mrd": 187.0,
+    "halbiert_nach_jahren": 11,
+    "unter_10_pct_nach_jahren": 23
+   },
+   "H2_alle": {
+    "start_jahr": 2032,
+    "kosten_mrd": {
+     "2032": 59.0,
+     "2033": 56.1,
+     "2034": 53.2,
+     "2037": 44.7,
+     "2042": 31.7,
+     "2047": 20.3,
+     "2052": 10.5,
+     "2057": 4.1,
+     "2062": 1.2,
+     "2072": 0.0
+    },
+    "barwert_mrd": 609.0,
+    "rentennah_barwert_mrd": 126.0,
+    "summe_barwert_mrd": 734.0,
+    "halbiert_nach_jahren": 11,
+    "unter_10_pct_nach_jahren": 24
+   },
+   "annahmen": {
+    "ueberleben": {
+     "5": 0.758,
+     "10": 0.536,
+     "20": 0.192,
+     "30": 0.029
+    },
+    "gompertz_a": 0.01154,
+    "start_jahr": 2032,
+    "jahre": 45,
+    "inflation": 0.0,
+    "fondszins": 2.45,
+    "e65": 19.6,
+    "gompertz_b": 0.095,
+    "zugang_anteil": 0.05,
+    "zugang_auslauf_jahre": 10,
+    "einschleif_bis_quantil": 0.75
+   }
+  }
+ },
+ "pruefwerte": {
+  "grundsicherung_alter_empfaenger_mio": 0.764
+ },
+ "variante_nur_grv": {
+  "hinweis": "Alle Alterseinkommen als GRV-Rente (Zusammensetzung kleiner Renten, obere Schranke der Kürzung); nur Rentner.",
+  "rentner": {
+   "mittel_eur": -652,
+   "mit_mehr_pct": 8.2,
+   "heute_netto_eur": 3236,
+   "neu_ohne_dividende_eur": 2198,
+   "dividende_eur": 344,
+   "altersausgleich_eur": 81,
+   "co2_eur": 49,
+   "boden_eur": -10,
+   "aufstockung_neu_pct": 10.9,
+   "eigentuemer": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 4.4,
+    "etwa_gleich_pct": 0.7,
+    "weniger_pct": 95.1,
+    "mittel_eur": -834,
+    "haushalte_mio": 6.23
+   },
+   "mieter": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 12.2,
+    "etwa_gleich_pct": 2.3,
+    "weniger_pct": 86.8,
+    "mittel_eur": -460,
+    "haushalte_mio": 5.92
+   },
+   "fuenftel": [
+    {
+     "fuenftel": 1,
+     "netto_heute_eur": 1316,
+     "anteil_pct": null,
+     "mit_mehr_pct": 37.1,
+     "etwa_gleich_pct": 3.9,
+     "weniger_pct": 60.8,
+     "mittel_eur": -89,
+     "haushalte_mio": 2.43
+    },
+    {
+     "fuenftel": 2,
+     "netto_heute_eur": 1943,
+     "anteil_pct": null,
+     "mit_mehr_pct": 3.7,
+     "etwa_gleich_pct": 3.4,
+     "weniger_pct": 94.4,
+     "mittel_eur": -278,
+     "haushalte_mio": 2.43
+    },
+    {
+     "fuenftel": 3,
+     "netto_heute_eur": 2725,
+     "anteil_pct": null,
+     "mit_mehr_pct": 0.0,
+     "etwa_gleich_pct": 0.0,
+     "weniger_pct": 100.0,
+     "mittel_eur": -491,
+     "haushalte_mio": 2.43
+    },
+    {
+     "fuenftel": 4,
+     "netto_heute_eur": 3710,
+     "anteil_pct": null,
+     "mit_mehr_pct": 0.0,
+     "etwa_gleich_pct": 0.0,
+     "weniger_pct": 100.0,
+     "mittel_eur": -751,
+     "haushalte_mio": 2.43
+    },
+    {
+     "fuenftel": 5,
+     "netto_heute_eur": 6482,
+     "anteil_pct": null,
+     "mit_mehr_pct": 0.0,
+     "etwa_gleich_pct": 0.0,
+     "weniger_pct": 100.0,
+     "mittel_eur": -1648,
+     "haushalte_mio": 2.43
+    }
+   ],
+   "verlust_summe_mrd_jahr": 95.6,
+   "verlierer_haushalte_mio": 11.16
+  },
+  "hebel_H3": {
+   "median_netto_eur_monat": 2717,
+   "kosten_mrd_jahr_start": 17.7,
+   "rentner": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 8.2,
+    "etwa_gleich_pct": 42.5,
+    "weniger_pct": 50.0,
+    "mittel_eur": -530,
+    "haushalte_mio": 12.15
+   },
+   "gesamt": {
+    "anteil_pct": null,
+    "mit_mehr_pct": 57.4,
+    "etwa_gleich_pct": 14.1,
+    "weniger_pct": 29.3,
+    "mittel_eur": 120,
+    "haushalte_mio": 41.1
+   }
+  },
+  "zeitpfad_besitzstand": {
+   "abschmelzend": {
+    "H3_untere_haelfte": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 17.7,
+      "2033": 14.6,
+      "2034": 11.9,
+      "2037": 5.7,
+      "2042": 0.7,
+      "2047": 0.0,
+      "2052": 0.0,
+      "2057": 0.0,
+      "2062": 0.0,
+      "2072": 0.0
+     },
+     "barwert_mrd": 73.0,
+     "rentennah_barwert_mrd": 15.0,
+     "summe_barwert_mrd": 88.0,
+     "halbiert_nach_jahren": 4,
+     "unter_10_pct_nach_jahren": 9
+    },
+    "H4_einschleifzone": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 29.5,
+      "2033": 23.8,
+      "2034": 18.8,
+      "2037": 8.0,
+      "2042": 0.9,
+      "2047": 0.0,
+      "2052": 0.0,
+      "2057": 0.0,
+      "2062": 0.0,
+      "2072": 0.0
+     },
+     "barwert_mrd": 114.0,
+     "rentennah_barwert_mrd": 23.0,
+     "summe_barwert_mrd": 137.0,
+     "halbiert_nach_jahren": 3,
+     "unter_10_pct_nach_jahren": 8
+    },
+    "H2_alle": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 95.6,
+      "2033": 82.3,
+      "2034": 70.2,
+      "2037": 40.4,
+      "2042": 10.5,
+      "2047": 1.0,
+      "2052": 0.0,
+      "2057": 0.0,
+      "2062": 0.0,
+      "2072": 0.0
+     },
+     "barwert_mrd": 478.0,
+     "rentennah_barwert_mrd": 99.0,
+     "summe_barwert_mrd": 577.0,
+     "halbiert_nach_jahren": 5,
+     "unter_10_pct_nach_jahren": 11
+    },
+    "annahmen": {
+     "ueberleben": {
+      "5": 0.758,
+      "10": 0.536,
+      "20": 0.192,
+      "30": 0.029
+     },
+     "gompertz_a": 0.01154,
+     "start_jahr": 2032,
+     "jahre": 45,
+     "inflation": 0.02,
+     "fondszins": 2.45,
+     "e65": 19.6,
+     "gompertz_b": 0.095,
+     "zugang_anteil": 0.05,
+     "zugang_auslauf_jahre": 10,
+     "einschleif_bis_quantil": 0.75
+    }
+   },
+   "real_lebenslang": {
+    "H3_untere_haelfte": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 17.7,
+      "2033": 16.8,
+      "2034": 15.9,
+      "2037": 13.4,
+      "2042": 9.5,
+      "2047": 6.1,
+      "2052": 3.1,
+      "2057": 1.1,
+      "2062": 0.3,
+      "2072": 0.0
+     },
+     "barwert_mrd": 182.0,
+     "rentennah_barwert_mrd": 37.0,
+     "summe_barwert_mrd": 219.0,
+     "halbiert_nach_jahren": 11,
+     "unter_10_pct_nach_jahren": 23
+    },
+    "H4_einschleifzone": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 29.5,
+      "2033": 28.1,
+      "2034": 26.6,
+      "2037": 22.4,
+      "2042": 15.8,
+      "2047": 10.2,
+      "2052": 5.1,
+      "2057": 1.8,
+      "2062": 0.5,
+      "2072": 0.0
+     },
+     "barwert_mrd": 303.0,
+     "rentennah_barwert_mrd": 63.0,
+     "summe_barwert_mrd": 366.0,
+     "halbiert_nach_jahren": 11,
+     "unter_10_pct_nach_jahren": 23
+    },
+    "H2_alle": {
+     "start_jahr": 2032,
+     "kosten_mrd": {
+      "2032": 95.6,
+      "2033": 90.8,
+      "2034": 86.1,
+      "2037": 72.4,
+      "2042": 51.3,
+      "2047": 32.9,
+      "2052": 17.5,
+      "2057": 7.2,
+      "2062": 2.1,
+      "2072": 0.0
+     },
+     "barwert_mrd": 989.0,
+     "rentennah_barwert_mrd": 204.0,
+     "summe_barwert_mrd": 1193.0,
+     "halbiert_nach_jahren": 11,
+     "unter_10_pct_nach_jahren": 24
+    },
+    "annahmen": {
+     "ueberleben": {
+      "5": 0.758,
+      "10": 0.536,
+      "20": 0.192,
+      "30": 0.029
+     },
+     "gompertz_a": 0.01154,
+     "start_jahr": 2032,
+     "jahre": 45,
+     "inflation": 0.0,
+     "fondszins": 2.45,
+     "e65": 19.6,
+     "gompertz_b": 0.095,
+     "zugang_anteil": 0.05,
+     "zugang_auslauf_jahre": 10,
+     "einschleif_bis_quantil": 0.75
+    }
+   }
+  }
+ }
+}

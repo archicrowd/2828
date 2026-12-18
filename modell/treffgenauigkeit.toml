@@ -1,0 +1,23 @@
+# Treffgenauigkeit der Haushaltsrechnung in Stand D: Zerlegung des untersten Zehntels und der Rentner (Logbuch v5.2.0). modell/treffgenauigkeit.py
+version = "v5.2.0"
+jahr = 2028
+
+[schwellen]
+gleich_eur_monat = 20          # |Mehr| unter 20 € im Monat gilt als „etwa gleich“ (wie auf der Seite)
+
+[pruefwerte]
+# Amtliche Vergleichswerte zur Einordnung der Zerlegung (nicht geeicht)
+grundsicherung_alter_empfaenger_mio = 0.764      # Destatis, Grundsicherung im Alter und bei Erwerbsminderung, Empfänger außerhalb von Einrichtungen ab Altersgrenze (wie mikro_rentner_de.toml)
+
+[zeit]
+# Zeitpfad des Besitzstands für Bestandsrentner (Vorgabe der Initiative 18.12.2026: Start frühestens in fünf Jahren)
+start_jahr = 2032                 # frühester Start; die Haushaltsstruktur 2028 gilt als Näherung für den Bestand am Start (Annahme)
+jahre = 45
+inflation = 0.02                  # Besitzstand nominal eingefroren; schmilzt real mit der Inflation (EZB-Ziel 2 %, Annahme)
+fondszins = 2.45                  # Abzinsung wie Altlastendienst (stand_d.toml)
+e65 = 19.6                        # fernere Lebenserwartung mit 65 (Destatis Sterbetafel 2022/24, Mittel Frauen/Männer gerundet; an der Quelle zu prüfen)
+gompertz_b = 0.095                # Steigung der Sterblichkeit je Lebensjahr (Annahme, übliche Größenordnung)
+# Rentennahe Jahrgänge: Zugang je Jahr als Anteil am Bestand, Besitzstand läuft über zehn Jahre linear aus (Annahme)
+zugang_anteil = 0.05
+zugang_auslauf_jahre = 10
+einschleif_bis_quantil = 0.75     # H4: Schutz sinkt linear vom Median bis zum 3. Quartil der Rentnernetto heute (Vorschlag gegen die Kante bei H3)
