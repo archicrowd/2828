@@ -1,0 +1,8 @@
+# Haushalt Deutschland 2028 in Stand D (modell/haushaltsplan_d.py, Logbuch v5.1.0): Flussbild der Webseite und Vorzeichenwechsel der Lasten.
+# Grundlage: haushaltsplan_de.json (Eurostat 2024; Stand C 2028, Deutschland) und die Stellschrauben von Stand D (stellschrauben/modell_e).
+version = "v5.1.0"
+schrauben_einnahmen = ["Kapital 40 %", "Boden 2.0 %", "Subventionen mittel"]   # Mehr gegen Stand C, % BIP 2028
+schrauben_ausgaben = { "Gesundheit digital mittel" = "Gesundheit", "Staatsebene digital verschlankt" = "Allgemeine" }
+vermoegen_mehr_pct_bip = 0.24      # Vermögensteuer 1,5 % ab 1 Mio. € gegen Stand C (anteil_drittel, PHF)
+# Vorzeichenwechsel: Zuordnung der Einnahmen zu Quellen (Annahme: Einkommensteuer und alle Sozialbeiträge als Last auf Arbeit;
+# die Einkommensteuer enthält auch Renten und Kapitalerträge, soweit nicht gesondert ausgewiesen)

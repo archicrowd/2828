@@ -6086,6 +6086,36 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.1.0 — Haushalt Deutschland in Stand D (Flussbild, Vorzeichenwechsel); zweiter Vorentwurf der deutschen Webseite
+
+**Art der Änderung: MINOR (neue Prüfrechnung, Webseitenentwurf; geltende Zahlen unverändert).** 18. Dezember 2026.
+
+**Auftrag der Initiative (17.12.2026):** Vorentwurf deutlich stärker an Aufbau und Inhalten der vorhandenen Seite ausrichten. Zehntel und Altlasten sind kein Hauptthema und stehen am Ende. Im Mittelpunkt stehen der Vorzeichenwechsel im Zeitalter der Digitalisierung (Arbeit kann nicht Hauptstütze des Aufkommens bleiben) und das „große Erbe“, dessen Früchte als Dividende an alle gehen, abgegrenzt vom kleinen, steuerfreien persönlichen Erbe. Erhalten bleiben die Grafiken Label, Geldfluss (heute und im Konzept), Nachhaltigkeit und Teilnehmerstaaten mit Weltkarte. Dazu: Verteilung nach Einkommenszehnteln leichter lesbar, die 17 Ziele als Liste mit dem, was das Konzept erreichen kann, Einladung an alle Menschen.
+
+**Rechnung:** `modell/haushaltsplan_d.py` (+ `.toml`) → `daten/aggregate/haushaltsplan_d.json` (Stufe nach `stand_d` in `alles.py`).
+- Grundlage: Haushaltsplan Deutschland Stand C (`haushaltsplan_de.json`) mit den Stellschrauben von Stand D (Nicht-Arbeit 40 %, Boden 2 % voll eingeführt, Vermögensteuer 1,5 % ab 1 Mio. €, CO₂ 150 €/t, Subventionsabbau); Dividende und Altlastendienst aus `stand_d.json`; Altrenten nach B2 für Deutschland aus `rentenanspruch_neustart.json`.
+- **Ergebnis (% BIP 2028, DE):** Steuern 33.80; Altlastendienst 3.38; Ausgaben Dividende 4.67, Gesundheit 7.05, Netz 2.39, Bildung 5.21; Fonds: Renten nach B2 und Altersausgleich 8.96, Zinsen 1.04, Kredite 6.62; konsolidiert 43.8.
+- **Rest nach den Ausgaben: 2.55 % BIP** („Rücklage und Ausgleich“). Im Mischland von Modell E liegt die Rücklage 2028 bei rund 0,2 % BIP. Die Abweichung ist nicht geklärt (R36): Deutschland hat eine überdurchschnittliche Basis, die Dividende ist für alle Teilnehmerstaaten im Durchschnitt gerechnet, und Posten der Staatsebene sind im deutschen Plan anders abgegrenzt. Der Rest wird auf der Seite offen ausgewiesen und nicht als Spielraum bezeichnet.
+- **Vorzeichenwechsel (Anteil am Aufkommen):** Arbeit 66.2 % → 30.9 %; Kapital, Unternehmen, Boden, Erbe, Vermögen 8.6 % → 26.1 %; Konsum 24.1 % → 35.6 %; Klima 1.0 % → 7.3 %. Annahme: Einkommensteuer und alle Sozialbeiträge gelten als Last auf Arbeit; die Einkommensteuer enthält auch Renten und Kapitalerträge, soweit nicht gesondert erfasst. Der Anteil der Arbeit heute ist dadurch eher überzeichnet.
+
+**Webseite:** `seite/werkzeuge/stand_d_bau.py` neu (zweite Fassung). Grundlage ist jetzt die vorhandene Seite `seite/stand-c/de.html`; das Skript ändert sie abschnittsweise.
+- Neu: Abschnitte „Der Vorzeichenwechsel“ (zwei Balken heute/Goldenes Drittel) und „Das große Erbe“ (kleines Erbe frei, großes Erbe trägt mit; Dividendenpaket 679 €) nach „Das heutige System“.
+- Konzeptkarten auf Stand D (40 %, Boden 2 % mit Stundung, Vermögen ab 1 Mio. €, Label 7/13/19/27/33⅓, CO₂ 150 €/t, Dividende als fester Anteil).
+- Geldfluss mit Daten aus `haushaltsplan_d.json`; Band „Altlastendienst (höchstens ein Zehntel)“ statt Zuschlag.
+- Verteilung nach Einkommenszehnteln mit Leseanleitung (Gruppe 1 = die 10 % mit den niedrigsten Einkommen); Gini-Teil und Vergleichstabelle von Stand C verborgen.
+- Zeitpfad als Treppe des festen Anteils; 17 Ziele als Liste mit eigenen nummerierten Kacheln (keine offiziellen UN-Symbole im Entwurf); „Was von gestern bleibt“ (Zehntel, Rückgabe der Beiträge, Rangfolge bei Knappheit) am Ende; Einladung zum Mitdenken an alle.
+- Rechner und 100-€-Regler (Zahlen von Stand C) verborgen, bis sie umgestellt sind (R34). Weltkarte, Kommunenrechner und Geldfluss laufen ohne Skriptfehler (Prüfung im Browser bei 1280 und 400 px, keine waagrechte Verschiebung).
+
+**Befund zur Aussage „untere 9 von 10“:** Im Mittel haben die Zehntel 2 bis 9 deutlich mehr (+172 bis +304 €), Zehntel 1 im Mittel +1 €; dort haben nur 40 % der Haushalte mehr. Die Seite sagt deshalb „mehr oder gleich viel, in acht davon deutlich mehr“ und färbt Zehntel 1 grau. Höherer Satz auf Kapitaleinkommen und Vermögensteuer sind noch nicht je Haushalt eingerechnet (R29).
+
+**Datenquelle:** Eurostat, Staatsfinanzen 2024 (vorläufig), über `haushaltsplan_de.json`; Projektrechnungen `stand_d.json`, `rentenanspruch_neustart.json`.
+
+**Bewegte Zahl:** keine geltende Zahl. Neu ausgewiesen: Anteil der Arbeit am Aufkommen DE 66.2 % → 30.9 %; Rest Deutschland 2028 2.55 % BIP (R36).
+
+**Wodurch aufgefallen:** Auftrag der Initiative; Rest beim Aufstellen des Flussbilds für Deutschland.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6175,7 +6205,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.0.0
+## 7 | Offene Punkte, Stand v5.1.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6220,6 +6250,8 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R33 | **Webseite (v4.109):** Umstellung der geltenden Rechnung auf Modell E (Stand D) beschließen; danach Texte (sechs Sprachen), Geldfluss mit zwei Bändern, Grafik der Dividende, Rechner; externe Prüfung und Beteiligung Betroffener | Webseite, Konzept, Kennzahlen | v4.109 |
 | R34 | **Dokumente auf Stand D (v5.0.0):** Konzept und Kurzfassung (`konzept33-bau.js`), Working Paper, Forschungsseite, Webseite in sechs Sprachen, Rechner, Geldfluss-Grafik, übrige Abschnitte von `KENNZAHLEN.md`; fällige Garantien (E28) beziffern | Dokumente, Webseite | v5.0.0 |
 | R35 | **Rentner in Stand D (v5.0.0):** 15 % der Rentnerhaushalte besser als heute, im Mittel −394 €. Politischen Anteil je Person aus der Art der Entgeltpunkte statt pauschal 31 %; Altersausgleich und Übergang für Bestandsrentner prüfen; Satz auf Kapitaleinkommen und Vermögensteuer in die Mikrosimulation | Rentner, Akzeptanz | v5.0.0 |
+| R36 | **Rest im Haushalt Deutschland (v5.1.0):** Stand D lässt in Deutschland 2028 nach allen Ausgaben 2,55 % BIP übrig, im Mischland von Modell E nur rund 0,2 % BIP Rücklage. Abgrenzung der Staatsebene, Basis DE gegen Durchschnitt und Verrechnung je Staat klären; vor Veröffentlichung entscheiden, ob der Rest in die Rücklage, an die Gemeinschaft oder an die Dividende geht | Dividende DE, Geldfluss der Seite | v5.1.0 |
+| R37 | **Unterstes Zehntel (v5.1.0):** im Mittel +1 €, nur 40 % der Haushalte mit mehr. Ursachen trennen (Rentner, Bezieher von Bürgergeld, Studierende); Aussage „untere 9 von 10“ erst nach Klärung verwenden | Akzeptanz, Text der Seite | v5.1.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 

@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
-"""Webseite Stand D, deutscher Vorentwurf (v5.0.0). Liest daten/aggregate/stand_d.json, zehntel_herleitung.json, gesamtlast33.json
-und schreibt seite/stand-d/de.html. Alle Zahlen kommen aus den Ergebnisdateien; Texte stehen hier. Nicht veröffentlicht, ohne Impressum.
-Farben und Schriften wie die Seite Stand C (Space Grotesk, Source Serif 4, IBM Plex Mono); im Vorentwurf über Google Fonts geladen."""
+"""Webseite Stand D, deutscher Vorentwurf, zweite Fassung (v5.1.0).
+
+Grundlage ist die vorhandene Seite seite/stand-c/de.html (Aufbau, Gestaltung, Grafiken: Stufentarif, Label, Ebenen, Geldfluss, Kommunenrechner,
+Weltkarte der Teilnehmerstaaten, Vereinte Nationen). Dieses Skript übernimmt sie und ändert Abschnitt für Abschnitt:
+  - Kopf: Vorzeichenwechsel im Zeitalter der Digitalisierung, das große Erbe, Kennzahlen von Stand D;
+  - neu: „Der Vorzeichenwechsel“ (Quellen der Lasten heute und im Goldenen Drittel) und „Das große Erbe“ (Dividendenpaket);
+  - Konzept: Regeln von Stand D, Label 7/13/19/27, Dividende als fester Anteil;
+  - Geldfluss: Daten von Stand D (haushaltsplan_d.json), Altlastendienst statt Altlastenzuschlag;
+  - Chancen: neue Verteilung nach Einkommenszehnteln statt Gini;
+  - Zeitpfad: die Dividende wächst mit dem Fortschritt;
+  - neu: die 17 Ziele mit dem, was das Konzept für jedes erreichen kann;
+  - neu, am Ende: „Was von gestern bleibt“ (Altlasten, ein Zehntel, Rückgabe der Beiträge);
+  - Mitmachen: Einladung an alle.
+Elemente mit Zahlen aus Stand C, die Skripte der Seite brauchen (Rechner, 100-€-Regler, alter Zeitpfad, Gini), bleiben verborgen im Dokument.
+Zahlen aus stand_d.json und haushaltsplan_d.json. Ausgabe: seite/stand-d/de.html (nicht veröffentlicht, ohne Impressum).
+"""
 import html
 import json
 from pathlib import Path
 
 W = Path(__file__).resolve().parents[2]
 AGG = W / "daten" / "aggregate"
-D = json.loads((AGG / "stand_d.json").read_text(encoding="utf-8"))
-Z = json.loads((AGG / "zehntel_herleitung.json").read_text(encoding="utf-8"))
-GL = json.loads((AGG / "gesamtlast33.json").read_text(encoding="utf-8"))
+SD = json.loads((AGG / "stand_d.json").read_text(encoding="utf-8"))
+HP = json.loads((AGG / "haushaltsplan_d.json").read_text(encoding="utf-8"))
+S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 AUS = W / "seite" / "stand-d" / "de.html"
-
-g, a, h, L = D["grundsystem"], D["altlastendienst"], D["haushalte"], D["gesamtlast_pct_bip"]
-P = D["parameter"]["grundsystem"]
-p28, p60 = g["paket"]["2028"], g["paket"]["2060"]
-fall = h["faelle"]["E mit CO₂ und Boden (Stundung ab 65, keine Umlage)"]
-heute = GL["heute"]
-zentral = {(r["zins"], r["frist"]): r["anteil_steuern_pct"] for r in Z["noetiger_anteil"] if r["politischer_anteil"] == 0.31}
-anker = Z["anker"]
 e = html.escape
+
+g, a, hh = SD["grundsystem"], SD["altlastendienst"], SD["haushalte"]
+P = SD["parameter"]["grundsystem"]
+p28, p60 = g["paket"]["2028"], g["paket"]["2060"]
+fall = hh["faelle"]["E mit CO₂ und Boden (Stundung ab 65, keine Umlage)"]
+vz = HP["vorzeichen"]
 
 
 def de(x, n=0):
-    """Zahl deutsch formatiert."""
     s = f"{x:,.{n}f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -33,285 +43,332 @@ def eur(x):
     return de(x) + " €"
 
 
-# ---------------------------------------------------------------- Bausteine
-regeln = [
-    ("Arbeit", "Stufentarif mit harter Obergrenze", "höchstens ⅓",
-     "0 % bis zum Grundbedarf, dann 11, 19 und 25 % bis zum Eineinhalb-, Zwei- und Dreifachen, darüber 33⅓ %. Besteuert wird das Brutto, ohne Abzüge und ohne Splitting."),
-    ("Arbeit", "Keine Sozialabgaben mehr", "0 % auf den Lohn",
-     "Gesundheit, Pflege und Absicherung werden aus Steuern bezahlt. Betriebe geben mindestens 80 % der gesparten Arbeitgeberbeiträge in den Lohn."),
-    ("Einkommen ohne Arbeit", "Wer ohne Arbeit verdient, trägt mehr", f"{de(P['nicht_arbeit_satz'])} %",
-     "Ein Satz für Zinsen, Dividenden, Kursgewinne, Unternehmensgewinne und Plattformen. Arbeit wird geschont, denn sie trägt das Land."),
-    ("Erbschaft", "Auch Geerbtes ist Einkommen", f"{de(P['nicht_arbeit_satz'])} %",
-     "Über dem doppelten Grundbedarf, ohne Verschonungsausnahmen. Wer Betrieb oder Haus erbt, kann stunden; für das selbst bewohnte Elternhaus gibt es einen Kredit zu 1 %."),
-    ("Boden", "Kommunen und Regionen besteuern den Boden", f"{de(P['boden_satz'])} % des Bodenwerts",
-     "Nur das Grundstück zählt, nicht das Haus. Nicht auf Mieten umlegbar. Eigentümer ab 65 können stunden. Eingeführt in drei Schritten bis 2030."),
-    ("Vermögen", "Große Vermögen tragen mit", f"{de(P['vermoegen']['satz'], 1)} % ab 1 Mio. €",
-     "Je Haushalt; die Bodenabgabe wird angerechnet. Vermögen darunter bleibt unberührt."),
-    ("Konzerne und Plattformen", "Besteuert wird, wo die Kunden sitzen", f"{de(P['nicht_arbeit_satz'])} % am Ort der Nutzung",
-     "Das gilt ausdrücklich für digitale Plattformen. Gewinne lassen sich verschieben, Kundschaft nicht."),
-    ("Konsum", "Die Mehrwertsteuer wird zum Label", " · ".join(f"{x} %" for x in P["label"]) + " · S 33⅓ %",
-     "Wie beim Energielabel: Grundbedarf und Reparatur günstig, Standardgüter in der Mitte, Schädliches (Tabak, Alkohol, Kraftstoffe, Verbrenner) zu einem Drittel."),
-    ("Klima", "CO₂-Preis mit Rückgabe an alle", f"{de(P['co2_preis'])} € je Tonne",
-     "Die Einnahmen gehen an den Fonds; die Dividende erhält dafür einen festen Betrag. Wer wenig verbraucht, gewinnt."),
-]
-regeln_html = "".join(f'<article class="regel"><p class="art">{e(t)}</p><h3>{e(h_)}</h3><p class="wert">{e(w)}</p><p>{e(x)}</p></article>' for t, h_, w, x in regeln)
+def _finde(alt):
+    """Die Seite setzt vor % und € ein geschütztes Leerzeichen; beide Schreibweisen zulassen."""
+    for v in (alt, alt.replace(" %", "\xa0%").replace(" €", "\xa0€"), alt.replace(" %", "\xa0%")):
+        if v in S:
+            return v
+    raise SystemExit(f"nicht gefunden: {alt[:80]}")
 
-jahre = [("2028", p28), ("2035", g["paket"]["2035"]), ("2045", g["paket"]["2045"]), ("2060", p60)]
-gmax = max(p["gesamt_erwachsen"] for _, p in jahre)
-div_rows = "".join(
-    f'<div class="zeile"><span class="j">{j}</span><div class="spur"><i class="bar" style="width:{p["bar_erwachsen"] / gmax * 100:.1f}%"></i>'
-    f'<i class="netz" style="width:{p["netz_x_je_einwohner"] / gmax * 100:.1f}%"></i></div>'
-    f'<span class="z"><b>{eur(p["gesamt_erwachsen"])}</b> · bar {eur(p["bar_erwachsen"])} · {de(p["anteil_grundbedarf_pct"], 1)} %</span></div>' for j, p in jahre)
-treppe = "".join(f'<li style="--h:{v / 40 * 100:.0f}%"><span>{de(v, 1)} %</span><em>{j}</em></li>' for j, v in g["fortschritt"])
 
-fs = a["fondsschuld"]
-fmax = max(fs.values())
-fonds_rows = "".join(f'<div class="zeile"><span class="j">{j}</span><div class="spur"><i class="schuld{" unter" if v <= 60 else ""}" style="width:{v / fmax * 100:.1f}%"></i>'
-                     f'<b class="linie" style="left:{60 / fmax * 100:.1f}%"></b></div><span class="z">{de(v)} % BIP</span></div>' for j, v in fs.items())
+def ersetze(alt, neu, n=1):
+    global S
+    S = S.replace(_finde(alt), neu, n)
 
-anker_rows = [
-    ("Altlast gleichmäßig über 70 Jahre, Fondszins 2,0 %", zentral[(2.0, 2098)]),
-    ("dito, Fondszins 2,45 %", zentral[(2.45, 2098)]),
-    ("Stabilitätsrat: Schwelle der Zins-Steuer-Quote des Bundes (2022)", anker["stabilitaetsrat_bund_zsq_schwelle_pct"][-1]),
-    ("Bundesmittel an die Rentenversicherung heute (2024)", anker["bundesmittel_rente_anteil_steuern_pct"]),
-    ("IWF und Weltbank: strengste Schwelle für arme Länder", anker["lic_dsf_schuldendienst_zu_einnahmen_pct"][0]),
-]
-amax = 15
-anker_html = "".join(f'<div class="zeile anker"><span class="t">{e(t)}</span><div class="spur"><i class="{"gold" if "70 Jahre" in t or "2,45" in t else "grau"}" style="width:{v / amax * 100:.1f}%"></i>'
-                     f'<b class="linie" style="left:{10 / amax * 100:.1f}%"></b></div><span class="z">{de(v, 1)} %</span></div>' for t, v in anker_rows)
 
-gruppen = [("Alle Haushalte", fall["gesamt"]), ("Erwerbsalter", fall["erwerbsalter"]), ("Mieter", fall["mieter"]), ("Eigentümer", fall["eigentuemer"]),
-           ("Rentner zur Miete", fall["rentner_mieter"]), ("Rentner mit Eigentum", fall["rentner_eigentuemer"])]
-gruppen_html = "".join(f'<tr><td>{e(n)}</td><td>{de(x["mit_mehr_pct"], 0)} %</td><td class="{"neg" if x["mittel_eur"] < 0 else "pos"}">{"+" if x["mittel_eur"] > 0 else ""}{eur(x["mittel_eur"])}</td></tr>' for n, x in gruppen)
+def zwischen(anfang, ende, neu, inklusiv=True):
+    """Ersetzt den Text von anfang bis ende (inklusiv: einschließlich ende)."""
+    global S
+    anfang, ende = _finde(anfang), _finde(ende)
+    i = S.index(anfang)
+    j = S.index(ende, i) + (len(ende) if inklusiv else 0)
+    S = S[:i] + neu + S[j:]
+
+
+def verbergen(anfang, ende):
+    """Legt den Bereich unsichtbar ab (bleibt für die Skripte im Dokument)."""
+    global S
+    anfang, ende = _finde(anfang), _finde(ende)
+    i = S.index(anfang)
+    j = S.index(ende, i) + len(ende)
+    S = S[:i] + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>" + S[j:]
+
+
+# ---------------------------------------------------------------- Kopf, Schriften, Hinweis
+ersetze("<title>Das Goldene Drittel</title>", "<title>Das Goldene Drittel – Vorentwurf Stand D</title>\n"
+        '<meta name="claude:search" content="Vorentwurf der deutschen Webseite des Steuerkonzepts Das Goldene Drittel, Stand D. Erklärt den Vorzeichenwechsel '
+        'der Steuern im Zeitalter der Digitalisierung, das große Erbe und das Dividendenpaket, die Regeln, den Geldfluss, die Verteilung nach Einkommen, '
+        'die 17 Nachhaltigkeitsziele und die Gemeinschaft der Staaten mit Weltkarte.">\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&'
+        'family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">')
+NEUCSS = """
+<style>
+.vorentwurf{background:#B8860B;color:#1b1300;font:500 14px/1.4 var(--disp);padding:8px 20px;text-align:center;margin:0}
+.vz{display:grid;gap:14px;margin-top:26px}.vz .zeile{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.vz .bar{display:flex;height:46px;border-radius:3px;overflow:hidden}.vz .bar i{display:flex;align-items:center;justify-content:center;color:#fff;font:600 13px var(--disp);white-space:nowrap;overflow:hidden;font-style:normal}
+.vz .lbl{font:600 15px var(--disp)}.vz .lbl small{display:block;font:400 12.5px var(--mono);color:var(--dim)}
+.q-arbeit{background:#B4452F}.q-konsum{background:#6497B8}.q-kapital{background:#0F3B5C}.q-klima{background:#1D7A4F}
+.vzleg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font:13px var(--disp)}.vzleg b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.vzzahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.vzzahl>div{background:var(--paper);padding:20px}.vzzahl .num{font:600 26px var(--mono);color:var(--accent)}.vzzahl .num.alt{color:var(--warn)}
+.erbe{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:22px}
+.konto{border:1.5px solid var(--ink);border-radius:3px;background:#fff;padding:24px}.konto .gross{font:600 52px/1 var(--mono);color:var(--ink);margin:8px 0 14px}
+.konto .st{display:flex;height:24px;border-radius:3px;overflow:hidden}.konto .st i:first-child{background:#1D7A4F}.konto .st i:last-child{background:#B9C9D6}
+.konto dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:14px 0 0;font:15px var(--disp)}.konto dd{margin:0;text-align:right;font-family:var(--mono)}
+.zwei-erbe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.zwei-erbe>div{border:1px solid var(--line);border-radius:3px;padding:18px;background:#fff}
+.zwei-erbe h3{font:700 17px var(--disp);margin-bottom:6px}
+@media(max-width:820px){.erbe{grid-template-columns:minmax(0,1fr)}.vz .zeile{grid-template-columns:minmax(0,1fr)}}
+.dezil{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:230px;margin-top:8px}
+.dezil .d{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center}.dezil .s{display:flex;align-items:flex-end}.dezil .s i{display:block;width:100%;border-radius:2px 2px 0 0}
+.dezil .w{font:600 13px var(--mono)}.dezil .n{font:12px var(--mono);color:var(--dim);margin-top:4px}
+.dezil .pos{background:#1D7A4F}.dezil .null{background:#9AA9B6}.dezil .neg{background:#B4452F}
+@media(max-width:560px){.dezil{gap:3px}.dezil .w{font-size:10px;letter-spacing:-.3px}.dezil .eu{display:none}}
+.dezachse{display:flex;justify-content:space-between;gap:12px;font:13px var(--disp);color:var(--dim);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.gruppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.gruppen>div{background:var(--paper);padding:16px}.gruppen b{display:block;font:600 22px var(--mono);color:var(--accent)}.gruppen span{font-size:14px;color:var(--dim)}
+.treppe{list-style:none;display:flex;align-items:flex-end;gap:8px;height:220px;margin:34px 0 30px;padding:0}
+.treppe li{flex:1;height:var(--h);background:#1D7A4F;border-radius:2px 2px 0 0;position:relative}
+.treppe li span{position:absolute;top:-22px;left:0;right:0;text-align:center;font:600 13px var(--mono)}.treppe li em{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font:12.5px var(--mono);color:var(--dim);font-style:normal}
+@media(max-width:560px){.treppe li span{font-size:10px}}
+.ziele17{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.ziele17::after{content:"";background:var(--paper)}
+.ziele17>div{background:var(--paper);display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;padding:16px 18px;align-items:start}
+.ziele17 .nr{width:62px;height:62px;border-radius:3px;display:grid;place-items:center;color:#fff;font:700 26px var(--disp)}
+.ziele17 h3{font:700 16px var(--disp);margin:0 0 4px}.ziele17 p{margin:0;font-size:15px;line-height:1.5}
+</style>
+</head>"""
+ersetze("</head>", NEUCSS)
+ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.1.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
+zwischen('<div class="tb-right">', '<span class="langsel">',
+         '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
+         '      <a class="opt" href="#chancen">Verteilung</a>\n      <a href="#ziele">17 Ziele</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
+         '      <a class="opt" href="#offen">Mitmachen</a>\n      <span class="langsel">', inklusiv=True)
+
+# ---------------------------------------------------------------- Hero
+zwischen('<p class="sub">Steuern können die Welt verändern!', '<p class="opensrc">',
+         '''<p class="sub">Steuern können die Welt verändern! Sie können lenken, dass Menschen sich nach gemeinsamen Zielen verhalten, einfach weil es sich für sie lohnt. Und weil Regeln akzeptiert werden, wenn sie fair sind.</p><p class="sub">Im Zeitalter der Digitalisierung kehrt sich das Vorzeichen um: Immer mehr Wert schaffen Maschinen, Software, Daten und Kapital. Die persönliche Arbeit kann nicht länger die Hauptlast des Staates tragen. Im „Goldenen Drittel“ trägt Arbeit höchstens ein Drittel – Einkünfte aus Kapital, Boden, großem Erbe, Plattformen und Automation tragen deutlich mehr.</p><p class="sub">Was Generationen aufgebaut haben – Wissen, Technik, Infrastruktur, Boden und Natur –, ist unser großes gemeinsames Erbe. Seine Früchte gehen jeden Monat als Dividende an alle. Das kleine persönliche Erbe bleibt steuerfrei.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#chancen">Wer gewinnt?</a>
+      <a class="btn ghost" href="#konzept">Konzept ansehen</a>
+    </div>
+    ''', inklusiv=False)
+zwischen('<div class="stamps">', '</p>\n  </div>\n</header>',
+         f'''<div class="stamps">
+      <div class="stamp"><div class="val">{eur(p28["bar_erwachsen"])}</div><div class="lbl">Dividende im Monat je Erwachsenem — {eur(p28["bar_kind"])} je Kind, dazu Gesundheit und Absicherung</div></div>
+      <div class="stamp"><div class="val">höchstens 33⅓ %</div><div class="lbl">auf jeden Euro aus Arbeit</div></div>
+      <div class="stamp"><div class="val">8 von 10</div><div class="lbl">Haushalten im Erwerbsalter haben mehr im Geldbeutel*</div></div>
+    </div>
+    <p class="fineprint" style="text-align:center;margin:16px auto 0">* Rechnung der Initiative für Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst: {de(fall["erwerbsalter"]["mit_mehr_pct"])} % der Haushalte im Erwerbsalter haben mehr, im Mittel {eur(fall["erwerbsalter"]["mittel_eur"])} im Monat.</p>
+  </div>
+</header>''')
+
+# ---------------------------------------------------------------- Vorzeichenwechsel und großes Erbe (neu, nach „problem“)
+hv, nvv = vz["heute_anteil_pct"], vz["neu_anteil_pct"]
+
+
+def balken(d):
+    namen = dict(arbeit=("q-arbeit", "Arbeit"), konsum=("q-konsum", "Konsum"), kapital_boden_vermoegen=("q-kapital", "Kapital, Boden, Erbe, Vermögen"), klima=("q-klima", "Klima"))
+    return "".join(f'<i class="{namen[k][0]}" style="width:{v}%" title="{namen[k][1]} {de(v)} %">{de(v) + " %" if v >= 6 else ""}</i>' for k, v in d.items())
+
+
+vorzeichen = f'''
+<section id="vorzeichen">
+  <div class="wrap">
+    <p class="kicker neu">Der Vorzeichenwechsel:</p>
+    <h2>Nicht mehr die Arbeit allein trägt den Staat.</h2>
+    <p class="lede">Heute kommen zwei Drittel aller Steuern und Abgaben aus der Arbeit von Menschen. Je mehr Maschinen, Software und Kapital leisten, desto weniger trägt diese Rechnung. Im Goldenen Drittel kehrt sich das Verhältnis um: Arbeit trägt weniger als ein Drittel, Kapital, Unternehmen, Plattformen, Boden, großes Erbe und große Vermögen tragen mehr als doppelt so viel wie heute.</p>
+    <div class="vz">
+      <div class="zeile"><div class="lbl">Heute<small>Steuern und Sozialbeiträge</small></div><div class="bar">{balken(hv)}</div></div>
+      <div class="zeile"><div class="lbl">Goldenes Drittel<small>Steuern 2028</small></div><div class="bar">{balken(nvv)}</div></div>
+    </div>
+    <div class="vzleg"><span><b class="q-arbeit"></b>Arbeit</span><span><b class="q-konsum"></b>Konsum (Label)</span><span><b class="q-kapital"></b>Kapital, Unternehmen, Plattformen, Boden, Erbe, Vermögen</span><span><b class="q-klima"></b>Klima und Subventionsabbau</span></div>
+    <div class="vzzahl">
+      <div><div class="num alt">{de(vz["heute_pct_bip"]["arbeit"], 1)} → {de(vz["neu_pct_bip"]["arbeit"], 1)} %</div><p>der Wirtschaftsleistung tragen Arbeitseinkommen. Keine Sozialabgaben mehr auf den Lohn.</p></div>
+      <div><div class="num">{de(vz["heute_pct_bip"]["kapital_boden_vermoegen"], 1)} → {de(vz["neu_pct_bip"]["kapital_boden_vermoegen"], 1)} %</div><p>tragen Kapital, Unternehmen, Boden, Erbe und Vermögen. Wer ohne Arbeit verdient, zahlt {de(P["nicht_arbeit_satz"])} %.</p></div>
+      <div><div class="num">{de(vz["heute_pct_bip"]["klima"], 1)} → {de(vz["neu_pct_bip"]["klima"], 1)} %</div><p>tragen CO₂-Preis und Abbau klimaschädlicher Subventionen.</p></div>
+    </div>
+    <p class="fineprint">Deutschland, % der Wirtschaftsleistung; heute 2024 (Eurostat), Goldenes Drittel 2028 (Rechnung der Initiative, Stand D). Als Last auf Arbeit gelten Einkommensteuer und alle Sozialbeiträge (Annahme; die Einkommensteuer enthält auch Renten und Kapitalerträge, soweit sie nicht gesondert erfasst sind). Ohne Gebühren, Kredite und Altlastendienst.</p>
+  </div>
+</section>
+
+<section id="erbe">
+  <div class="wrap">
+    <p class="kicker neu">Das große Erbe:</p>
+    <h2>Was Generationen aufgebaut haben, gehört allen.</h2>
+    <div class="erbe">
+      <div>
+        <p class="lede" style="margin-top:0">Wissen, Technik, Straßen und Netze, der Boden, die Natur und die Ordnung, in der wir wirtschaften: Darauf ruht alles, was heute erwirtschaftet wird. Immer mehr davon leisten Maschinen und Software. Die Früchte dieses großen Erbes – aus Kapital, Boden, Plattformen, Automation und dem Preis für schädlichen Verbrauch – gehen jeden Monat zu gleichen Teilen an alle.</p>
+        <div class="zwei-erbe">
+          <div><h3>Das kleine Erbe bleibt frei</h3><p>Was Eltern ihren Kindern hinterlassen, bleibt bis zum doppelten Grundbedarf steuerfrei. Wer Betrieb oder Haus erbt, kann stunden; für das selbst bewohnte Elternhaus gibt es einen Kredit zu 1 %.</p></div>
+          <div><h3>Das große Erbe trägt mit</h3><p>Große Erbschaften und Vermögen sind auch Früchte dessen, was alle geschaffen haben. Darüber gilt der Satz für Einkommen ohne Arbeit: {de(P["nicht_arbeit_satz"])} %.</p></div>
+        </div>
+      </div>
+      <div class="konto" aria-label="Dividendenpaket">
+        <div class="unit">Ihr Dividendenpaket im Monat · 2028, je Erwachsenem</div>
+        <div class="gross">{eur(p28["gesamt_erwachsen"])}</div>
+        <div class="st"><i style="width:{p28["bar_erwachsen"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i><i style="width:{p28["netz_x_je_einwohner"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i></div>
+        <dl><dt>auf Ihr Konto, ohne Antrag</dt><dd>{eur(p28["bar_erwachsen"])}</dd><dt>Gesundheit, Pflege, Absicherung</dt><dd>{eur(p28["netz_x_je_einwohner"])}</dd><dt>je Kind, davon auf das Konto</dt><dd>{eur(p28["gesamt_kind"])} · {eur(p28["bar_kind"])}</dd></dl>
+        <p class="fineprint" style="margin-top:14px">Kaufkraft 2026, Deutschland. Gesundheit, Pflege und Absicherung als Wert je Einwohner, keine Auszahlung. Der Baranteil ist ein fester Anteil des Grundbedarfs ({de(g["anteil_fest_pct"], 1)} %): Er sinkt nie und steigt mit dem Fortschritt; Ziel ist ein Drittel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+ersetze('<section id="konzept">', vorzeichen + '\n<section id="konzept">')
+
+# ---------------------------------------------------------------- Konzept: Regeln von Stand D
+ersetze('<div class="pos">Kapital</div><h3>Kapital und Arbeit gleich behandelt</h3><span class="regel">33⅓ % auf alle Erträge</span><p>Auch Veräußerungsgewinne zählen. Lohn in Kapitalertrag umzuwandeln lohnt sich nicht mehr.</p>',
+        f'<div class="pos">Kapital</div><h3>Wer ohne Arbeit verdient, trägt mehr</h3><span class="regel">{de(P["nicht_arbeit_satz"])} % auf Zinsen, Dividenden, Kursgewinne und Gewinne</span><p>Ein Satz für alle Einkünfte ohne Arbeit, auch Veräußerungsgewinne. Arbeit wird geschont, denn sie trägt das Land. Lohn in Kapitalertrag umzuwandeln lohnt sich nicht.</p>')
+ersetze('<span class="regel">33⅓ % Einkommensteuer auf Erbschaften über 25.100 € (doppelter Grundbedarf)</span><p>Keine Verschonungsausnahmen.',
+        f'<span class="regel">kleines Erbe frei bis zum doppelten Grundbedarf · darüber {de(P["nicht_arbeit_satz"])} %</span><p>Keine Verschonungsausnahmen.')
+ersetze('<h3>Auch Geerbtes ist Einkommen</h3>', '<h3>Das kleine Erbe bleibt frei, das große trägt mit</h3>')
+ersetze('<span class="regel">0,1–1 % auf den Bodenwert</span><p>Nur der Grundstückswert zählt, nicht das Haus. Wer baut oder saniert, zahlt dafür nicht mehr. Nicht auf Mieten umlegbar.</p>',
+        f'<span class="regel">{de(P["boden_satz"])} % auf den Bodenwert</span><p>Nur der Grundstückswert zählt, nicht das Haus. Wer baut oder saniert, zahlt dafür nicht mehr. Nicht auf Mieten umlegbar. Eigentümer ab 65 können stunden; eingeführt in drei Schritten bis 2030.</p>')
+ersetze('<span class="regel">1,5 % ab 2 Mio. €</span><p>Vermögen bis 2 Mio. € bleibt unberührt. Darüber greift eine Mindeststeuer, anrechenbar auf die Einkommensteuer.</p>',
+        '<span class="regel">1,5 % ab 1 Mio. € je Haushalt</span><p>Vermögen bis 1 Mio. € je Haushalt bleibt unberührt. Die Bodenabgabe wird angerechnet.</p>')
+ersetze('<span class="regel">33⅓ % am Ort der Nutzung</span><p>Das gilt ausdrücklich für digitale Plattformen.',
+        f'<span class="regel">{de(P["nicht_arbeit_satz"])} % am Ort der Nutzung</span><p>Das gilt ausdrücklich für digitale Plattformen und automatisierte Dienste.')
+lab = P["label"]
+ersetze('<b class="v1">A+ · 5&nbsp;%</b>', f'<b class="v1">A+ · {lab[0]}&nbsp;%</b>')
+ersetze('<b class="v2">A · 11&nbsp;%</b>', f'<b class="v2">A · {lab[1]}&nbsp;%</b>')
+ersetze('<b class="v3">B · 17&nbsp;%</b>', f'<b class="v3">B · {lab[2]}&nbsp;%</b>')
+ersetze('<b class="v4">C · 25&nbsp;%</b>', f'<b class="v4">C · {lab[3]}&nbsp;%</b>')
+ersetze('<b class="v5" style="background:#5b1a14">S · 33&nbsp;%</b>', '<b class="v5" style="background:#5b1a14">S · 33⅓&nbsp;%</b>')
+ersetze('<span class="regel">Gemeinsamer Preispfad nach dem Pariser Abkommen · Rückgabe über die Transformationsdividende</span>',
+        f'<span class="regel">{de(P["co2_preis"])} € je Tonne · Rückgabe über die Dividende</span>')
+fs = g["fortschritt"]
+pts = " ".join(f"{10 + i * 280 / (len(fs) - 1):.1f},{74 - (v - 20) / 20 * 60:.1f}" for i, (_, v) in enumerate(fs))
+zwischen('<div class="pos">Dividende</div>', '</div>\n      <div class="mass"><div class="pos">Das starke Netz</div>',
+         f'''<div class="pos">Dividende</div><h3>Dividende aus dem großen Erbe: jeden Monat, für alle</h3><svg class="spark" viewBox="0 0 300 84" role="img" aria-label="Fester Anteil am Grundbedarf, steigend"><polyline points="{pts}" fill="none" stroke="#1D7A4F" stroke-width="2.5"/><text x="10" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5A7186">2028 · {eur(p28["bar_erwachsen"])}</text><text x="290" y="12" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1D7A4F">2060 · {eur(p60["bar_erwachsen"])}</text></svg><p>Ein fester Anteil des Grundbedarfs, der nie sinkt und mit dem Fortschritt steigt. Erwachsene voll, Kinder zu 80 %, ohne Antrag.</p></div>
+      <div class="mass"><div class="pos">Das starke Netz</div>''', inklusiv=True)
+ersetze("wer die Anpassung unterlässt, zahlt die Differenz in den Altlastenfonds.", "wer die Anpassung unterlässt, zahlt die Differenz an das Gemeinwesen.")
+
+# ---------------------------------------------------------------- Rechner: verborgen
+i = S.index('<section id="rechner">')
+j = S.index("</section>", i) + len("</section>")
+S = S[:i] + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n" + S[j:]
+
+# ---------------------------------------------------------------- Ebenen: Kasten zur Dividende, 100-€-Regler verborgen
+zwischen('<h3>Warum eine Transformationsdividende?</h3>', '</div>\n    <div class="effects">',
+         '<h3>Warum eine Dividende?</h3>\n      <p>Weil das große Erbe allen gehört. Die Dividende gibt jedem den gleichen Anteil an dem zurück, was Kapital, Boden, Plattformen und Automation einbringen – und an dem, was schädlicher Verbrauch kostet. Sie gleicht aus, was der Umbau von Arbeit, Energie und Wirtschaft jedem Einzelnen abverlangt, und sie ist unbürokratisch: ohne Antrag, ohne Prüfung, für alle.</p>\n    </div>\n    <div class="effects">')
+verbergen('<div class="flow" id="fluss">', '<p class="fineprint" id="flusstext" style="margin-top:12px"></p>\n    </div>')
+
+# ---------------------------------------------------------------- Geldfluss mit Daten von Stand D
+ein, aus, fo = HP["einnahmen"], HP["ausgaben"], HP["fonds"]
+i = S.index('const D={"heute"')
+j = S.index(', T={', i)
+daten = json.loads(S[i + len("const D="):j])
+daten["neu"] = dict(
+    quellen=[["ein", round(ein["einkommen"] + ein["kapital"], 2)], ["label", round(ein["konsum"], 2)], ["unt2", round(ein["unternehmen"], 2)],
+             ["ueb2", round(ein["uebrige"] + ein["co2"] + ein["boden"] + ein["erbschaft"] + ein["vermoegen"] + ein["subventionen"], 2)],
+             ["zus", HP["altlastendienst"]], ["fkred", fo["kredite"]]],
+    ziele=[["rente", fo["renten_b2_und_altersausgleich"], "fonds"], ["div", aus["dividende"], "haus"], ["ges", aus["gesundheit"], "haus"], ["netz", aus["netz"], "haus"],
+           ["bild", aus["bildung"], "haus"], ["wirt", aus["wirtschaft"], "haus"], ["verw", aus["verwaltung"], "haus"], ["sich", aus["sicherheit"], "haus"],
+           ["komm", aus["kommunal"], "haus"], ["zins", fo["zinsen"], "fonds"], ["plus", HP["rest_ruecklage_ausgleich"], "haus"]])
+daten["summe"]["neu"] = HP["summe_konsolidiert"]
+daten["dividende_eur"] = p28["bar_erwachsen"]
+S = S[:i] + "const D=" + json.dumps(daten, ensure_ascii=False) + S[j:]
+k = S.index("T={", S.index("const D="))
+m = S.index("}, DZ=", k)
+T = json.loads(S[k + 2:m + 1])
+T.update(neu="Goldenes Drittel (2028)", fonds="Altlastendienst", zus="Altlastendienst (höchstens ein Zehntel)", fkred="Kredite für das Alte",
+         div="Dividende", plus="Rücklage und Ausgleich", rente="Renten aus Beiträgen",
+         fuss="Quellen: Eurostat (Staatsfinanzen 2024, vorläufig); Rechnung der Initiative 28:28 (Stand D, Deutschland 2028, Bodenabgabe voll eingeführt). Heute einschließlich Gebühren und Entgelte, im Goldenen Drittel sind Kommunen und Staat netto gerechnet; die private Pflichtvorsorge (eigenes Konto) ist nicht enthalten. Kredite sind keine Einnahme, sondern Finanzierung. „Rücklage und Ausgleich“ ist der Rest der deutschen Rechnung; die Dividende ist für alle Teilnehmerstaaten im Durchschnitt gerechnet und bleibt deshalb vorsichtig.")
+S = S[:k] + "T=" + json.dumps(T, ensure_ascii=False) + S[m + 1:]
+ersetze("jeden Monat: die Transformationsdividende", "jeden Monat: die Dividende")
+ersetze("im Goldenen Drittel tragen die Steuern, und ein eigener Fonds trägt die alten Renten und Schulden ab.</p>",
+        "im Goldenen Drittel tragen die Steuern aus allen Quellen, und ein eigener, begrenzter Dienst trägt die alten Renten und Schulden ab.</p>")
+zwischen('<p class="gf-fuss">', '</p>', f'<p class="gf-fuss">{e(T["fuss"])}</p>')
+
+# ---------------------------------------------------------------- Chancen: Verteilung nach Zehnteln statt Gini und Tabelle aus Stand C
+verbergen('<div class="bess">', 'an einer Stelle der Kommunen und Regionen</span></div></div>')
+zwischen('<p class="fineprint">Modellrechnung des Projekts, 2028, heutige Kaufkraft. Heute mit Bürgergeld', '</p>', '')
+i = S.index('<h3 class="sub-h">Gerechter verteilt? Der Gini-Koeffizient</h3>')
+j = S.index("  </div>\n</section>", i)
 dz = fall["dezile"]
 dmax = max(abs(x["mittel_eur"]) for x in dz)
-dezil_html = "".join(f'<div class="dz"><div class="saeule"><i class="{"neg" if x["mittel_eur"] < 0 else "pos"}" style="height:{abs(x["mittel_eur"]) / dmax * 100:.0f}%"></i></div>'
-                     f'<span class="w">{"+" if x["mittel_eur"] > 0 else ""}{de(x["mittel_eur"])}</span><span class="n">{i + 1}</span></div>' for i, x in enumerate(dz))
+saeulen = "".join(
+    f'<div class="d"><span class="w">{"+" if x["mittel_eur"] > 0 else ""}{de(x["mittel_eur"])}<small class="eu">&nbsp;€</small></span><div class="s"><i class="{"neg" if x["mittel_eur"] < 0 else ("null" if abs(x["mittel_eur"]) < 20 else "pos")}" style="height:{max(abs(x["mittel_eur"]) / dmax * 100, 1.5):.0f}%"></i></div><span class="n">{i_ + 1}</span></div>'
+    for i_, x in enumerate(dz))
+verteilung = f'''<h3 class="sub-h">Mehr Solidarität: Die Lasten werden neu verteilt</h3>
+    <p class="lede">Wer viel aus Kapital, Boden und großem Vermögen bezieht, trägt mehr; wer von seiner Arbeit lebt, behält mehr. Im Mittel haben die Haushalte in den unteren neun Zehnteln der Einkommen mehr oder gleich viel wie heute – in acht davon deutlich mehr. Das reichste Zehntel trägt mehr.</p>
+    <div class="chart-card">
+      <div class="unit">Mehr oder weniger im Monat gegen heute, im Mittel je Haushalt in € – nach Einkommen geordnet</div>
+      <div class="dezil" role="img" aria-label="Mittel je Einkommenszehntel">{saeulen}</div>
+      <div class="dezachse"><span>← die 10 % mit den niedrigsten Einkommen</span><span>die 10 % mit den höchsten Einkommen →</span></div>
+      <p class="fineprint" style="margin-top:14px">So lesen: Alle Haushalte sind nach ihrem Einkommen in zehn gleich große Gruppen geordnet. Gruppe 1 sind die 10 % mit den niedrigsten Einkommen, Gruppe 10 die 10 % mit den höchsten. Jede Säule zeigt, wie viel ein Haushalt dieser Gruppe im Mittel mehr (grün) oder weniger (rot) im Monat hat als heute; in Gruppe 1 bleibt es im Mittel etwa gleich (grau). Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst. Der höhere Satz auf Kapitaleinkommen und die Vermögensteuer sind noch nicht je Haushalt eingerechnet; das reichste Zehntel trägt deshalb mehr als gezeigt.</p>
+    </div>
+    <div class="gruppen">
+      <div><b>{de(fall["gesamt"]["mit_mehr_pct"])} %</b><span>aller Haushalte haben mehr</span></div>
+      <div><b>{de(fall["erwerbsalter"]["mit_mehr_pct"])} %</b><span>der Haushalte im Erwerbsalter</span></div>
+      <div><b>{de(fall["mieter"]["mit_mehr_pct"])} %</b><span>der Mieterhaushalte</span></div>
+      <div><b>+{eur(fall["erwerbsalter"]["mittel_eur"])}</b><span>im Mittel im Erwerbsalter, im Monat</span></div>
+    </div>
+    '''
+S = S[:i] + verteilung + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n" + S[j:]
 
-sdg = [("Dividende, starkes Netz", "1 Armut · 3 Gesundheit", "1.2.1 Armutsquote · 1.3.1 Sozialschutz · 3.8.1 Gesundheitsversorgung"),
-       ("Arbeit höchstens ein Drittel", "8 Arbeit", "8.5.2 Arbeitslosigkeit · 10.4.1 Lohnquote"),
-       ("Einkommen ohne Arbeit, Vermögen, Boden", "10 Ungleichheit · 11 Städte", "10.1.1 Einkommen der unteren 40 % · 10.4.2 Umverteilung"),
-       ("CO₂, Label, Subventionsabbau", "12 Konsum · 13 Klima", "12.c.1 fossile Subventionen · 13.2.2 Treibhausgase"),
-       ("Steuern statt Beiträge, digitale Verwaltung", "16 Institutionen · 17 Mittel", "17.1.1 Einnahmen nach Quelle · 16.6.1 Haushaltsvollzug"),
-       ("Ein Zehntel für das Alte", "17 Partnerschaft", "17.4 Schuldentragfähigkeit · 17.4.1 Schuldendienst")]
-sdg_html = "".join(f"<tr><td>{e(r)}</td><td>{e(z)}</td><td>{e(i)}</td></tr>" for r, z, i in sdg)
+# ---------------------------------------------------------------- Zeitpfad: die Dividende wächst
+treppe = "".join(f'<li style="--h:{v / 40 * 100:.0f}%"><span>{de(v, 1)} %</span><em>{j_}</em></li>' for j_, v in fs)
+zwischen('<h2>Die Transformationsdividende im Wandel</h2>', '<details class="mehr" open>',
+         f'''<h2>Die Dividende sinkt nie – sie wächst mit dem Fortschritt</h2>
+    <p class="lede">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} im Monat. Eine Rücklage gleicht schwache Jahre aus, damit sie nie sinkt. Wenn Automatisierung, weniger Bürokratie und ein Markt ohne Grenzen die Wirtschaft stärken, steigt der Anteil – ein Drittel des Grundbedarfs wird um {g["drittel_erreicht"]} erreicht, 2060 sind es {eur(p60["bar_erwachsen"])}. Bleibt dieser Fortschritt aus, bleibt die Dividende gesichert, aber ohne Anstieg.</p>
+    <div class="chart-card"><div class="unit">Fester Anteil der Dividende am Grundbedarf</div><ol class="treppe" aria-label="Anteil am Grundbedarf je Jahr">{treppe}</ol>
+    <p class="fineprint">Rechnung der Initiative (Stand D), Kaufkraft 2026. Der Anteil steigt nach der Fortschrittsregel, wenn die Rücklage drei Jahre über ihrem Ziel liegt. Angenommen ist ein Wachstumsschub durch Automatisierung in der Spanne der Literatur (Acemoglu 2024 bis OECD 2024).</p></div>
+    ''', inklusiv=False)
+verbergen('<details class="mehr" open><summary>Verlauf der Dividende bis 2060</summary>', '</details>')
 
-summe_neu = L["steuern_grundsystem"] + L["altlastendienst"]
-fluss_max = max(heute, summe_neu + L["vorsorge"])
+# ---------------------------------------------------------------- Spielregeln: Altlasten kurz, Verweis ans Ende
+zwischen('<b>Altlasten: halb selbst, halb gemeinsam</b><p>', '</p>',
+         '<b>Altlasten: begrenzt und befristet</b><p>Jeder Staat trägt seine eigene Vergangenheit – höchstens mit einem Zehntel seiner Steuern, bis die alte Last auf ein gewöhnliches Maß gesunken ist. Für überschuldete Staaten gibt es ein geordnetes Neustartverfahren. <a href="#gestern">Mehr dazu unten.</a></p>')
 
-seite = f"""<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Goldenes Drittel Stand D</title>
-<meta name="claude:search" content="Vorentwurf der deutschen Webseite des Steuerkonzepts Das Goldene Drittel, Stand D. Erklärt die Regeln, das Dividendenpaket, die Rückgabe eingezahlter Rentenbeiträge und das Zehntel für Altlasten mit Balkengrafiken und Tabellen. Eine lange Informationsseite mit Abschnittsnavigation.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{{color-scheme:light dark;--paper:light-dark(#F6F7F4,#0c1a26);--ink:light-dark(#0F3B5C,#e6eef4);--dim:light-dark(#5A7186,#9fb3c4);--line:light-dark(#B9C9D6,#2b4357);--soft:light-dark(#E7EDF1,#132636);--accent:light-dark(#1D7A4F,#5cc28f);--accentbg:light-dark(#E7F2EC,#123426);--gold:light-dark(#B8860B,#e0b34a);--warn:light-dark(#B4452F,#ef8a74);--deep:#0F3B5C;--disp:'Space Grotesk',system-ui,sans-serif;--body:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}}
-:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
-*{{box-sizing:border-box;min-width:0}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}}
-h1,h2,h3{{font-family:var(--disp);line-height:1.08;margin:0 0 .4em}}h2{{font-size:clamp(28px,4vw,42px)}}h3{{font-size:20px}}
-.band{{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}}.in{{max-width:1240px;margin:0 auto}}
-.lead{{font-size:19px;max-width:62ch}}.klein{{font-size:14px;color:var(--dim)}}a{{color:inherit}}
-.scroll{{overflow-x:auto}}html{{scroll-padding-top:72px}}
-@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
-@media(max-width:600px){{table{{font-size:14px}}}}
-</style>
-</head>
-<body>
+# ---------------------------------------------------------------- Vereinte Nationen: zwei Karten angepasst
+ersetze('<h3>Kapital und Arbeit gleich besteuert</h3><p>eigene Entwicklung; folgt dem Gleichheitssatz (Zivilpakt Art. 26): gleiches Einkommen, gleiche Steuer, gleich woher es kommt</p>',
+        '<h3>Arbeit geschont, andere Einkünfte stärker belastet</h3><p>eigene Entwicklung; folgt dem Recht auf gerechte Arbeitsbedingungen (Sozialpakt Art. 7) und der Besteuerung nach Leistungsfähigkeit (Ziel 10.4)</p>')
+ersetze('<h3>Altlasten halb selbst, halb gemeinsam</h3><p>nach dem Vorbild der gemeinsamen, aber unterschiedlichen Verantwortung zum Wohl heutiger und künftiger Generationen (Klimarahmenkonvention Art. 3 Abs. 1)</p>',
+        '<h3>Altlasten begrenzt, künftige Generationen geschützt</h3><p>zum Wohl heutiger und künftiger Generationen (Klimarahmenkonvention Art. 3 Abs. 1); Schuldentragfähigkeit und geordnete Umschuldung (Ziel 17.4)</p>')
 
-<style>
-.hinweis{{background:var(--gold);color:#1b1300;font:500 14px/1.4 var(--disp);padding:8px max(5vw,16px)}}
-nav{{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:18px;white-space:nowrap;font:500 15px var(--disp)}}
-nav a{{text-decoration:none;flex:none}}nav a:hover{{color:var(--accent)}}
-</style>
-<p class="hinweis">Vorentwurf Stand D · Version {e(D["version"])} · nicht veröffentlicht · Zahlen aus der geltenden Rechnung (stand_d.json)</p>
-<nav class="scroll" aria-label="Abschnitte"><a href="#regeln">Regeln</a><a href="#dividende">Dividendenpaket</a><a href="#rente">Rente</a><a href="#zehntel">Ein Zehntel</a><a href="#fluss">Geldfluss</a><a href="#wirkung">Wer trägt</a><a href="#ziele">17 Ziele</a><a href="#offen">Mitmachen</a></nav>
+# ---------------------------------------------------------------- 17 Ziele und „Was von gestern bleibt“ (neu, vor „Mitmachen“)
+ZIELE = [
+    ("Keine Armut", "Niemand fällt unter den Grundbedarf: Grundauskommen für alle, die Dividende kommt jeden Monat ohne Antrag."),
+    ("Kein Hunger", "Der Grundbedarf bleibt steuerfrei und gesichert; Lebensmittel stehen im günstigsten Label. Teilnehmerstaaten leisten einen Entwicklungsbeitrag (Vorschlag: 0,7 % ihres Einkommens)."),
+    ("Gesundheit und Wohlergehen", "Gesundheit und Pflege für alle, aus Steuern bezahlt, ohne Prämie und ohne Lücke."),
+    ("Hochwertige Bildung", "Für jedes Kind erhalten Kommunen und Regionen einen festen Betrag – mehr Kinder, mehr Geld für Schulen. Wer lernt oder neu anfängt, verliert nicht den Halt."),
+    ("Geschlechtergleichheit", "Jeder Erwachsene erhält seine eigene Dividende und wird einzeln besteuert, ohne Splitting. Zeiten der Kindererziehung zählen beim Rentenanspruch."),
+    ("Sauberes Wasser", "Wasser und Abwasser liegen bei den Kommunen, mit festen Beträgen je Einwohner. Pestizide und Dünger stehen in der teuersten Stufe des Labels."),
+    ("Saubere Energie", "Der CO₂-Preis macht saubere Energie günstiger, das Label belohnt sparsame Geräte – und wer wenig verbraucht, gewinnt mit der Dividende."),
+    ("Gute Arbeit und Wachstum", "Arbeit trägt höchstens ein Drittel, ohne Sozialabgaben auf den Lohn. Jeder zusätzlich verdiente Euro lohnt sich."),
+    ("Innovation und Infrastruktur", "Ein gemeinsamer Forschungsraum, Gründen ohne Abgabenhürde; besteuert wird der Boden, nicht das Gebäude – Bauen und Sanieren lohnen sich."),
+    ("Weniger Ungleichheiten", "Einkünfte ohne Arbeit, großes Erbe und große Vermögen tragen mehr; die unteren Einkommen haben mehr als heute."),
+    ("Nachhaltige Städte", "Die Bodenabgabe bremst Spekulation und darf nicht auf Mieten umgelegt werden. Starke Kommunen entscheiden selbst."),
+    ("Nachhaltiger Konsum", "Das Label zeigt den Fußabdruck jedes Produkts; Schädliches kostet ein Drittel, klimaschädliche Subventionen fallen weg."),
+    ("Klimaschutz", "150 € je Tonne CO₂, an alle zurückgegeben. Das Pariser Abkommen ist Voraussetzung der Teilnahme."),
+    ("Leben unter Wasser", "Weniger Dünger und Pestizide in Flüssen und Meeren durch die Sonderstufe; das Label erfasst den Ressourcenverbrauch."),
+    ("Leben an Land", "Die Bodenabgabe macht brachliegende Grundstücke teuer und schont so neue Flächen; chemischer Pflanzenschutz wird teurer."),
+    ("Frieden und starke Institutionen", "Rechtsstaatlichkeit ist Bedingung der Teilnahme. Ein gemeinsames Gericht steht jedem offen, alle Werte stehen in einem öffentlichen Register."),
+    ("Partnerschaften", "Eine offene Gemeinschaft der Staaten, Besteuerung am Ort der Kunden und ein geordneter Umgang mit alten Schulden."),
+]
+FARBEN = ["#0F3B5C", "#1D7A4F", "#6497B8", "#B8860B"]
+ziele_html = "".join(f'<div><div class="nr" style="background:{FARBEN[i % 4]}">{i + 1}</div><div><h3>{e(t)}</h3><p>{e(x)}</p></div></div>' for i, (t, x) in enumerate(ZIELE))
+neu_ende = f'''
+<section id="ziele">
+  <div class="wrap">
+    <h2>Was das Goldene Drittel für die 17 Ziele erreichen kann</h2>
+    <p class="lede">Die Vereinten Nationen haben sich 17 Ziele für nachhaltige Entwicklung gesetzt. Jede Regel des Goldenen Drittels zahlt auf mindestens eines davon ein – und jeder Teilnehmerstaat berichtet regelmäßig, wie weit er gekommen ist.</p>
+    <div class="ziele17">{ziele_html}</div>
+    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Auf der veröffentlichten Seite können die offiziellen Symbole der Vereinten Nationen nach deren Nutzungsregeln stehen.</p>
+  </div>
+</section>
 
-<style>
-.kopf{{background:var(--deep);color:#F6F7F4}}.kopf .in{{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}}
-.kopf h1{{font-size:clamp(36px,5.4vw,58px);color:#F6F7F4}}.drei{{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:baseline}}
-.drei li{{display:contents;font:500 19px/1.3 var(--disp)}}.drei span{{font:500 19px/1.3 var(--disp)}}.drei b{{font-size:30px;white-space:nowrap;min-width:2.2em;color:#e0b34a;font-weight:700}}
-.konto{{background:#F6F7F4;color:#0F3B5C;border-radius:14px;padding:22px;box-shadow:0 18px 40px #0006}}
-.konto p{{margin:0}}.konto .gross{{font:700 clamp(44px,6vw,64px)/1 var(--disp);margin:6px 0 14px}}
-.stapel{{display:flex;height:22px;border-radius:6px;overflow:hidden}}.stapel i:first-child{{background:#1D7A4F}}.stapel i:last-child{{background:#B9C9D6}}
-.posten{{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:14px;font:15px var(--disp)}}.posten span:nth-child(even){{text-align:right;font-weight:500}}
-@media(max-width:820px){{.kopf .in{{grid-template-columns:minmax(0,1fr)}}}}
-</style>
-<header class="band kopf"><div class="in">
-<div>
-<h1>Das einfache Steuersystem für das 21. Jahrhundert.</h1>
-<p class="lead">Arbeit trägt höchstens ein Drittel. Wer ohne Arbeit verdient – an Kapital, Erbe, Boden oder Plattformen – trägt mehr. Dafür erhält jeder jeden Monat ein Dividendenpaket, und für die Lasten von gestern zahlt jede Generation höchstens ein Zehntel.</p>
-<ul class="drei">
-<li><b>⅓</b><span>höchstens auf jeden Euro Arbeit</span></li>
-<li><b>{de(g["anteil_fest_pct"], 1)} %</b><span>des Grundbedarfs als Dividende in bar – sinkt nie, Ziel ein Drittel</span></li>
-<li><b>1/10</b><span>der Steuern höchstens für das Alte, bis die Last getragen ist</span></li>
-</ul>
-</div>
-<div class="konto" aria-label="Beispiel Dividendenpaket">
-<p class="klein">Ihr Dividendenpaket im Monat · 2028, je Erwachsenem</p>
-<p class="gross">{eur(p28["gesamt_erwachsen"])}</p>
-<div class="stapel"><i style="width:{p28["bar_erwachsen"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i><i style="width:{p28["netz_x_je_einwohner"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i></div>
-<div class="posten"><span>auf Ihr Konto</span><span>{eur(p28["bar_erwachsen"])}</span><span>Gesundheit, Pflege, Absicherung</span><span>{eur(p28["netz_x_je_einwohner"])}</span><span>je Kind, davon bar</span><span>{eur(p28["gesamt_kind"])} · {eur(p28["bar_kind"])}</span></div>
-<p class="klein" style="margin-top:12px">Kaufkraft 2026, Deutschland. Gesundheit und Absicherung als Wert je Einwohner, keine Auszahlung.</p>
-</div>
-</div></header>
+<section id="gestern">
+  <div class="wrap">
+    <h2>Was von gestern bleibt</h2>
+    <p class="lede">Ein Neustart beginnt nicht bei null. Staatsschulden und Rentenansprüche aus eingezahlten Beiträgen werden geachtet – aber begrenzt, damit sie die kommenden Generationen nicht erdrücken.</p>
+    <div class="zwei-erbe">
+      <div><h3>Höchstens ein Zehntel</h3><p>Für alte Schulden, Rentenansprüche und die Kosten des Übergangs zahlt jede Generation höchstens ein Zehntel ihrer Steuern. So viel braucht es, um in 70 Jahren abzutragen, was in 70 Jahren entstanden ist. {a["unter_60"]} ist die alte Schuld auf ein gewöhnliches Maß gesunken.</p></div>
+      <div><h3>Eingezahltes kommt zurück</h3><p>Wer Beiträge gezahlt hat, erhält diesen Anspruch aus dem Zehntel zurück – zum Start zu {de(a["anteilsrente_q"] * 100)} %, mit steigendem Anteil. Was früher ohne Beitrag versprochen wurde, ersetzt die Dividende. Wer dennoch unter dem Grundauskommen bleibt, wird aufgestockt.</p></div>
+      <div><h3>Wenn es nicht reicht</h3><p>Dann verzichten zuerst die Geldgeber auf Gewinne, danach tragen Rentner und Anleihegläubiger gemeinsam. Grundbedarf, Netz und die eigene Vorsorge bleiben immer geschützt.</p></div>
+    </div>
+    <p class="fineprint">Für viele heutige Rentnerinnen und Rentner bedeutet die Rückgabe nach Beiträgen weniger als heute (Rechnung der Initiative für Deutschland: im Mittel {eur(fall["rentner"]["mittel_eur"])} im Monat je Rentnerhaushalt; der Anteil ohne Beitrag ist für alle gleich angesetzt). Die Initiative rechnet weiter, wie sich die Last je Person verteilt.</p>
+  </div>
+</section>
 
-<style>
-.regeln{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:28px}}
-.regel{{background:var(--soft);border-radius:12px;padding:18px 20px}}.regel .art{{font:500 14px var(--disp);color:var(--dim);margin:0 0 6px}}
-.regel .wert{{font:700 24px/1.2 var(--disp);color:var(--accent);margin:0 0 8px}}.regel p{{margin:0}}
-</style>
-<section class="band" id="regeln"><div class="in">
-<h2>Wenige Regeln, ein Prinzip</h2>
-<p class="lead">Jede Stufe misst sich am Grundbedarf des eigenen Landes. Der Grundbedarf bleibt steuerfrei; darüber lohnt sich Arbeit auf jeder Stufe.</p>
-<div class="regeln">{regeln_html}</div>
-</div></section>
+<section id="offen">'''
+ersetze('<section id="offen">', neu_ende)
 
-<style>
-.dividende{{background:var(--accentbg)}}.zwei{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}}
-.zeile{{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0}}.zeile .t{{grid-column:1/-1;font-size:15px}}.zeile.anker{{grid-template-columns:minmax(0,1fr) 4em;row-gap:4px}}
-.spur{{position:relative;display:flex;height:20px;background:var(--soft);border-radius:5px;overflow:hidden}}.spur i{{display:block;height:100%}}
-.bar{{background:var(--accent)}}.netz{{background:var(--line)}}.schuld{{background:var(--warn)}}.schuld.unter{{background:var(--accent)}}.gold{{background:var(--gold)}}.grau{{background:var(--line)}}
-.linie{{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}}.z{{font:15px var(--disp);white-space:nowrap}}
-.treppe{{list-style:none;padding:0;margin:20px 0 0;display:flex;align-items:flex-end;gap:6px;height:180px}}
-.treppe li{{flex:1;height:var(--h);background:var(--accent);border-radius:4px 4px 0 0;position:relative}}
-.treppe span{{position:absolute;top:-22px;left:0;right:0;text-align:center;font:500 13px var(--disp)}}.treppe em{{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font:13px var(--disp);font-style:normal;color:var(--dim)}}
-@media(max-width:820px){{.zwei{{grid-template-columns:minmax(0,1fr)}}.zeile .z{{grid-column:1/-1}}}}
-</style>
-<section class="band dividende" id="dividende"><div class="in">
-<h2>Das Dividendenpaket sinkt nie – es steigt mit dem Fortschritt</h2>
-<div class="zwei">
-<div>
-<p class="lead">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} je Erwachsenem und {eur(p28["bar_kind"])} je Kind auf das Konto. Dazu kommen Gesundheit, Pflege und Absicherung ohne Prämie. Erst wenn die Rücklage es erlaubt, steigt der Anteil – Ziel ist ein Drittel des Grundbedarfs.</p>
-<div aria-label="Dividendenpaket je Erwachsenem">{div_rows}</div>
-<p class="klein"><span style="color:var(--accent)">■</span> bar · <span style="color:var(--line)">■</span> Gesundheit, Pflege, Absicherung · Euro je Monat in heutiger Kaufkraft, Anteil am Grundbedarf</p>
-</div>
-<div>
-<h3>Fester Anteil am Grundbedarf</h3>
-<ol class="treppe" aria-label="Anteil am Grundbedarf je Jahr">{treppe}</ol>
-<p class="klein" style="margin-top:34px">Die Fortschrittsregel hebt den Anteil, wenn die Rücklage drei Jahre über ihrem Ziel liegt. Ein Drittel wird um {g["drittel_erreicht"]} erreicht. Die Rechnung nimmt dabei an, dass Automatisierung die Wirtschaft stärkt; ohne diesen Trend bleibt der Anteil bei {de(g["ohne_ki"]["anteil_2060"], 1)} % – gesichert, aber ohne Anstieg.</p>
-</div>
-</div>
-</div></section>
+# ---------------------------------------------------------------- Mitmachen: Einladung an alle
+zwischen('<h2>Offen entwickelt – machen Sie mit</h2>', '<div class="anl">',
+         '<h2>Offen entwickelt – machen Sie mit</h2>\n    <p class="lede">Das Goldene Drittel wird unabhängig von Parteien und Interessengruppen entwickelt, und es lebt davon, dass viele mitdenken. Ob Pflegerin oder Unternehmer, Schülerin oder Rentner, Mieterin oder Bäuerin: Sagen Sie uns, was Ihnen fehlt, was Sie überzeugt und wo Sie zweifeln. Jede Frage wird beantwortet, jeder Einwand geprüft, jeder Fehler offen korrigiert. Unsere Zahlen stammen aus amtlichen Statistiken, und jede Rechnung lässt sich nachrechnen.</p>\n    <div class="anl">', inklusiv=True)
+ersetze('<span class="t">Mitarbeiten</span><span class="d">Rechnungen, Daten und Logbuch für Fachleute.</span>',
+        '<span class="t">Mitdenken</span><span class="d">Ihre Frage, Ihre Idee, Ihre Erfahrung – für alle, ohne Vorwissen.</span>')
 
-<style>
-.schritte{{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}}
-.schritte li{{counter-increment:s;background:var(--soft);border-radius:12px;padding:18px 20px}}.schritte li::before{{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 16px var(--disp);margin-bottom:8px}}
-.schritte h3{{font-size:18px}}.schritte p{{margin:0}}
-</style>
-<section class="band" id="rente"><div class="in">
-<h2>Was Sie eingezahlt haben, bekommen Sie zurück</h2>
-<p class="lead">Rentnerinnen und Rentner sind Kreditgeber: Sie haben Beiträge eingezahlt. Dieser Anspruch wird zurückgegeben. Was die Politik früher ohne Beitrag versprochen hat, ersetzt die Dividende, die jeder erhält.</p>
-<ol class="schritte">
-<li><h3>Beitragsanspruch</h3><p>Ihr Rentenkonto zeigt jeden Punkt, den Sie mit Beiträgen erworben haben – auch solche, die Arbeitsagentur oder Bund für Sie gezahlt haben. Für Beamte gilt der Wert der Nachversicherung.</p></li>
-<li><h3>Dividende statt Zusage</h3><p>Leistungen ohne Beitrag übernimmt der Neustart nicht. An ihre Stelle tritt die Dividende von {eur(p28["bar_erwachsen"])} im Monat, die jeder Erwachsene erhält.</p></li>
-<li><h3>Anteilsrente</h3><p>Der Beitragsanspruch wird aus dem Zehntel für das Alte gezahlt. Zum Start sind das {de(a["anteilsrente_q"] * 100)} %; der Anteil steigt, sobald die Last sinkt oder die Zinsen fallen.</p></li>
-<li><h3>Niemand fällt durch</h3><p>Wer mit Rente und Dividende unter dem Grundauskommen bleibt, wird aufgestockt. Wohneigentum ab 65 bleibt durch die Stundung der Bodenabgabe geschützt.</p></li>
-</ol>
-</div></section>
+# ---------------------------------------------------------------- Fuß: Stand, ohne Impressum
+zwischen('<div><h4>Impressum und Datenschutz</h4><p>', '</p></div>',
+         '<div><h4>Impressum und Datenschutz</h4><p>Im Vorentwurf ausgelassen; auf der veröffentlichten Seite wie bisher. Diese Seite verwendet keine Cookies und keine Tracker. Alle Modellrechnungen sind Illustrationen ohne Gewähr und ersetzen keine Steuer- oder Rechtsberatung.</p></div>')
+zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.1.0 · Vorentwurf</b></p>')
+ersetze("Die internen Prüfungen erfassen den Modellstand bis v4.42; die Änderungen seither werden nachgeprüft.",
+        "Die internen Prüfungen erfassen den Modellstand bis v4.42; Stand D wird vor der Veröffentlichung geprüft.")
 
-<style>
-.zehntel{{background:var(--deep);color:#F6F7F4}}.zehntel h2,.zehntel h3{{color:#F6F7F4}}.zehntel .klein{{color:#b9c9d6}}
-.zehntel .spur{{background:#ffffff1f}}.zehntel .linie{{background:#F6F7F4}}.zehntel .grau{{background:#8aa3b8}}.zehntel .gold{{background:#e0b34a}}
-.zehntel .schuld{{background:#ef8a74}}.zehntel .schuld.unter{{background:#5cc28f}}
-.begriff{{font:500 19px/1.45 var(--disp);border-left:4px solid #e0b34a;padding-left:16px;max-width:70ch}}
-.reihe{{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}}.reihe li{{display:grid;grid-template-columns:2em 1fr;gap:10px}}.reihe b{{font:700 20px var(--disp);color:#e0b34a}}
-</style>
-<section class="band zehntel" id="zehntel"><div class="in">
-<h2>Für das Alte höchstens ein Zehntel</h2>
-<p class="begriff">{e(a["begriff"])}</p>
-<div class="zwei" style="margin-top:28px">
-<div>
-<h3>Warum ein Zehntel</h3>
-<p>Die Altlast hat heute einen Wert von {de(Z["barwert_2028_pct_bip"]["summe"])} % der Wirtschaftsleistung – {de(Z["barwert_2028_pct_bip"]["in_jahressteuern"], 1)} Jahressteuern. Gleichmäßig über 70 Jahre verteilt, braucht sie rund ein Zehntel der Steuern. Was in 70 Jahren entstanden ist, wird in 70 Jahren getragen.</p>
-<div aria-label="Maßstäbe für das Zehntel">{anker_html}</div>
-<p class="klein">Anteil der Steuern in %; Strich bei 10 %. Die Maßstäbe messen Verschiedenes und stützen die Größenordnung. Quellen unten.</p>
-</div>
-<div>
-<h3>So sinkt die alte Schuld</h3>
-<p>Der Fonds übernimmt Staatsschuld ({de(a["staatsschuld_2028_pct_bip"])} % der Wirtschaftsleistung), Beitragsansprüche und die Kosten des Übergangs. Höchstens bis {a["spitze_jahr"]} steigt die Schuld auf {de(a["spitze"])} %, {a["unter_60"]} liegt sie unter 60 %, dem gewöhnlichen Maß.</p>
-<div aria-label="Schuld des Fonds">{fonds_rows}</div>
-<p class="klein">In % der Wirtschaftsleistung; Strich bei 60 %. Fondszins 2,45 %.</p>
-<h3 style="margin-top:20px">Wenn es nicht reicht</h3>
-<ol class="reihe"><li><b>1</b><span>Die Geldgeber verzichten auf Gewinne: Der Zins des Fonds liegt höchstens einen Punkt unter dem Wachstum.</span></li>
-<li><b>2</b><span>Rentner und Anleihegläubiger tragen gemeinsam, im gleichen Verhältnis.</span></li>
-<li><b>3</b><span>Geschützt bleiben immer: Grundbedarf, Netz und die eigene Vorsorge.</span></li></ol>
-</div>
-</div>
-</div></section>
-
-<style>
-.fluss .zeile{{grid-template-columns:7em minmax(0,1fr) auto}}.stapel2{{display:flex;height:34px;border-radius:6px;overflow:hidden}}.stapel2 i{{display:grid;place-items:center;color:#fff;font:500 13px var(--disp);white-space:nowrap;overflow:hidden}}
-.s1{{background:#0F3B5C}}.s2{{background:#b8860b}}.s3{{background:#1D7A4F}}.s0{{background:#5A7186}}
-</style>
-<section class="band fluss" id="fluss"><div class="in">
-<h2>Wohin das Geld fließt</h2>
-<p class="lead">Heute tragen Steuern und Sozialbeiträge {de(heute, 1)} % der Wirtschaftsleistung. Im Goldenen Drittel sind es {de(summe_neu, 1)} %: das Grundsystem und das Zehntel für das Alte. Dazu kommen {de(L["vorsorge"], 1)} % auf das eigene Vorsorgekonto – Geld, das Ihnen gehört.</p>
-<div class="zeile"><span class="j">heute</span><div class="stapel2" style="width:{heute / fluss_max * 100:.1f}%"><i class="s0" style="width:100%">Steuern und Sozialbeiträge {de(heute, 1)} %</i></div><span></span></div>
-<div class="zeile"><span class="j">Stand D</span><div class="stapel2" style="width:{(summe_neu + L["vorsorge"]) / fluss_max * 100:.1f}%"><i class="s1" style="width:{L["steuern_grundsystem"] / (summe_neu + L["vorsorge"]) * 100:.1f}%">Grundsystem {de(L["steuern_grundsystem"], 1)} %</i><i class="s2" style="width:{L["altlastendienst"] / (summe_neu + L["vorsorge"]) * 100:.1f}%">{de(L["altlastendienst"], 1)}</i><i class="s3" style="width:{L["vorsorge"] / (summe_neu + L["vorsorge"]) * 100:.1f}%">{de(L["vorsorge"], 1)}</i></div><span></span></div>
-<p class="klein">% der Wirtschaftsleistung 2028, Durchschnitt der zehn Staaten. Blau: Grundsystem (Gemeinwesen, Netz, Dividende) · Gold: Altlastendienst · Grün: eigenes Vorsorgekonto. Heute: Rechnung der Initiative (gesamtlast33).</p>
-</div></section>
-
-<style>
-table{{border-collapse:collapse;width:100%}}th,td{{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}}th{{font:500 15px var(--disp);color:var(--dim)}}
-td.pos{{color:var(--accent);font-weight:600}}td.neg{{color:var(--warn);font-weight:600}}
-.dezile{{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;height:220px;align-items:end;margin-top:12px}}
-.dz{{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font:13px var(--disp)}}.saeule{{display:flex;align-items:flex-end}}.saeule i{{display:block;width:100%;border-radius:4px 4px 0 0}}
-.saeule .pos{{background:var(--accent)}}.saeule .neg{{background:var(--warn)}}.dz .n{{color:var(--dim)}}
-.ehrlich{{background:var(--soft);border-radius:12px;padding:18px 20px;margin-top:22px}}
-</style>
-<section class="band" id="wirkung"><div class="in">
-<h2>Wer gewinnt, wer trägt</h2>
-<div class="zwei">
-<div>
-<p class="lead">{de(fall["gesamt"]["mit_mehr_pct"])} % der Haushalte haben mehr als heute, im Mittel {eur(fall["gesamt"]["mittel_eur"])} im Monat. Im Erwerbsalter sind es {de(fall["erwerbsalter"]["mit_mehr_pct"])} %.</p>
-<div class="scroll"><table><thead><tr><th>Haushalte</th><th>mit mehr</th><th>im Mittel je Monat</th></tr></thead><tbody>{gruppen_html}</tbody></table></div>
-<p class="klein">Mit CO₂-Preis ({eur(h["co2_je_haushalt_monat"])} je Haushalt), Bodenabgabe (Eigentümer {eur(h["boden_mehr_je_eigentuemer_monat"])}, Stundung ab 65, keine Umlage) und Rückgabe der Beitragsansprüche. 2028, Kaufkraft 2026, Deutschland.</p>
-</div>
-<div>
-<h3>Nach Einkommen (Zehntel der Haushalte)</h3>
-<div class="dezile" aria-label="Mittel je Einkommenszehntel in Euro je Monat">{dezil_html}</div>
-<p class="klein">Euro je Monat gegen heute; 1 = niedrigste, 10 = höchste Einkommen. Der höhere Satz auf Kapitaleinkommen und die Vermögensteuer sind hier noch nicht eingerechnet; das oberste Zehntel trägt deshalb mehr als gezeigt.</p>
-</div>
-</div>
-<div class="ehrlich"><h3>Was dazugehört</h3>
-<p>Rentnerhaushalte haben im Mittel weniger als heute ({eur(fall["rentner"]["mittel_eur"])} im Monat); nur {de(fall["rentner"]["mit_mehr_pct"])} % haben mehr. Das ist die Folge der Rückgabe nach Beiträgen: Zusagen ohne Beitrag werden durch die Dividende ersetzt, und der Beitragsanspruch wird zum Start zu {de(a["anteilsrente_q"] * 100)} % gezahlt. Die Rechnung setzt den Anteil ohne Beitrag für alle gleich an; je Person aus dem Rentenkonto gerechnet, verteilt sich die Last anders. Daran arbeitet die Initiative weiter.</p>
-<p>Die Bodenabgabe senkt den Wert von Grundstücken um gut ein Drittel ({de(h["wertverlust_pct"])} %). Alle Zahlen sind Rechnungen der Initiative mit offen gelegten Annahmen, keine Prognosen.</p></div>
-</div></section>
-
-<style>.ziele{{background:var(--soft)}}</style>
-<section class="band ziele" id="ziele"><div class="in">
-<h2>Jede Regel an den 17 Zielen gemessen</h2>
-<p class="lead">„Jeder Mensch hat seinen Grundbedarf sicher, Arbeit lohnt sich, die Erde wird geschont, und die Lasten von gestern erdrücken niemanden.“ Jede Regel erhält einen Indikator der Vereinten Nationen und bleibt nur, wenn sie ihn verbessert.</p>
-<div class="scroll"><table><thead><tr><th>Regel</th><th>Ziel</th><th>Indikator</th></tr></thead><tbody>{sdg_html}</tbody></table></div>
-</div></section>
-
-<section class="band" id="offen"><div class="in zwei">
-<div>
-<h2>Für jeden Staat gleich</h2>
-<p>Das Grundsystem gilt in jedem teilnehmenden Staat nach denselben Regeln, gemessen am eigenen Grundbedarf. Nur der Altlastendienst ist national: Jeder Staat trägt seine eigene Vergangenheit, höchstens mit einem Zehntel, und der Dienst endet.</p>
-</div>
-<div>
-<h2>Offen entwickelt – machen Sie mit</h2>
-<p>Das Goldene Drittel wird unabhängig von Parteien und Interessengruppen entwickelt. Die Zahlen stammen aus amtlichen Statistiken, jede Rechnung lässt sich nachrechnen, jeder Fehler wird offen korrigiert. Fachleute aus Finanzwissenschaft, Verwaltung, Kommunalpraxis, Recht und Statistik sind eingeladen.</p>
-<p class="klein">Konzept, Kurzfassung und Working Paper werden auf Stand D umgestellt.</p>
-</div>
-</div></section>
-
-<style>footer{{background:var(--deep);color:#d8e1e8;font-size:14px}}footer .in{{display:grid;gap:10px}}footer p{{margin:0}}</style>
-<footer class="band"><div class="in">
-<p><b>Initiative 28:28</b> · Stand D, Version {e(D["version"])} · Vorentwurf, nicht veröffentlicht</p>
-<p>Quellen der Maßstäbe für das Zehntel: Stabilitätsrat, Kennziffern des Bundes (BMF-Monatsbericht Januar 2023); Bundeszentrale für politische Bildung und IMK Policy Brief 219 (Zins-Steuer-Quote des Bundes); IWF und Weltbank, LIC-DSF; Galofré-Vilà u. a., NBER Working Paper 22557 (Londoner Schuldenabkommen); Deutsche Rentenversicherung über IG Metall (Bundesmittel 2024, Sekundärquelle). Nicht beitragsgedeckte Leistungen: Deutsche Rentenversicherung Bund 2025 (Sekundärquellen).</p>
-<p>Rechnung: modell/stand_d.py → daten/aggregate/stand_d.json. Texte CC BY 4.0, Skripte MIT. Impressum auf der veröffentlichten Seite.</p>
-</div></footer>
-</body>
-</html>
-"""
 AUS.parent.mkdir(parents=True, exist_ok=True)
-AUS.write_text(seite, encoding="utf-8")
-print(AUS, len(seite))
+AUS.write_text(S, encoding="utf-8")
+print(AUS, len(S))
