@@ -6170,6 +6170,49 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.3.0 — Arbeit im Alter und fließende Lebensarbeitszeit: Potenzial, Anrechnung am Boden, Ansätze
+
+**Art der Änderung: MINOR (Prüfrechnung, Arbeitspapier; geltende Zahlen unverändert).** 19. Dezember 2026.
+
+**Auftrag der Initiative (19.12.2026):** Potenzial einschätzen, wenn Menschen im Rentenalter leichter ein kleines Arbeitseinkommen haben (wenige Stunden leichter Arbeit je Woche). Ziel: ein fließenderer Wandel der Wochenarbeitszeit über das Leben, eine schwächere Trennung von „erwerbstätig“ und „nicht erwerbstätig“. Ansätze prüfen.
+
+**Rechnung:** `modell/arbeit_im_alter.py` (+ `.toml`) → `arbeit_im_alter.json`.
+- Annahmen: 8 Stunden je Woche, 44 Wochen, 15 € je Stunde (Kaufkraft 2026); zusätzliche Quoten 65–69 / 70–74 als Szenarien.
+- Ergebnis je Szenario (zusätzliche Erwerbstätige, Vollzeitäquivalente, Arbeitseinkommen, Steuern Stand D):
+  - S1 (+5 / +3 Punkte): 0,40 Mio., 83.000, 2,1 Mrd. €, 0,5 Mrd. €.
+  - S2 (Estland): 1,10 Mio., 228.000, 5,8 Mrd. €, 1,5 Mrd. €.
+  - S3 (Japan, obere Schranke): 2,96 Mio., 613.000, 15,6 Mrd. € (0,33 % BIP), 4,0 Mrd. €.
+- Haushalte: 2,3 Stunden je Woche gleichen den mittleren Verlust im 2. Fünftel der Rentner aus (−115 €); in der Variante „nur GRV“ 5,7 Stunden (−278 €).
+- **Befund am Boden:** Stand D rechnet Arbeitseinkommen von Rentnern mit Aufstockung voll an (`mikro_rentner_de.neu_haushalt`: max(y, boden)). Im Erwerbsalter gilt dagegen die Halbanrechnung.
+  - Von 440 € bleiben 0 €; heute bleiben 132 € (§ 82 Abs. 3 SGB XII).
+  - Halbanrechnung: 220 €; Kosten überschlägig 0,31 Mrd. € je Jahr.
+  - Das ist eine Regel, die im Erwerbsalter anders lautet, kein Rechenfehler; die Angleichung ist als E32 vorgeschlagen.
+
+**Arbeitspapier:** `projekt/Arbeit-im-Alter-und-fliessende-Lebensarbeitszeit-2026-12-19.md`. Darin:
+- Ansätze im Vergleich: Aktivrente, freie Entnahme (Norwegen 2011), Anrechnung am Boden, kommunale Vermittlung (Japan), Arbeitsrecht, Gesundheit, Konten für Lebensarbeitszeit;
+- Stand D als Rahmen: ein Tarif, Dividende als Sockel, langfristig kein Rechtsstatus „Rentner“.
+
+**Vorgeschlagene Entscheidungen:**
+- E32: Halbanrechnung für Rentner am Boden.
+- E33: Eine Arbeit, ein Tarif.
+- E34: Kommunale Tätigkeitsbörse.
+- E35: Konto für Lebensarbeitszeit (zu prüfen).
+
+**Datenquelle:**
+- Destatis: PM N053 vom 05.08.2026; LFS-Zusatzmodul 2023.
+- DIW Wochenbericht 48/2025; Brussig 2026.
+- Bertelsmann Stiftung 2025.
+- BT-Drs. 21/2673; MiLoV 5; § 82 SGB XII.
+- Hernæs u. a. 2015 (IZA DP 8812).
+- Statistics Bureau of Japan 2025; JILPT Databook 2026.
+- Bevölkerung 65–69 abgeleitet (Erwerbspersonen / Quote), an der Quelle zu prüfen.
+
+**Bewegte Zahl:** keine geltende Zahl. Neu: Potenzial kleiner Arbeitseinkommen im Alter 2–6 Mrd. € (obere Schranke 16 Mrd. €); Belastung am Boden für Rentner in Stand D 100 %.
+
+**Wodurch aufgefallen:** Auftrag der Initiative; die volle Anrechnung beim Lesen von `mikro_rentner_de.neu_haushalt`.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6259,7 +6302,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.2.0
+## 7 | Offene Punkte, Stand v5.3.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6309,6 +6352,8 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R38 | **Treffgenauigkeit (v5.2.0):** Zusammensetzung der Alterseinkommen nach Einkommenshöhe statt einheitlich (ASID); politischer Anteil je Person (mit R35); Wohnkosten-Härtefall H1 in der Mikrosimulation; verdeckte Armut im Alter; Grundauskommen Kinderloser unter heutigem Bürgergeld klären (E31) | unterste Zehntel, Rentner im 2. Fünftel | v5.2.0 |
 | R39 | **Startjahr 2032 (v5.2.0):** Stand D vom Basisjahr 2028 auf den Start 2032 umstellen (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme; Vorlauf 2027–2031 | alle Zahlen | v5.2.0 |
 | R40 | **Altvermögen belegen (v5.2.0):** Finanzvermögen nach Instrument und Ebene (Destatis 71411), Sachvermögen, Versorgungsrücklagen, Struktur der Bundesbank an der Quelle prüfen; Zugriff auf Rücklagen der Sozialversicherung rechtlich prüfen (Art. 14 GG) | Zielbudget | v5.2.0 |
+| R41 | **Arbeit im Alter, Potenzial (v5.3.0):** Szenarien mit den Jahrgängen am Start 2032; Verdrängung und Mitnahme; Bevölkerung 65–69 und Quote 70–74 aus Destatis 12411 und Mikrozensus statt abgeleitet | Potenzial, Vollzeitäquivalente | v5.3.0 |
+| R42 | **Lebensarbeitszeit (v5.3.0):** Arbeitsrecht (Befristung nach Regelaltersgrenze, Altersgrenzenklauseln, Teilzeit ab 60); Gutschrift von Pflege und Ehrenamt im Konto für Lebensarbeitszeit; Erwerb der Rentner in der Mikrosimulation nach Einkommenshöhe statt pauschal 13 % | E32 bis E35 | v5.3.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 

@@ -1,0 +1,75 @@
+{
+ "version": "v5.3.0",
+ "status": "Prüfrechnung (Szenarien mit Annahmen, keine Prognose)",
+ "kaufkraft": 2026,
+ "quote_70_74_heute_pct": 9.7,
+ "stunden_jahr_person": 352.0,
+ "brutto_jahr_person_eur": 5280,
+ "abgabe_anteil_stand_d": 0.258,
+ "szenarien": {
+  "S1_erleichtert": {
+   "name": "Erleichtert: +5 / +3 Punkte",
+   "quote_65_69_pct": 26.0,
+   "quote_70_74_pct": 12.7,
+   "zusaetzlich_mio": 0.4,
+   "stunden_mio": 141,
+   "vollzeitaequivalente_tsd": 83,
+   "arbeitseinkommen_mrd": 2.1,
+   "pct_bip": 0.04,
+   "steuern_stand_d_mrd": 0.5
+  },
+  "S2_estland": {
+   "name": "Nordeuropa/Estland: 65–74 bei rund 27 %",
+   "quote_65_69_pct": 35.0,
+   "quote_70_74_pct": 17.7,
+   "zusaetzlich_mio": 1.1,
+   "stunden_mio": 388,
+   "vollzeitaequivalente_tsd": 228,
+   "arbeitseinkommen_mrd": 5.8,
+   "pct_bip": 0.12,
+   "steuern_stand_d_mrd": 1.5
+  },
+  "S3_japan": {
+   "name": "Japan (obere Schranke, kein Ziel)",
+   "quote_65_69_pct": 54.5,
+   "quote_70_74_pct": 36.2,
+   "zusaetzlich_mio": 2.96,
+   "stunden_mio": 1042,
+   "vollzeitaequivalente_tsd": 613,
+   "arbeitseinkommen_mrd": 15.6,
+   "pct_bip": 0.33,
+   "steuern_stand_d_mrd": 4.0
+  }
+ },
+ "haushalte": {
+  "netto_je_stunde_eur": 13.35,
+  "fuenftel2_verlust_eur": -115,
+  "stunden_woche_ausgleich": 2.3,
+  "fuenftel2_nur_grv_verlust_eur": -278,
+  "stunden_woche_ausgleich_nur_grv": 5.7
+ },
+ "boden": {
+  "brutto_monat_eur": 440,
+  "heute_bleibt_eur": 132,
+  "stand_d_rentner_bleibt_eur": 0,
+  "halbanrechnung_bleibt_eur": 220,
+  "effektive_belastung_pct": {
+   "heute": 70,
+   "stand_d_rentner": 100,
+   "halbanrechnung": 50
+  },
+  "kosten_halbanrechnung_mrd_jahr_ueberschlag": 0.31
+ },
+ "grenzsatz_stand_d_pct_nach_monatseinkommen": {
+  "900": 0.0,
+  "1200": 11.0,
+  "1600": 19.0,
+  "2000": 19.0,
+  "2500": 25.0
+ },
+ "vergleich": {
+  "aktivrente_vza_bertelsmann": 33000,
+  "aktivrente_kosten_mrd": 0.89,
+  "hinweis": "Aktivrente: Befragung im Auftrag der Bertelsmann Stiftung (bis zu +10 % Arbeitsvolumen der 66–70-Jährigen ≈ 33.000 Vollzeitstellen); Steuermindereinnahmen 890 Mio. € je Jahr (BT-Drs. 21/2673)"
+ }
+}

@@ -1,0 +1,49 @@
+# Kleine Arbeitseinkommen im Rentenalter: Potenzial und Regeln in Stand D (Logbuch v5.3.0). modell/arbeit_im_alter.py. Prüfrechnung.
+version = "v5.3.0"
+bip_2028_mrd = 4724.0            # Kaufkraft 2026 (stand_d.toml)
+
+[bevoelkerung]
+# Mio. Personen; abgeleitet, an der Quelle zu prüfen
+alter_65_69 = 5.36               # Erwerbspersonen 65–69 2024: 1,126 Mio. (JILPT Databook 2026, Tab. 2-10-2, nach OECD LFS) / Erwerbstätigenquote 21 % (Destatis 2024); Erwerbslose vernachlässigt
+alter_70_74 = 4.39               # Bezieher gesetzlicher Rente 70–74: 4,345 Mio. = 98,9 % (Destatis, LFS-Zusatzmodul 2023, Tab. 1 und 2)
+erwerbspersonen_70_74 = 0.428    # JILPT Databook 2026, Tab. 2-10-2 (2024)
+
+[quote_heute]
+alter_65_69 = 0.21               # Destatis 2024 (Brussig 2026; Bertelsmann 2025)
+# 70–74: Erwerbspersonen / Bevölkerung (abgeleitet, ≈ 9,7 %)
+
+[szenario]
+# Zusätzliche Erwerbstätigenquote in Prozentpunkten (Annahmen) und zusätzliche Stunden je Woche für leichte Arbeit
+stunden_woche = 8.0              # „wenige Stunden leichter Arbeit“ (Vorgabe der Initiative)
+wochen_jahr = 44                 # Annahme (Urlaub, Krankheit, Pausen)
+lohn_stunde = 15.0               # € Kaufkraft 2026; Annahme knapp über dem Mindestlohn 2026 von 13,90 € (MiLoV 5)
+vza_stunden = 1700               # Vollzeitäquivalent je Jahr (Annahme)
+[szenario.S1_erleichtert]
+name = "Erleichtert: +5 / +3 Punkte"
+plus_65_69 = 5.0                 # Größenordnung: mit Aktivrente sinkt der Anteil „will nicht mehr arbeiten“ um rund 5 Punkte (Bertelsmann 2025, Befragung)
+plus_70_74 = 3.0
+[szenario.S2_estland]
+name = "Nordeuropa/Estland: 65–74 bei rund 27 %"
+plus_65_69 = 14.0                # Estland 2019: 27,5 % der 65–74-Jährigen erwerbstätig (Eurostat); Aufteilung auf Altersgruppen Annahme
+plus_70_74 = 8.0
+[szenario.S3_japan]
+name = "Japan (obere Schranke, kein Ziel)"
+plus_65_69 = 33.5                # Japan 2025: 54,5 % / 36,2 % (Statistics Bureau, Labour Force Survey)
+plus_70_74 = 26.5
+
+[steuer]
+# Stand D: Tarif 33R je Person (rentner_eichung.toml), keine Sozialbeiträge
+stufen = [12420, 18630, 24840, 37260]
+saetze = [0, 11, 19, 25, 33.333333]
+grenzsatz_typisch = 15.0          # Mitte der Stufen 11 % und 19 %, in denen die meisten Renten liegen (Annahme)
+konsumquote = 0.85                # Anteil des zusätzlichen Netto, der ausgegeben wird (Annahme)
+konsum_steuer_satz = 0.176        # Konsumsteuern Stand D 9,16 % BIP / privater Konsum ≈ 52 % BIP (haushaltsplan_d.json; Konsumanteil Annahme)
+
+[boden]
+# Anrechnung am Boden
+heute_frei_anteil = 0.30          # § 82 Abs. 3 SGB XII: 30 % des Erwerbseinkommens frei
+heute_frei_deckel = 281.5         # höchstens 50 % der Regelbedarfsstufe 1 (563 € 2026)
+stand_d_rentner_anrechnung = 1.0  # mikro_rentner_de.neu_haushalt: max(y, boden) – volle Anrechnung
+stand_d_erwerb_anrechnung = 0.5   # regel_boden.toml: Halbanrechnung für Erwerbshaushalte
+rentner_am_boden_mio = 0.83       # 6,8 % der 12,15 Mio. Rentnerhaushalte mit Aufstockung neu (treffgenauigkeit.json)
+anteil_mit_arbeit = 0.14          # Annahme: wie alle Rentner 65–74 (Destatis 2025: 14 %)
