@@ -1,13 +1,13 @@
 # Aufgabenheft der Umstellung: Altvermögen und Altlasten als Paar
 
-Initiative 28:28 · Arbeitspapier zu Stand D · v5.2.0 · 18. Dezember 2026 · Prüfrechnung, nicht beschlossen
+Initiative 28:28 · Arbeitspapier zu Stand D · v5.2.0 · 18. Dezember 2026 · Prüfrechnung, nicht beschlossen · Zeitplan nachgeführt in v5.4.0
 
 Rechnungen: `modell/treffgenauigkeit.py` → `daten/aggregate/treffgenauigkeit.json`; `modell/altvermoegen.py` → `daten/aggregate/altvermoegen.json`.
 Beträge in Mrd. € (Bestände nominal Ende 2025, Bedarf in Kaufkraft 2026), Haushaltswerte in € je Monat (2028, Kaufkraft 2026).
 
 ## 1 Anlass und Ergebnis in Kürze
 
-Die Initiative fragt, warum das unterste Einkommenszehntel im Mittel nur rund 1 € gewinnt und warum die meisten Rentner verlieren. Sie fragt außerdem, ob die Haushaltsrechnung diese Gruppen treffgenau genug abbildet. Vorgabe: Der Start liegt nicht innerhalb der nächsten fünf Jahre, also frühestens 2032. Gesucht ist ein Werkzeug, mit dem altes Staatsvermögen befristete Übergänge bezahlt.
+Die Initiative fragt, warum das unterste Einkommenszehntel im Mittel nur rund 1 € gewinnt und warum die meisten Rentner verlieren. Sie fragt außerdem, ob die Haushaltsrechnung diese Gruppen treffgenau genug abbildet. Vorgabe: Der Start liegt nicht innerhalb der nächsten fünf Jahre. Seit v5.4.0 gilt der Zeitplan der Initiative: Diskussion bis 2032, Vorbereitung bis 2035, Start 2035 (E36). Gesucht ist ein Werkzeug, mit dem altes Staatsvermögen befristete Übergänge bezahlt.
 
 Ergebnis:
 1. **Unterstes Zehntel:** Drei Viertel dieser Haushalte erhalten heute und neu eine Aufstockung. Dass sie im Mittel gleich viel haben, ist also angelegt.
@@ -62,7 +62,7 @@ Ergebnis:
 5. Momentaufnahme 2028 ohne Kohorten und ohne Start 2032.
 6. Einkommenszehntel nach dem Äquivalenzeinkommen heute. Vermögen ist nur über eine Eigentümerquote erfasst.
 
-## 3 Zeit: Start frühestens 2032
+## 3 Zeit: Start 2035 (seit v5.4.0; vorher frühestens 2032)
 
 Fünf Jahre Vorlauf sind ein Vorteil:
 - Regeln, Register und Rentenkonten lassen sich aufbauen.
@@ -73,7 +73,7 @@ Mit dem Start 2032 ändert sich auch die Ausgangslage: Schuldenstand, Rentenbest
 
 Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 Jahren leben rund 54 %, nach 20 Jahren 19 % des Bestands am Start. Ein Besitzstand für Bestandsrentner ist deshalb **befristet von selbst**.
 
-| Besitzstand (Barwert ab 2032, 2,45 %) | nominal eingefroren | real, lebenslang |
+| Besitzstand (Barwert ab Start, 2,45 %) | nominal eingefroren | real, lebenslang |
 |---|---|---|
 | untere Hälfte, Kante am Median | 31 (88) | 105 (219) |
 | **Einschleifzone: voll bis Median, abnehmend bis 3. Quartil (4.015 €)** | **51 (137)** | **187 (366)** |
@@ -89,7 +89,7 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 2. **Einmalvermögen nur für Einmalaufgaben.** Dauerhafte Regeln wie H0 und H1 trägt das Grundsystem, nicht der Verkauf von Vermögen. Sonst fehlt das Geld, wenn das Vermögen verbraucht ist.
 3. **Rücklagen der Beitragssysteme folgen den Beitragszahlern.** Fallen die Beiträge weg, werden die Rücklagen von Renten-, Kranken-, Pflege- und Arbeitslosenversicherung frei. Sie fließen in den Übergang derer, die eingezahlt haben.
 4. **Öffentliche Aufgabe vor Erlös.** Netze, Wasser, Stadtwerke, Förderbanken und Schienen bleiben öffentlich, solange sie eine Aufgabe erfüllen. Aufgelöst wird, was keiner Aufgabe dient.
-5. **Kein Verkauf unter Zeitdruck.** Die Vermögen werden über den Vorlauf 2027 bis 2031 in einen Übergangsfonds überführt und erst nach Bedarf verwertet.
+5. **Kein Verkauf unter Zeitdruck.** Die Vermögen werden in der Vorbereitung 2032 bis 2035 in einen Übergangsfonds überführt und erst nach Bedarf verwertet.
 6. **Zweckbindung bleibt.** Fonds mit fester Verpflichtung bleiben unangetastet, zum Beispiel der KENFO für die kerntechnische Entsorgung.
 7. **Gold der Bundesbank nur als Merkposten.** Es gehört der Bundesbank (395 Mrd. €, Bilanzwert Ende 2025). Ein Zugriff verstieße gegen die Unabhängigkeit der Notenbank und das Verbot der Staatsfinanzierung (Art. 123 und 130 AEUV, Einschätzung, juristisch zu prüfen).
 
@@ -118,11 +118,11 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 
 | Nr. | Aufgabe | Ziel | Ebene | Zeit | Budget |
 |---|---|---|---|---|---|
-| A1 | Vermögensregister | alle Vermögen der Staatsebenen und Sozialversicherungen mit Zweck, Wert und Bindung offenlegen | alle | 2027–2028 | Verwaltung |
-| A2 | Übergangsfonds gründen | Rücklagen und freie Finanzanlagen bündeln, getrennt vom Haushalt, mit Anlageregeln wie der KENFO; freie Einlagen und auslaufende Kredite einbringen | Gemeinschaft / Staat | ab 2028 | ≈ 60 |
-| A3 | Rücklagen der Beitragssysteme überführen | zum Start in den Übergangsfonds; 20 % Liquidität bleiben für das erste Jahr | Sozialversicherung | 2031–2032 | ≈ 145 |
-| A4 | Finanzanlagen und Beteiligungen prüfen | Wertpapiere und Fonds zur Hälfte; Beteiligungen: Aufgabe ja, bleibt öffentlich; Aufgabe nein, Verkauf über mehrere Jahre | Bund, Länder, Gemeinden | 2028–2035 | ≈ 140 |
-| A5 | Liegenschaften prüfen | ungenutzte Grundstücke und Gebäude verwerten, bevorzugt für Wohnen, Erbbaurecht statt Verkauf | alle | 2028–2040 | offen |
+| A1 | Vermögensregister | alle Vermögen der Staatsebenen und Sozialversicherungen mit Zweck, Wert und Bindung offenlegen | alle | 2032–2033 | Verwaltung |
+| A2 | Übergangsfonds gründen | Rücklagen und freie Finanzanlagen bündeln, getrennt vom Haushalt, mit Anlageregeln wie der KENFO; freie Einlagen und auslaufende Kredite einbringen | Gemeinschaft / Staat | ab 2033 | ≈ 60 |
+| A3 | Rücklagen der Beitragssysteme überführen | zum Start in den Übergangsfonds; 20 % Liquidität bleiben für das erste Jahr | Sozialversicherung | 2034–2035 | ≈ 145 |
+| A4 | Finanzanlagen und Beteiligungen prüfen | Wertpapiere und Fonds zur Hälfte; Beteiligungen: Aufgabe ja, bleibt öffentlich; Aufgabe nein, Verkauf über mehrere Jahre | Bund, Länder, Gemeinden | 2032–2040 | ≈ 140 |
+| A5 | Liegenschaften prüfen | ungenutzte Grundstücke und Gebäude verwerten, bevorzugt für Wohnen, Erbbaurecht statt Verkauf | alle | 2032–2045 | offen |
 | A6 | Sanfte Landung der Bestandsrentner | Besitzstand voll bis zum Median, abnehmend bis zum 3. Quartil, nominal eingefroren | Staat | ab Start | **≈ 137 mit A7** |
 | A7 | Rentennahe Jahrgänge | Besitzstand auf bis zum Start erworbene Ansprüche, über zehn Jahre auslaufend | Staat | Start bis +10 Jahre | in A6 |
 | A8 | Grundauskommen am Boden | H0: nicht unter dem heutigen Niveau; H1: CO₂-Mehrkosten im Grundbedarf | Grundsystem (dauerhaft) | ab Start | 4,0 je Jahr, nicht aus Altvermögen |
@@ -150,7 +150,7 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
   - politischer Anteil je Person aus der Art der Entgeltpunkte (mit R35);
   - Wohnkosten-Härtefall H1 in der Mikrosimulation;
   - verdeckte Armut im Alter.
-- **R39:** Stand D auf Startjahr 2032 umstellen (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme.
+- **R39:** Stand D auf Startjahr 2035 umstellen (vorher 2032) (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme.
 - **R40:** Potenzial belegen:
   - Gliederung des Finanzvermögens nach Instrument und Ebene aus dem Statistischen Bericht (Destatis 71411);
   - Sachvermögen;

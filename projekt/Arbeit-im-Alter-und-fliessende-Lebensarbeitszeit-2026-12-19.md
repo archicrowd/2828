@@ -110,12 +110,12 @@ Wer heute im zweiten Fünftel der Rentner liegt, gleicht seinen mittleren Verlus
 
 ## 7 Zur Entscheidung und offen
 
-- **E32 (Vorschlag):** Halbanrechnung von Arbeitseinkommen auch für Rentner am Grundauskommen, wie im Erwerbsalter; rund 0,3 Mrd. € je Jahr.
+- **E32 (Vorschlag):** Halbanrechnung von Arbeitseinkommen auch für Rentner am Grundauskommen, wie im Erwerbsalter; rund 0,3 Mrd. € je Jahr. Neu gefasst in v5.4.0 (E32a Grundsystem, E32b/c national).
 - **E33 (Vorschlag):** Grundsatz „Eine Arbeit, ein Tarif“: keine Steuerregeln nach Alter oder Status.
 - **E34 (Vorschlag):** Kommunale Tätigkeitsbörse für kurze, leichte Arbeit nach dem Vorbild der japanischen Zentren, aus dem kommunalen Betrag je Einwohner.
-- **E35 (zu prüfen):** Persönliches Konto für Lebensarbeitszeit.
+- **E35 (zu prüfen):** Persönliches Konto für Lebensarbeitszeit. Neu gefasst in v5.4.0: kein staatliches Zeitkonto, Pflichtvorsorge mit Pause und Nachholung.
 - **R41:**
-  - Potenzial mit den Jahrgängen am Start 2032 rechnen;
+  - Potenzial mit den Jahrgängen am Start 2035 rechnen (Zeitplan E36);
   - Verdrängung und Mitnahme schätzen;
   - Quote 70–74 und Bevölkerung an der Quelle prüfen (Destatis 12411, Mikrozensus).
 - **R42:**

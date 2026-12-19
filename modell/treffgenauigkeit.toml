@@ -11,7 +11,7 @@ grundsicherung_alter_empfaenger_mio = 0.764      # Destatis, Grundsicherung im A
 
 [zeit]
 # Zeitpfad des Besitzstands für Bestandsrentner (Vorgabe der Initiative 18.12.2026: Start frühestens in fünf Jahren)
-start_jahr = 2032                 # frühester Start; die Haushaltsstruktur 2028 gilt als Näherung für den Bestand am Start (Annahme)
+start_jahr = 2035                 # Zeitplan der Initiative 19.12.2026: Diskussion bis 2032, Vorbereitung bis 2035, Start 2035; Haushaltsstruktur 2028 als Näherung (Annahme)
 jahre = 45
 inflation = 0.02                  # Besitzstand nominal eingefroren; schmilzt real mit der Inflation (EZB-Ziel 2 %, Annahme)
 fondszins = 2.45                  # Abzinsung wie Altlastendienst (stand_d.toml)

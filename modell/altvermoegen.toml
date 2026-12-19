@@ -2,7 +2,7 @@
 # Prüfrechnung; Mobilisierungsquoten sind Annahmen der Initiative zur Größenordnung, keine Verkaufsentscheidung.
 version = "v5.2.0"
 bip_2028_mrd = 4724.0               # Kaufkraft 2026 (stand_d.toml)
-start_jahr = 2032                   # frühester Start (Vorgabe 18.12.2026)
+start_jahr = 2035                   # Zeitplan der Initiative 19.12.2026 (vorher 2032)
 
 [bestand]
 # Destatis, Pressemitteilung Nr. 335 vom 22.09.2026: Finanzvermögen des Öffentlichen Gesamthaushalts beim nicht-öffentlichen Bereich, Ende 2025, Mrd. €

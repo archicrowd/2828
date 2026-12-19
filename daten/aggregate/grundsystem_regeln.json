@@ -1,0 +1,41 @@
+{
+ "version": "v5.4.0",
+ "status": "Prüfrechnung (Überschläge, Annahmen in der toml)",
+ "zeitplan": {
+  "diskussion_bis": 2032,
+  "vorbereitung_bis": 2035,
+  "start": 2035
+ },
+ "altlastendienst_renten_mrd": 423,
+ "anteilsrente_q": 0.931,
+ "e32": {
+  "a_halbanrechnung_alle": {
+   "ebene": "Grundsystem (einheitlich)",
+   "kosten_mrd_jahr": 0.31,
+   "q_punkte_falls_im_deckel": null,
+   "hinweis": "keine Sonderregel: dieselbe Halbanrechnung wie im Erwerbsalter; Kosten trägt das Grundsystem"
+  },
+  "b_boden_besitzstand": {
+   "ebene": "nationale Altlastenverwaltung",
+   "differenz_eur_monat": {
+    "allein": 48.0,
+    "paar": 79.5
+   },
+   "mittel_eur_monat": 55.9,
+   "kosten_mrd_jahr": 0.56,
+   "q_punkte": 0.12
+  },
+  "c_freibetrag_beispiel": {
+   "ebene": "nationale Altlastenverwaltung (Beispiel)",
+   "kosten_mrd_jahr": {
+    "niedrig": 2.5,
+    "hoch": 5.0
+   },
+   "q_punkte": {
+    "niedrig": 0.55,
+    "hoch": 1.1
+   }
+  }
+ },
+ "je_mrd_q_punkte": 0.22
+}

@@ -1,7 +1,7 @@
 {
  "version": "v5.2.0",
  "status": "Prüfrechnung (Aufgabenheft; Quoten und Zielbudget sind Vorschläge, nicht beschlossen)",
- "start_jahr": 2032,
+ "start_jahr": 2035,
  "kaufkraft": "Bestände nominal Ende 2025, Bedarf in Kaufkraft 2026 (Abweichung vernachlässigt)",
  "potenzial": {
   "bestand_mrd": 1199.1,

@@ -1,0 +1,21 @@
+# Einheitliche Regeln im Grundsystem, Besonderheiten der Rentner bei der nationalen Altlastenverwaltung (Logbuch v5.4.0). modell/grundsystem_regeln.py
+version = "v5.4.0"
+bip_2028_mrd = 4724.0
+
+[zeitplan]
+# Beschluss der Initiative 19.12.2026 (kommunikative Basis der Rechnungen)
+diskussion_bis = 2032
+vorbereitung_bis = 2035
+start = 2035                      # Lesart: Grundsystem startet mit Ende der Vorbereitung 2035 (an der Initiative zu bestätigen)
+
+[boden]
+grundsystem_monat = [1035.0, 1552.5]   # Grundauskommen Grundsystem: Grundbedarf × Skala 1 / 1,5 (regel_boden.boden, DE)
+rentner_heute_monat = [1083, 1632]     # bisher für Rentner: heutige Grundsicherung (mikro_rentner_de.toml, v4.26)
+rentner_am_boden_mio = 0.83            # Rentnerhaushalte mit Aufstockung (treffgenauigkeit.json, 6,8 % von 12,15 Mio.)
+anteil_allein = 0.75                   # Annahme: Alleinlebende unter den Haushalten am Boden
+anrechnung_arbeit = 0.5                # einheitlich (regel_boden.toml)
+
+[freibetrag_beispiel]
+# Beispiel einer nationalen Regel: Freibetrag auf die alte Rente am Boden nach dem Muster § 82a SGB XII (100 € + 30 %, höchstens 281,50 € 2026)
+mittel_eur_monat = 250                 # Annahme: Freibetrag im Mittel der Haushalte am Boden
+faktor_neu_berechtigte = 2.0           # obere Schranke: Haushalte knapp über dem Boden werden berechtigt (Annahme)

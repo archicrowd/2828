@@ -6213,6 +6213,41 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.4.0 — Zeitplan 2032/2035; Grundsatz zwei Ebenen (einheitliches Grundsystem, nationale Altlastenverwaltung); E32, E35 neu gefasst, E34 erweitert
+
+**Art der Änderung: MINOR (Beschlüsse, Prüfrechnung, Arbeitspapier; geltende Zahlen unverändert).** 19. Dezember 2026.
+
+**Beschlüsse der Initiative (19.12.2026):**
+- **E36 Zeitplan:** Diskussion des Konzepts bis 2032, vorbereitende Maßnahmen bis 2035; kommunikative Basis der Rechnungen. Lesart: Start 2035, zu bestätigen.
+- **E37 Grundsatz zwei Ebenen:**
+  - Renten sind Altlast, begrenzt durch die Regel „höchstens ein Zehntel der Steuern“.
+  - Die individuellen Regeln im Grundsystem dürfen nicht vielfältig sein; Besonderheiten sind Aufgabe der nationalen Altlastenverwaltung und werden hier nur beispielhaft bearbeitet.
+  - Die Rückwirkung der Rentensituation bleibt für die Verteilungsprognosen maßgeblich.
+
+**Rechnung:** `modell/grundsystem_regeln.py` (+ `.toml`) → `grundsystem_regeln.json`.
+- E32a: einheitliche Halbanrechnung im Grundsystem, 0,31 Mrd. €.
+- E32b: einheitlicher Boden 1.035 / 1.553 €; der Abstand zum bisherigen Rentnerboden 1.083 / 1.632 € wird nationaler Besitzstand: 0,56 Mrd. €, −0,12 Punkte q.
+- E32c: Freibetrag nach dem Muster § 82a als nationales Beispiel: 2,5–5,0 Mrd. €, −0,55 bis −1,1 Punkte q.
+- Je 1 Mrd. € im Deckel sinkt q um 0,22 Punkte (Renten im Altlastendienst 423 Mrd. €, q 93,1 %).
+
+**Umstellung auf Start 2035:** `treffgenauigkeit.toml` und `altvermoegen.toml` (start_jahr 2032 → 2035). Nur die Jahresangaben ändern sich; die Barwerte sind relativ zum Start gerechnet und bleiben gleich. Inhaltlich umgestellt ist Stand D noch nicht (R39).
+
+**Arbeitspapier:** `projekt/Grundsystem-und-nationale-Altlastenverwaltung-2026-12-19.md`. Zeitplan in den Papieren vom 18. und 19.12. nachgeführt.
+
+**Neu gefasste Vorschläge:**
+- E32 (a Grundsystem; b, c national).
+- E31 (Grundbedarf mit CO₂ im Grundsystem; Abstand zum heutigen Niveau national).
+- E35 (kein staatliches Zeitkonto, weil es neue aufgeschobene Versprechen schafft; Pflichtvorsorge mit Pause, Nachholung und freier Teilentnahme).
+- E34 (Tätigkeitsbörse für alle Altersgruppen mit gemeinsamer offener Plattform, Kommune als Arbeitgeber, Richtlinie (EU) 2024/2831).
+
+**Datenquelle:** Destatis PM Nr. 446 vom 11.12.2025; § 82, § 82a SGB XII; Richtlinie (EU) 2024/2831; Projektrechnungen.
+
+**Bewegte Zahl:** keine geltende Zahl. Neu: Startjahr der Prüfrechnungen 2035; Umrechnung nationaler Regeln in Punkte von q (0,22 je Mrd. €).
+
+**Wodurch aufgefallen:** Beschluss der Initiative.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6302,7 +6337,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.3.0
+## 7 | Offene Punkte, Stand v5.4.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6350,10 +6385,12 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R36 | **Rest im Haushalt Deutschland (v5.1.0):** Stand D lässt in Deutschland 2028 nach allen Ausgaben 2,55 % BIP übrig, im Mischland von Modell E nur rund 0,2 % BIP Rücklage. Abgrenzung der Staatsebene, Basis DE gegen Durchschnitt und Verrechnung je Staat klären; vor Veröffentlichung entscheiden, ob der Rest in die Rücklage, an die Gemeinschaft oder an die Dividende geht | Dividende DE, Geldfluss der Seite | v5.1.0 |
 | R37 | **Unterstes Zehntel (v5.1.0):** im Mittel +1 €, nur 40 % der Haushalte mit mehr. Ursachen trennen (Rentner, Bezieher von Bürgergeld, Studierende); Aussage „untere 9 von 10“ erst nach Klärung verwenden | Akzeptanz, Text der Seite | v5.1.0 |
 | R38 | **Treffgenauigkeit (v5.2.0):** Zusammensetzung der Alterseinkommen nach Einkommenshöhe statt einheitlich (ASID); politischer Anteil je Person (mit R35); Wohnkosten-Härtefall H1 in der Mikrosimulation; verdeckte Armut im Alter; Grundauskommen Kinderloser unter heutigem Bürgergeld klären (E31) | unterste Zehntel, Rentner im 2. Fünftel | v5.2.0 |
-| R39 | **Startjahr 2032 (v5.2.0):** Stand D vom Basisjahr 2028 auf den Start 2032 umstellen (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme; Vorlauf 2027–2031 | alle Zahlen | v5.2.0 |
+| R39 | **Startjahr 2035 (v5.2.0, seit v5.4.0 Start 2035):** Stand D vom Basisjahr 2028 auf den Start 2035 umstellen (Ausgangsschuld, Rentenbestand, Rücklagen, Dividende); Kohorten statt Momentaufnahme; Vorlauf 2027–2031 | alle Zahlen | v5.2.0 |
 | R40 | **Altvermögen belegen (v5.2.0):** Finanzvermögen nach Instrument und Ebene (Destatis 71411), Sachvermögen, Versorgungsrücklagen, Struktur der Bundesbank an der Quelle prüfen; Zugriff auf Rücklagen der Sozialversicherung rechtlich prüfen (Art. 14 GG) | Zielbudget | v5.2.0 |
 | R41 | **Arbeit im Alter, Potenzial (v5.3.0):** Szenarien mit den Jahrgängen am Start 2032; Verdrängung und Mitnahme; Bevölkerung 65–69 und Quote 70–74 aus Destatis 12411 und Mikrozensus statt abgeleitet | Potenzial, Vollzeitäquivalente | v5.3.0 |
 | R42 | **Lebensarbeitszeit (v5.3.0):** Arbeitsrecht (Befristung nach Regelaltersgrenze, Altersgrenzenklauseln, Teilzeit ab 60); Gutschrift von Pflege und Ehrenamt im Konto für Lebensarbeitszeit; Erwerb der Rentner in der Mikrosimulation nach Einkommenshöhe statt pauschal 13 % | E32 bis E35 | v5.3.0 |
+| R43 | **Verteilung in zwei Schichten (v5.4.0):** Schicht 1 Grundsystem (gleich gerechnet in allen Ländern), Schicht 2 nationale Altlast (Deutschland beispielhaft); Seite und Kennzahlen danach ausrichten | Verteilungsaussagen | v5.4.0 |
+| R44 | **Baukasten der nationalen Altlastenverwaltung (v5.4.0):** Stellschrauben (q, Besitzstand, Freibetrag am Boden, Altvermögen), zulässige Spannen, Berichtspflicht im Register; Kosten in Punkten von q | E32b/c, A6 | v5.4.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 
