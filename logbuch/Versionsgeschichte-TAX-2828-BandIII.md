@@ -6319,6 +6319,25 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 ---
 
+### v5.5.1 — Webseitenentwurf: Kopf gekürzt, Platz für die offiziellen Symbole der 17 Ziele
+
+**Art der Änderung: PATCH (Webseitenentwurf; keine Rechnung).** 19. Dezember 2026.
+
+**Auftrag der Initiative (19.12.2026):** Symbole nach den Regeln einbauen. Im Kopf entfallen der Satz „Das kleine persönliche Erbe bleibt steuerfrei.“, die Schaltflächen „Wer gewinnt?“ und „Konzept ansehen“, der Hinweis „offen prüfbar“, die drei Kennzahlen und ihre Fußnote.
+
+**Umsetzung (`seite/werkzeuge/stand_d_bau.py`):**
+- Abschnitt „17 Ziele“ mit den offiziellen Symbolen als eigenen Dateien (`seite/stand-d/sdg/SDG<n>DE.jpg`, deutsche Fassung UNRIC): vollständig, unverändert, quadratisch, 88 px, linksbündig neben dem Text, in der Reihenfolge der Ziele. Fehlt eine Datei, steht ein Nummernfeld.
+- Fußnote mit Quelle, Verweis auf die Richtlinien und dem Hinweis, dass die Vereinten Nationen den Inhalt weder geprüft noch gebilligt haben.
+- **Offen:** Die Symboldateien liegen noch nicht vor. Der Abruf von unric.org ist aus der Arbeitsumgebung gesperrt (Proxy, HTTP 403). Die Dateien müssen von der Initiative bereitgestellt oder die Adresse freigegeben werden (R45).
+
+**Datenquelle:** UN-Richtlinien zu den SDG-Symbolen (September 2023); UNRIC, deutsche Symbole.
+
+**Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6409,7 +6428,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.5.0
+## 7 | Offene Punkte, Stand v5.5.1
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).

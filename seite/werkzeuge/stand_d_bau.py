@@ -117,8 +117,8 @@ NEUCSS = """
 @media(max-width:560px){.treppe li span{font-size:10px}}
 .ziele17{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
 .ziele17::after{content:"";background:var(--paper)}
-.ziele17>div{background:var(--paper);display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;padding:16px 18px;align-items:start}
-.ziele17 .nr{width:62px;height:62px;border-radius:3px;display:grid;place-items:center;color:#fff;font:700 26px var(--disp)}
+.ziele17>div{background:var(--paper);display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 18px;align-items:start}
+.ziele17 .nr{width:88px;height:88px;display:grid;place-items:center;color:#fff;font:700 30px var(--disp)}.ziele17 img.sdg{display:block;width:88px;height:88px}.ziele17 img.sdg+.nr{display:none}
 .ziele17 h3{font:700 16px var(--disp);margin:0 0 4px}.ziele17 p{margin:0;font-size:15px;line-height:1.5}
 </style>
 </head>"""
@@ -131,21 +131,10 @@ zwischen('<div class="tb-right">', '<span class="langsel">',
 
 # ---------------------------------------------------------------- Hero
 zwischen('<p class="sub">Steuern können die Welt verändern!', '<p class="opensrc">',
-         '''<p class="sub">Steuern können die Welt verändern! Sie können lenken, dass Menschen sich nach gemeinsamen Zielen verhalten, einfach weil es sich für sie lohnt. Und weil Regeln akzeptiert werden, wenn sie fair sind.</p><p class="sub">Im Zeitalter der Digitalisierung kehrt sich das Vorzeichen um: Immer mehr Wert schaffen Maschinen, Software, Daten und Kapital. Die persönliche Arbeit kann nicht länger die Hauptlast des Staates tragen. Im „Goldenen Drittel“ trägt Arbeit höchstens ein Drittel – Einkünfte aus Kapital, Boden, großem Erbe, Plattformen und Automation tragen deutlich mehr.</p><p class="sub">Was Generationen aufgebaut haben – Wissen, Technik, Infrastruktur, Boden und Natur –, ist unser großes gemeinsames Erbe. Seine Früchte gehen jeden Monat als Dividende an alle. Das kleine persönliche Erbe bleibt steuerfrei.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#chancen">Wer gewinnt?</a>
-      <a class="btn ghost" href="#konzept">Konzept ansehen</a>
-    </div>
+         '''<p class="sub">Steuern können die Welt verändern! Sie können lenken, dass Menschen sich nach gemeinsamen Zielen verhalten, einfach weil es sich für sie lohnt. Und weil Regeln akzeptiert werden, wenn sie fair sind.</p><p class="sub">Im Zeitalter der Digitalisierung kehrt sich das Vorzeichen um: Immer mehr Wert schaffen Maschinen, Software, Daten und Kapital. Die persönliche Arbeit kann nicht länger die Hauptlast des Staates tragen. Im „Goldenen Drittel“ trägt Arbeit höchstens ein Drittel – Einkünfte aus Kapital, Boden, großem Erbe, Plattformen und Automation tragen deutlich mehr.</p><p class="sub">Was Generationen aufgebaut haben – Wissen, Technik, Infrastruktur, Boden und Natur –, ist unser großes gemeinsames Erbe. Seine Früchte gehen jeden Monat als Dividende an alle.</p>
     ''', inklusiv=False)
-zwischen('<div class="stamps">', '</p>\n  </div>\n</header>',
-         f'''<div class="stamps">
-      <div class="stamp"><div class="val">{eur(p28["bar_erwachsen"])}</div><div class="lbl">Dividende im Monat je Erwachsenem — {eur(p28["bar_kind"])} je Kind, dazu Gesundheit und Absicherung</div></div>
-      <div class="stamp"><div class="val">höchstens 33⅓ %</div><div class="lbl">auf jeden Euro aus Arbeit</div></div>
-      <div class="stamp"><div class="val">8 von 10</div><div class="lbl">Haushalten im Erwerbsalter haben mehr im Geldbeutel*</div></div>
-    </div>
-    <p class="fineprint" style="text-align:center;margin:16px auto 0">* Rechnung der Initiative für Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst: {de(fall["erwerbsalter"]["mit_mehr_pct"])} % der Haushalte im Erwerbsalter haben mehr, im Mittel {eur(fall["erwerbsalter"]["mittel_eur"])} im Monat.</p>
-  </div>
-</header>''')
+zwischen('<p class="opensrc">', '</p>', '')                      # Kürzung (Initiative, 19.12.2026)
+zwischen('<div class="stamps">', '</p>\n  </div>\n</header>', '</div>\n</header>')   # Kennzahlen im Kopf entfallen (Initiative, 19.12.2026)
 
 # ---------------------------------------------------------------- Vorzeichenwechsel und großes Erbe (neu, nach „problem“)
 hv, nvv = vz["heute_anteil_pct"], vz["neu_anteil_pct"]
@@ -341,14 +330,23 @@ ZIELE = [
     ("Partnerschaften", "Eine offene Gemeinschaft der Staaten, Besteuerung am Ort der Kunden und ein geordneter Umgang mit alten Schulden."),
 ]
 FARBEN = ["#0F3B5C", "#1D7A4F", "#6497B8", "#B8860B"]
-ziele_html = "".join(f'<div><div class="nr" style="background:{FARBEN[i % 4]}">{i + 1}</div><div><h3>{e(t)}</h3><p>{e(x)}</p></div></div>' for i, (t, x) in enumerate(ZIELE))
+# Offizielle Symbole (deutsche Fassung UNRIC) als eigene Dateien in seite/stand-d/sdg/SDG<n>DE.jpg, unverändert und vollständig (Richtlinien der
+# Vereinten Nationen, September 2023). Fehlt eine Datei, steht ersatzweise ein Nummernfeld.
+SDG_DIR = AUS.parent / "sdg"
+def symbol(i, t):
+    datei = SDG_DIR / f"SDG{i + 1}DE.jpg"
+    feld = f'<div class="nr" style="background:{FARBEN[i % 4]}">{i + 1}</div>'
+    if datei.exists():
+        return f'<div><img class="sdg" src="sdg/{datei.name}" width="88" height="88" alt="Ziel {i + 1}: {e(t)}" onerror="this.remove()">{feld}</div>'
+    return f'<div>{feld}</div>'
+ziele_html = "".join(f'<div>{symbol(i, t)}<div><h3>{e(t)}</h3><p>{e(x)}</p></div></div>' for i, (t, x) in enumerate(ZIELE))
 neu_ende = f'''
 <section id="ziele">
   <div class="wrap">
     <h2>Was das Goldene Drittel für die 17 Ziele erreichen kann</h2>
     <p class="lede">Die Vereinten Nationen haben sich 17 Ziele für nachhaltige Entwicklung gesetzt. Jede Regel des Goldenen Drittels zahlt auf mindestens eines davon ein – und jeder Teilnehmerstaat berichtet regelmäßig, wie weit er gekommen ist.</p>
     <div class="ziele17">{ziele_html}</div>
-    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Im Vorentwurf stehen eigene Nummernfelder. Die offiziellen Symbole der Vereinten Nationen dürfen zur Information ohne Genehmigung verwendet werden: vollständig und unverändert, in der deutschen Fassung des Informationszentrums der Vereinten Nationen (UNRIC), mit Verweis auf die Nutzungsregeln. Die Vereinten Nationen haben dieses Konzept weder geprüft noch gebilligt.</p>
+    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Symbole der Ziele: Vereinte Nationen, deutsche Fassung des Regionalen Informationszentrums der Vereinten Nationen (UNRIC); verwendet zur Information nach den <a href="https://www.un.org/sustainabledevelopment/news/communications-material/">Richtlinien der Vereinten Nationen für das SDG-Logo und die 17 Symbole</a>. Der Inhalt dieser Seite wurde von den Vereinten Nationen weder geprüft noch gebilligt und gibt nicht die Auffassung der Vereinten Nationen, ihrer Bediensteten oder ihrer Mitgliedstaaten wieder.</p>
   </div>
 </section>
 
