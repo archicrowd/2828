@@ -39,10 +39,12 @@ def gew_quantil(x, w, q):
     return x[o][np.searchsorted(c, q)]
 
 
-def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False):
+def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False, rentner_regel=None, co2_grundbedarf=False):
     """v5.0: Parameter für Stand D (stand_d.py): Anteil a, Dividende D, Zuschlagsfaktor f, Ersatz der Rentenkürzung kuerze (B2);
     nur_haushalte gibt die Haushaltsergebnisse zurück, ohne die Fiskalprüfung und ohne Datei.
-    v5.2: zeilen=True gibt zusätzlich die Zeilen (Gewichte, Bestandteile) für die Zerlegung zurück (treffgenauigkeit.py)."""
+    v5.2: zeilen=True gibt zusätzlich die Zeilen (Gewichte, Bestandteile) für die Zerlegung zurück (treffgenauigkeit.py).
+    v5.5: rentner_regel setzt Werte in mikro_rentner_de.P["neu"] zeitweise (z. B. anrechnung_arbeit, boden_monat; E32);
+          co2_grundbedarf=True ersetzt Haushalten mit Aufstockung die CO₂-Mehrkosten im Grundbedarf (E31, Grundsystem)."""
     a = P["anteil_fest"] if a is None else a
     D = ME.ziel_eur(P["jahr"], a) if D is None else D             # Dividende je Erwachsenem vor Kinderanteil
     steuern_e = 31.17 + sum(ME.SCHRAUBEN[n]["wirkung"][2028] for n in ("Boden 2.0 %", "Kapital 38 %", "Subventionen mittel")) + ST.P["co2"]["k3_minus_k2_2028"]
@@ -53,12 +55,16 @@ def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False)
     w, wr, _ = MD.eiche(*pop)
     wg = MD.P["szenarien"]["basis_weitergabe"]
     alt_k = MD.MR.H.kuerze
+    alt_neu = dict(MD.MR.P["neu"])
     if kuerze is not None:
         MD.MR.H.kuerze = kuerze
+    if rentner_regel:
+        MD.MR.P["neu"].update(rentner_regel)
     try:
         Z = MD.rechne(hh, rr, w, wr, [wg])
     finally:
         MD.MR.H.kuerze = alt_k
+        MD.MR.P["neu"].clear(); MD.MR.P["neu"].update(alt_neu)
         S38.setze()
     assert len(Z) == len(hh) + len(rr)
     n = len(Z)
@@ -80,6 +86,11 @@ def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False)
     kons = np.array([MD.HL.kq(max(y, 1.0), "DE") * max(y, 1.0) for y in y1])
     co2_ind = ind_mrd * 1e9 * C["anteil_haushalte_indirekt"] * kons / float((wv * kons).sum())
     co2 = co2_dir + co2_ind
+    auf_neu = np.array([z["neu"][wg][1] for z in Z])
+    co2_gb_mrd = 0.0
+    if co2_grundbedarf:                                            # v5.5 (E31): Grundbedarf schließt die CO₂-Mehrkosten ein
+        co2_gb_mrd = float((wv * np.where(auf_neu > 0, co2, 0.0)).sum() / 1e9)
+        co2 = np.where(auf_neu > 0, 0.0, co2)
     # ---------------- Boden
     B = P["boden"]
     v0_rate = B["grundsteuer_mrd_2024"] / (P["boden"]["haushalte_mrd_2024"] + 1598.5)     # heutige Grundsteuer je € Bodenwert (≈ 0,24 %)
@@ -152,7 +163,8 @@ def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False)
         return dict(dividende_vor_kinderanteil=D, bar_erwachsen=round(D * ME.TOPF), bar_kind=round(D * ME.S * ME.TOPF), zuschlag_faktor=round(f, 3), faelle=faelle,
                     co2_je_haushalt_monat=round(ww(co2) / 12), co2_dezile=co2_dez, boden_mehr_je_eigentuemer_monat=round(float((wv * p_own * boden_eig).sum() / (wv * p_own).sum()) / 12),
                     mieter_umlage_heute_monat=round(mieter_heute / 12), wertverlust_pct=round(wertverlust * 100, 1),
-                    stundung_zufluss_mrd=round(stund_mrd, 1), stundung_zinsvorteil_mrd=round(zinsvorteil, 1))
+                    stundung_zufluss_mrd=round(stund_mrd, 1), stundung_zinsvorteil_mrd=round(zinsvorteil, 1),
+                    co2_grundbedarf_mrd=round(co2_gb_mrd, 2), aufstockung_rentner_mrd=round(float((wv * np.where(rent, auf_neu, 0.0)).sum() / 1e9), 2))
     # ---------------- Wirkung auf den festen Anteil (Modell E)
     # Kasse: Altersausgleich R4 jedes Jahr; Stundung als Zufluss in den ersten 'dauer' Jahren ohne Rückflüsse danach (vorsichtig), Zinsvorteil laufend
     ausg_kasse = {j: P["rentner"]["altersausgleich_pct_bip"] + zinsvorteil / BIP * 100 + (stund_mrd / BIP * 100 if j - 2028 < S_["dauer_jahre"] else 0.0) for j in ME.JAHRE}

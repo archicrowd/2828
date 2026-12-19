@@ -23,6 +23,7 @@ W = Path(__file__).resolve().parents[2]
 AGG = W / "daten" / "aggregate"
 SD = json.loads((AGG / "stand_d.json").read_text(encoding="utf-8"))
 HP = json.loads((AGG / "haushaltsplan_d.json").read_text(encoding="utf-8"))
+ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 AUS = W / "seite" / "stand-d" / "de.html"
 e = html.escape
@@ -32,6 +33,9 @@ P = SD["parameter"]["grundsystem"]
 p28, p60 = g["paket"]["2028"], g["paket"]["2060"]
 fall = hh["faelle"]["E mit CO₂ und Boden (Stundung ab 65, keine Umlage)"]
 vz = HP["vorzeichen"]
+_q, _p = SD["altlastendienst"]["anteilsrente_q"], SD["parameter"]["altlastendienst"]["politischer_anteil"]
+BSP = dict(rente=1500, beitrag=round(1500 * (1 - _p) * _q), div=SD["grundsystem"]["paket"]["2028"]["bar_erwachsen"], r4=55)   # R4: 55 € je Person (co2_boden_haushalte.toml)
+BSP["summe"] = BSP["beitrag"] + BSP["div"] + BSP["r4"]
 
 
 def de(x, n=0):
@@ -119,7 +123,7 @@ NEUCSS = """
 </style>
 </head>"""
 ersetze("</head>", NEUCSS)
-ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.2.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
+ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.5.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
 zwischen('<div class="tb-right">', '<span class="langsel">',
          '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
          '      <a class="opt" href="#chancen">Verteilung</a>\n      <a href="#ziele">17 Ziele</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
@@ -277,18 +281,21 @@ saeulen = "".join(
     f'<div class="d"><span class="w">{"+" if x["mittel_eur"] > 0 else ""}{de(x["mittel_eur"])}<small class="eu">&nbsp;€</small></span><div class="s"><i class="{"neg" if x["mittel_eur"] < 0 else ("null" if abs(x["mittel_eur"]) < 20 else "pos")}" style="height:{max(abs(x["mittel_eur"]) / dmax * 100, 1.5):.0f}%"></i></div><span class="n">{i_ + 1}</span></div>'
     for i_, x in enumerate(dz))
 verteilung = f'''<h3 class="sub-h">Mehr Solidarität: Die Lasten werden neu verteilt</h3>
-    <p class="lede">Wer viel aus Kapital, Boden und großem Vermögen bezieht, trägt mehr; wer von seiner Arbeit lebt, behält mehr. Im Mittel haben die Haushalte in den unteren neun Zehnteln der Einkommen mehr oder gleich viel wie heute – in acht davon deutlich mehr. Das reichste Zehntel trägt mehr.</p>
+    <p class="lede">Wer viel aus Kapital, Boden und großem Vermögen bezieht, trägt mehr; wer von seiner Arbeit lebt, behält mehr. In allen unteren neun Zehnteln der Einkommen haben die Haushalte im Mittel mehr als heute. Das reichste Zehntel trägt mehr.</p>
     <div class="chart-card">
       <div class="unit">Mehr oder weniger im Monat gegen heute, im Mittel je Haushalt in € – nach Einkommen geordnet</div>
       <div class="dezil" role="img" aria-label="Mittel je Einkommenszehntel">{saeulen}</div>
       <div class="dezachse"><span>← die 10 % mit den niedrigsten Einkommen</span><span>die 10 % mit den höchsten Einkommen →</span></div>
-      <p class="fineprint" style="margin-top:14px">So lesen: Alle Haushalte sind nach ihrem Einkommen in zehn gleich große Gruppen geordnet. Gruppe 1 sind die 10 % mit den niedrigsten Einkommen, Gruppe 10 die 10 % mit den höchsten. Jede Säule zeigt, wie viel ein Haushalt dieser Gruppe im Mittel mehr (grün) oder weniger (rot) im Monat hat als heute; in Gruppe 1 bleibt es im Mittel etwa gleich (grau). Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst. Der höhere Satz auf Kapitaleinkommen und die Vermögensteuer sind noch nicht je Haushalt eingerechnet; das reichste Zehntel trägt deshalb mehr als gezeigt.</p>
+      <p class="fineprint" style="margin-top:14px">So lesen: Alle Haushalte sind nach ihrem Einkommen in zehn gleich große Gruppen geordnet. Gruppe 1 sind die 10 % mit den niedrigsten Einkommen, Gruppe 10 die 10 % mit den höchsten. Jede Säule zeigt, wie viel ein Haushalt dieser Gruppe im Mittel mehr (grün) oder weniger (rot) im Monat hat als heute. Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst. Der höhere Satz auf Kapitaleinkommen und die Vermögensteuer sind noch nicht je Haushalt eingerechnet; das reichste Zehntel trägt deshalb mehr als gezeigt.</p>
     </div>
     <div class="gruppen">
       <div><b>{de(fall["gesamt"]["mit_mehr_pct"])} %</b><span>aller Haushalte haben mehr</span></div>
       <div><b>{de(fall["erwerbsalter"]["mit_mehr_pct"])} %</b><span>der Haushalte im Erwerbsalter</span></div>
       <div><b>{de(fall["mieter"]["mit_mehr_pct"])} %</b><span>der Mieterhaushalte</span></div>
       <div><b>+{eur(fall["erwerbsalter"]["mittel_eur"])}</b><span>im Mittel im Erwerbsalter, im Monat</span></div>
+    </div>
+    <div class="box" style="margin-top:22px"><h3>Zwei Schichten: was das Grundsystem bewirkt – und was vom Alten bleibt</h3>
+      <p>Das Grundsystem allein – gleich gerechnet in jedem Teilnehmerstaat – gibt <b>{de(ZS["schicht1_grundsystem"]["gesamt"]["mit_mehr_pct"])} von 100 Haushalten</b> mehr als heute, darunter {de(ZS["schicht1_grundsystem"]["rentner"]["mit_mehr_pct"])} von 100 Rentnerhaushalten. Hinzu kommt in jedem Land die eigene Vergangenheit: alte Schulden und Rentenansprüche, begrenzt auf ein Zehntel der Steuern. In Deutschland senkt sie den Anteil der Haushalte mit mehr auf {de(fall["gesamt"]["mit_mehr_pct"])} von 100; sie trifft vor allem die höheren alten Renten. <a href="#gestern">Mehr dazu unten.</a></p>
     </div>
     '''
 S = S[:i] + verteilung + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n" + S[j:]
@@ -322,7 +329,7 @@ ZIELE = [
     ("Geschlechtergleichheit", "Jeder Erwachsene erhält seine eigene Dividende und wird einzeln besteuert, ohne Splitting. Zeiten der Kindererziehung zählen beim Rentenanspruch."),
     ("Sauberes Wasser", "Wasser und Abwasser liegen bei den Kommunen, mit festen Beträgen je Einwohner. Pestizide und Dünger stehen in der teuersten Stufe des Labels."),
     ("Saubere Energie", "Der CO₂-Preis macht saubere Energie günstiger, das Label belohnt sparsame Geräte – und wer wenig verbraucht, gewinnt mit der Dividende."),
-    ("Gute Arbeit und Wachstum", "Arbeit trägt höchstens ein Drittel, ohne Sozialabgaben auf den Lohn. Jeder zusätzlich verdiente Euro lohnt sich."),
+    ("Gute Arbeit und Wachstum", "Arbeit trägt höchstens ein Drittel, ohne Sozialabgaben auf den Lohn. Jeder zusätzlich verdiente Euro lohnt sich – in jedem Alter. Eine Tätigkeitsbörse vor Ort und digital vermittelt auch kleine Arbeit für wenige Stunden."),
     ("Innovation und Infrastruktur", "Ein gemeinsamer Forschungsraum, Gründen ohne Abgabenhürde; besteuert wird der Boden, nicht das Gebäude – Bauen und Sanieren lohnen sich."),
     ("Weniger Ungleichheiten", "Einkünfte ohne Arbeit, großes Erbe und große Vermögen tragen mehr; die unteren Einkommen haben mehr als heute."),
     ("Nachhaltige Städte", "Die Bodenabgabe bremst Spekulation und darf nicht auf Mieten umgelegt werden. Starke Kommunen entscheiden selbst."),
@@ -341,7 +348,7 @@ neu_ende = f'''
     <h2>Was das Goldene Drittel für die 17 Ziele erreichen kann</h2>
     <p class="lede">Die Vereinten Nationen haben sich 17 Ziele für nachhaltige Entwicklung gesetzt. Jede Regel des Goldenen Drittels zahlt auf mindestens eines davon ein – und jeder Teilnehmerstaat berichtet regelmäßig, wie weit er gekommen ist.</p>
     <div class="ziele17">{ziele_html}</div>
-    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Auf der veröffentlichten Seite können die offiziellen Symbole der Vereinten Nationen nach deren Nutzungsregeln stehen.</p>
+    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Im Vorentwurf stehen eigene Nummernfelder. Die offiziellen Symbole der Vereinten Nationen dürfen zur Information ohne Genehmigung verwendet werden: vollständig und unverändert, in der deutschen Fassung des Informationszentrums der Vereinten Nationen (UNRIC), mit Verweis auf die Nutzungsregeln. Die Vereinten Nationen haben dieses Konzept weder geprüft noch gebilligt.</p>
   </div>
 </section>
 
@@ -351,10 +358,10 @@ neu_ende = f'''
     <p class="lede">Ein Neustart beginnt nicht bei null. Staatsschulden und Rentenansprüche aus eingezahlten Beiträgen werden geachtet – aber begrenzt, damit sie die kommenden Generationen nicht erdrücken.</p>
     <div class="zwei-erbe">
       <div><h3>Höchstens ein Zehntel</h3><p>Für alte Schulden, Rentenansprüche und die Kosten des Übergangs zahlt jede Generation höchstens ein Zehntel ihrer Steuern. So viel braucht es, um in 70 Jahren abzutragen, was in 70 Jahren entstanden ist. {a["unter_60"]} ist die alte Schuld auf ein gewöhnliches Maß gesunken.</p></div>
-      <div><h3>Eingezahltes kommt zurück</h3><p>Wer Beiträge gezahlt hat, erhält diesen Anspruch aus dem Zehntel zurück – zum Start zu {de(a["anteilsrente_q"] * 100)} %, mit steigendem Anteil. Was früher ohne Beitrag versprochen wurde, ersetzt die Dividende. Wer dennoch unter dem Grundauskommen bleibt, wird aufgestockt.</p></div>
+      <div><h3>Eingezahltes kommt zurück</h3><p>Wer Beiträge gezahlt hat, erhält diesen Anspruch aus dem Zehntel zurück, so weit es reicht. Was früher ohne Beitrag versprochen wurde, ersetzt die Dividende für alle. Kleine Renten schützt ein Besitzstand; wer dazuverdient, behält mindestens die Hälfte. Ein Beispiel: Aus {eur(BSP["rente"])} gesetzlicher Rente werden {eur(BSP["beitrag"])} Rente aus Beiträgen, dazu {eur(BSP["div"])} Dividende und {eur(BSP["r4"])} Altersausgleich – zusammen {eur(BSP["summe"])} vor Steuern.</p></div>
       <div><h3>Wenn es nicht reicht</h3><p>Dann verzichten zuerst die Geldgeber auf Gewinne, danach tragen Rentner und Anleihegläubiger gemeinsam. Grundbedarf, Netz und die eigene Vorsorge bleiben immer geschützt.</p></div>
     </div>
-    <p class="fineprint">Für viele heutige Rentnerinnen und Rentner bedeutet die Rückgabe nach Beiträgen weniger als heute (Rechnung der Initiative für Deutschland: im Mittel {eur(fall["rentner"]["mittel_eur"])} im Monat je Rentnerhaushalt; der Anteil ohne Beitrag ist für alle gleich angesetzt). Die Initiative rechnet weiter, wie sich die Last je Person verteilt.</p>
+    <p class="fineprint">Für viele heutige Rentnerinnen und Rentner bedeutet die Rückgabe nach Beiträgen weniger als heute (Rechnung der Initiative für Deutschland: im Mittel {eur(fall["rentner"]["mittel_eur"])} im Monat je Rentnerhaushalt; der Anteil ohne Beitrag ist für alle gleich angesetzt). Wie die Rückgabe im Einzelnen gestaltet wird, entscheidet jedes Land in seiner Altlastenverwaltung, mit wenigen gemeinsamen Stellschrauben und innerhalb des Zehntels. Beispiel: Rente aus Beiträgen = 69 % des heutigen Anspruchs (der Teil ohne Beitrag, pauschal 31 %, entfällt) × {de(a['anteilsrente_q'] * 100)} % (Anteil, den das Zehntel trägt).</p>
   </div>
 </section>
 
@@ -363,14 +370,14 @@ ersetze('<section id="offen">', neu_ende)
 
 # ---------------------------------------------------------------- Mitmachen: Einladung an alle
 zwischen('<h2>Offen entwickelt – machen Sie mit</h2>', '<div class="anl">',
-         '<h2>Offen entwickelt – machen Sie mit</h2>\n    <p class="lede">Das Goldene Drittel wird unabhängig von Parteien und Interessengruppen entwickelt, und es lebt davon, dass viele mitdenken. Ob Pflegerin oder Unternehmer, Schülerin oder Rentner, Mieterin oder Bäuerin: Sagen Sie uns, was Ihnen fehlt, was Sie überzeugt und wo Sie zweifeln. Jede Frage wird beantwortet, jeder Einwand geprüft, jeder Fehler offen korrigiert. Unsere Zahlen stammen aus amtlichen Statistiken, und jede Rechnung lässt sich nachrechnen.</p>\n    <div class="anl">', inklusiv=True)
+         '<h2>Offen entwickelt – machen Sie mit</h2>\n    <p class="lede">Das Goldene Drittel wird unabhängig von Parteien und Interessengruppen entwickelt, und es lebt davon, dass viele mitdenken. Ob Pflegerin oder Unternehmer, Schülerin oder Rentner, Mieterin oder Bäuerin: Sagen Sie uns, was Ihnen fehlt, was Sie überzeugt und wo Sie zweifeln. Jede Frage wird beantwortet, jeder Einwand geprüft, jeder Fehler offen korrigiert. Unsere Zahlen stammen aus amtlichen Statistiken, und jede Rechnung lässt sich nachrechnen. Der Zeitplan: Bis 2032 diskutieren wir das Konzept offen, bis 2035 werden Register, Konten und Gesetze vorbereitet; dann kann es starten.</p>\n    <div class="anl">', inklusiv=True)
 ersetze('<span class="t">Mitarbeiten</span><span class="d">Rechnungen, Daten und Logbuch für Fachleute.</span>',
         '<span class="t">Mitdenken</span><span class="d">Ihre Frage, Ihre Idee, Ihre Erfahrung – für alle, ohne Vorwissen.</span>')
 
 # ---------------------------------------------------------------- Fuß: Stand, ohne Impressum
 zwischen('<div><h4>Impressum und Datenschutz</h4><p>', '</p></div>',
          '<div><h4>Impressum und Datenschutz</h4><p>Im Vorentwurf ausgelassen; auf der veröffentlichten Seite wie bisher. Diese Seite verwendet keine Cookies und keine Tracker. Alle Modellrechnungen sind Illustrationen ohne Gewähr und ersetzen keine Steuer- oder Rechtsberatung.</p></div>')
-zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.2.0 · Vorentwurf</b></p>')
+zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.5.0 · Vorentwurf</b></p>')
 ersetze("Die internen Prüfungen erfassen den Modellstand bis v4.42; die Änderungen seither werden nachgeprüft.",
         "Die internen Prüfungen erfassen den Modellstand bis v4.42; Stand D wird vor der Veröffentlichung geprüft.")
 

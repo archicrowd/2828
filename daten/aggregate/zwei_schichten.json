@@ -1,0 +1,216 @@
+{
+ "version": "v5.5.0",
+ "status": "Prüfrechnung (Darstellung; Gesamt = geltender Fall Stand D)",
+ "fall": "E mit CO₂ und Boden (Stundung ab 65, keine Umlage)",
+ "jahr": 2028,
+ "kaufkraft": 2026,
+ "schicht1_grundsystem": {
+  "gesamt": {
+   "mit_mehr_pct": 84.0,
+   "mittel_eur": 357
+  },
+  "erwerbsalter": {
+   "mit_mehr_pct": 79.4,
+   "mittel_eur": 398
+  },
+  "rentner": {
+   "mit_mehr_pct": 94.8,
+   "mittel_eur": 260
+  },
+  "mieter": {
+   "mit_mehr_pct": 85.8,
+   "mittel_eur": 411
+  },
+  "eigentuemer": {
+   "mit_mehr_pct": 81.4,
+   "mittel_eur": 282
+  }
+ },
+ "schicht2_altlast_deutschland": {
+  "gesamt": {
+   "mittel_eur": -192
+  },
+  "erwerbsalter": {
+   "mittel_eur": 0
+  },
+  "rentner": {
+   "mittel_eur": -650
+  },
+  "mieter": {
+   "mittel_eur": -132
+  },
+  "eigentuemer": {
+   "mittel_eur": -277
+  }
+ },
+ "gesamt": {
+  "gesamt": {
+   "mit_mehr_pct": 60.5,
+   "mittel_eur": 165
+  },
+  "erwerbsalter": {
+   "mit_mehr_pct": 79.4,
+   "mittel_eur": 398
+  },
+  "rentner": {
+   "mit_mehr_pct": 15.4,
+   "mittel_eur": -390
+  },
+  "mieter": {
+   "mit_mehr_pct": 66.9,
+   "mittel_eur": 279
+  },
+  "eigentuemer": {
+   "mit_mehr_pct": 51.5,
+   "mittel_eur": 5
+  }
+ },
+ "dezile": [
+  {
+   "dezil": 1,
+   "schicht1_eur": 109,
+   "schicht1_mit_mehr_pct": 57.2,
+   "schicht2_eur": -70,
+   "gesamt_eur": 39,
+   "gesamt_mit_mehr_pct": 48.1
+  },
+  {
+   "dezil": 2,
+   "schicht1_eur": 359,
+   "schicht1_mit_mehr_pct": 98.7,
+   "schicht2_eur": -144,
+   "gesamt_eur": 215,
+   "gesamt_mit_mehr_pct": 71.1
+  },
+  {
+   "dezil": 3,
+   "schicht1_eur": 379,
+   "schicht1_mit_mehr_pct": 98.2,
+   "schicht2_eur": -207,
+   "gesamt_eur": 172,
+   "gesamt_mit_mehr_pct": 54.2
+  },
+  {
+   "dezil": 4,
+   "schicht1_eur": 412,
+   "schicht1_mit_mehr_pct": 96.1,
+   "schicht2_eur": -213,
+   "gesamt_eur": 199,
+   "gesamt_mit_mehr_pct": 59.4
+  },
+  {
+   "dezil": 5,
+   "schicht1_eur": 437,
+   "schicht1_mit_mehr_pct": 94.2,
+   "schicht2_eur": -196,
+   "gesamt_eur": 241,
+   "gesamt_mit_mehr_pct": 63.8
+  },
+  {
+   "dezil": 6,
+   "schicht1_eur": 463,
+   "schicht1_mit_mehr_pct": 92.0,
+   "schicht2_eur": -189,
+   "gesamt_eur": 274,
+   "gesamt_mit_mehr_pct": 66.0
+  },
+  {
+   "dezil": 7,
+   "schicht1_eur": 487,
+   "schicht1_mit_mehr_pct": 90.0,
+   "schicht2_eur": -188,
+   "gesamt_eur": 299,
+   "gesamt_mit_mehr_pct": 67.4
+  },
+  {
+   "dezil": 8,
+   "schicht1_eur": 482,
+   "schicht1_mit_mehr_pct": 83.2,
+   "schicht2_eur": -212,
+   "gesamt_eur": 270,
+   "gesamt_mit_mehr_pct": 65.2
+  },
+  {
+   "dezil": 9,
+   "schicht1_eur": 421,
+   "schicht1_mit_mehr_pct": 76.2,
+   "schicht2_eur": -227,
+   "gesamt_eur": 194,
+   "gesamt_mit_mehr_pct": 63.0
+  },
+  {
+   "dezil": 10,
+   "schicht1_eur": 121,
+   "schicht1_mit_mehr_pct": 62.9,
+   "schicht2_eur": -312,
+   "gesamt_eur": -191,
+   "gesamt_mit_mehr_pct": 51.5
+  }
+ ],
+ "je_mrd_q_punkte": 0.22,
+ "baukasten": {
+  "q": {
+   "name": "Anteilsrente q",
+   "art": "Ergebnis",
+   "regel": "größter Anteil, mit dem die Altschuld bis 2098 unter 60 % BIP sinkt (Deckel ein Zehntel der Steuern)",
+   "deutschland": {
+    "wert": 0.93,
+    "mit_zinsregel": 1.0,
+    "bei_hoeherer_altschuld": {
+     "plus_5_punkte": 0.914,
+     "plus_10_punkte": 0.898
+    }
+   }
+  },
+  "besitzstand": {
+   "name": "Besitzstand der Bestandsrentner",
+   "spanne": "voll bis zum Median, abnehmend bis höchstens zum 3. Quartil; nominal eingefroren oder real",
+   "finanzierung": "Altvermögen (vorrangig) oder im Deckel",
+   "deutschland": {
+    "kosten_start_mrd_jahr": 15.5,
+    "q_punkte_falls_im_deckel": 3.4,
+    "barwert_abschmelzend_mrd": 52.0,
+    "zielbudget_altvermoegen_mrd": 150
+   }
+  },
+  "freibetrag": {
+   "name": "Freibetrag auf die alte Rente am Boden",
+   "spanne_eur_monat": [
+    0,
+    281.5
+   ],
+   "finanzierung": "im Deckel",
+   "deutschland": {
+    "kosten_mrd_jahr": {
+     "niedrig": 2.5,
+     "hoch": 5.0
+    },
+    "q_punkte": {
+     "niedrig": 0.55,
+     "hoch": 1.09
+    }
+   }
+  },
+  "boden": {
+   "name": "Besitzstand am Boden (Abstand zum einheitlichen Grundauskommen)",
+   "spanne": "0 bis heutiges nationales Niveau, nur Bestand am Start",
+   "finanzierung": "im Deckel",
+   "deutschland": {
+    "kosten_mrd_jahr": 0.56,
+    "q_punkte": 0.12,
+    "in_stand_d": "enthalten (E32b)"
+   }
+  },
+  "altvermoegen": {
+   "name": "Einsatz des Altvermögens",
+   "spanne": "nur für befristete Aufgaben; Rest senkt die Altschuld",
+   "finanzierung": "Übergangsfonds",
+   "deutschland": {
+    "potenzial_mrd": 321.0,
+    "rest_mrd": 171,
+    "q_punkte_rest": 1.2
+   }
+  }
+ },
+ "hinweis": "Schicht 1 mit unveränderten alten Renten und einheitlichem Grundauskommen; Schicht 2 = Gesamt − Schicht 1. Die Altlast ist nicht frei wählbar: der Deckel (ein Zehntel der Steuern) gilt; Schicht 1 zeigt, was das Grundsystem allein bewirkt."
+}

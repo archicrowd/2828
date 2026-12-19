@@ -57,10 +57,11 @@ def main():
     brutto_monat = brutto_person / 12
     heute = min(Bo["heute_frei_anteil"] * brutto_monat, Bo["heute_frei_deckel"])
     stand_d = (1 - Bo["stand_d_rentner_anrechnung"]) * brutto_monat
+    stand_d_alt = (1 - Bo.get("stand_d_rentner_anrechnung_bis_v54", 1.0)) * brutto_monat
     halb = (1 - Bo["stand_d_erwerb_anrechnung"]) * brutto_monat
-    boden = dict(brutto_monat_eur=round(brutto_monat), heute_bleibt_eur=round(heute), stand_d_rentner_bleibt_eur=round(stand_d),
+    boden = dict(brutto_monat_eur=round(brutto_monat), heute_bleibt_eur=round(heute), stand_d_rentner_bleibt_eur=round(stand_d), stand_d_rentner_bis_v54_bleibt_eur=round(stand_d_alt),
                  halbanrechnung_bleibt_eur=round(halb),
-                 effektive_belastung_pct=dict(heute=round((1 - heute / brutto_monat) * 100), stand_d_rentner=100, halbanrechnung=50))
+                 effektive_belastung_pct=dict(heute=round((1 - heute / brutto_monat) * 100), stand_d_rentner=round(Bo["stand_d_rentner_anrechnung"] * 100), stand_d_rentner_bis_v54=100, halbanrechnung=50))
     kosten_halb = Bo["rentner_am_boden_mio"] * Bo["anteil_mit_arbeit"] * halb * 12 / 1000
     boden["kosten_halbanrechnung_mrd_jahr_ueberschlag"] = round(kosten_halb, 2)
     # Grenzbelastung des ersten Euros je Monatseinkommen (Person) in Stand D

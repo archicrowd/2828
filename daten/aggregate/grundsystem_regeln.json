@@ -7,7 +7,7 @@
   "start": 2035
  },
  "altlastendienst_renten_mrd": 423,
- "anteilsrente_q": 0.931,
+ "anteilsrente_q": 0.93,
  "e32": {
   "a_halbanrechnung_alle": {
    "ebene": "Grundsystem (einheitlich)",
@@ -33,7 +33,7 @@
    },
    "q_punkte": {
     "niedrig": 0.55,
-    "hoch": 1.1
+    "hoch": 1.09
    }
   }
  },

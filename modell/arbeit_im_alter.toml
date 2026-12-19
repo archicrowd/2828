@@ -43,7 +43,8 @@ konsum_steuer_satz = 0.176        # Konsumsteuern Stand D 9,16 % BIP / privater 
 # Anrechnung am Boden
 heute_frei_anteil = 0.30          # § 82 Abs. 3 SGB XII: 30 % des Erwerbseinkommens frei
 heute_frei_deckel = 281.5         # höchstens 50 % der Regelbedarfsstufe 1 (563 € 2026)
-stand_d_rentner_anrechnung = 1.0  # mikro_rentner_de.neu_haushalt: max(y, boden) – volle Anrechnung
+stand_d_rentner_anrechnung = 0.5  # seit v5.5 (E32a beschlossen): Halbanrechnung; bis v5.4 volle Anrechnung (max(y, boden))
+stand_d_rentner_anrechnung_bis_v54 = 1.0
 stand_d_erwerb_anrechnung = 0.5   # regel_boden.toml: Halbanrechnung für Erwerbshaushalte
 rentner_am_boden_mio = 0.83       # 6,8 % der 12,15 Mio. Rentnerhaushalte mit Aufstockung neu (treffgenauigkeit.json)
 anteil_mit_arbeit = 0.14          # Annahme: wie alle Rentner 65–74 (Destatis 2025: 14 %)

@@ -6248,6 +6248,77 @@ Wirkungen der Stellschrauben überwiegend Annahmen (toml).
 
 ---
 
+### v5.5.0 — Regeln E31/E32a im Grundsystem, Besitzstand am Boden im Deckel; zwei Schichten der Verteilung; Korrektur 101; Dokumente nachgeführt
+
+**Art der Änderung: MINOR (geltende Rechnung fortgeschrieben, bewegte Zahlen).** 19. Dezember 2026.
+
+**Beschluss der Initiative (19.12.2026):** „Ok soweit alles perfekt und irgendwie kommunizierbar. Fahre fort mit den notwendigen Berechnungen und Anpassungen.“
+- Als beschlossen geführt (Lesart, von der Initiative zu bestätigen): E31 neu, E32a, E32b/c als nationale Beispiele, E34, E35 neu.
+- Start 2035 bleibt Lesart (E36).
+
+**Rechnung:**
+- `modell/mikro_rentner_de.py`: Halbanrechnung als Option `anrechnung_arbeit`; ohne Wert gilt wie bisher die volle Anrechnung, Stand C unverändert.
+- `modell/co2_boden_haushalte.py`: Optionen `rentner_regel` und `co2_grundbedarf`; ohne Angabe unverändert.
+- `modell/stand_d.py` (+ `.toml` v5.5.0):
+  - Regeln E31/E32a im Grundsystem als zusätzliche Ausgaben im Fixpunkt: CO₂ im Grundbedarf 2,7 Mrd. € (Mikrosimulation, Gegenprobe), Halbanrechnung Rentner 0,31, einheitlicher Boden −0,56; zusammen 0,052 % BIP.
+  - Besitzstand am Boden (E32b, Beispiel Deutschland) 0,56 Mrd. € im Deckel, mit dem Bestand abnehmend.
+  - Anteilsrente bei höherer Altschuld am Start (R39): +5 Punkte → 91,4 %, +10 Punkte → 89,8 %.
+- Folgerechnungen nachgezogen: `haushaltsplan_d` (Regelkosten im Netz), `treffgenauigkeit`, `altvermoegen` (Besitzstand im Deckel, Abrundung wie stand_d), `arbeit_im_alter` (Halbanrechnung eingerechnet), `grundsystem_regeln`.
+- Neu: `modell/zwei_schichten.py` (+ `.toml`) → `zwei_schichten.json`.
+  - Schicht 1 Grundsystem bei unveränderten alten Renten und einheitlichem Boden: 84,0 % der Haushalte mit mehr (+357 €), Rentner 94,8 % (+260 €).
+  - Schicht 2 deutsche Altlast: Rentner −650 €, alle −192 €.
+  - Baukasten R44 mit Kosten in Punkten von q.
+
+**Korrektur 101:** Die Anteilsrente q wurde auf drei Stellen **gerundet** statt abgerundet. Mit dem Besitzstand am Boden verfehlte die gerundete Quote das Ziel (unter 60 % BIP bis 2098) um ein Jahr (2099); `pruefe_stand_d.py` schlug an.
+- Jetzt wird abgerundet (stand_d, altvermoegen).
+- Bewegte Zahl: q 0,931 → 0,930.
+- Aufgefallen durch die Regelprüfung.
+
+**Bewegte Zahlen (v5.0.0/v5.4.0 → v5.5.0, 2028, Kaufkraft 2026, DE):**
+
+| Größe | vorher | jetzt |
+|---|---|---|
+| fester Anteil | 23,7 % | 23,4 % |
+| bar je Erwachsenem / Kind | 231 / 185 € | 229 / 183 € |
+| Paket je Erwachsenem / Kind | 679 / 633 € | 677 / 631 € |
+| 2060 | 37,7 % / 414 € | 37,4 % / 411 € |
+| q | 93,1 % | 93,0 % |
+| Haushalte mit mehr | 59,4 % (+161 €) | 60,5 % (+165 €) |
+| Erwerbsalter | 78,0 % (+395 €) | 79,4 % (+398 €) |
+| Rentner | 15,1 % (−394 €) | 15,4 % (−390 €) |
+| Zehntel 1 | +1 € (40 %) | +39 € (48 %) |
+| Rest Haushalt DE | 2,55 % BIP | 2,54 % BIP |
+
+Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unter 60 % im Jahr 2098.
+
+**Dokumente:**
+- `KENNZAHLEN.md` (Abschnitt Stand D), `README.md` (Aktueller Stand), `projekt/Projektsteuerung.md` (seit v4.104 nicht nachgeführt; jetzt Stand v5.5.0).
+- Neu: `projekt/Kurzfassung-Stand-D-2026-12-19.md` als kommunikative Grundlage.
+- Aufgabenheft und Arbeitspapier „Arbeit im Alter“ mit neuen Zahlen.
+- Webseitenentwurf: Zwei-Schichten-Kasten, Rentenbeispiel statt q als Kennzahl, Zeitplan, Tätigkeitsbörse (Ziel 8).
+- CLAUDE.md: nächste freie Korrekturnummer 102.
+- Konzept, Working Paper, Forschungsseite, sechs Sprachen und Rechner bleiben auf Stand C (R34).
+
+**Prüfung der Nutzungsregeln für die SDG-Symbole (Anfrage der Initiative, 19.12.2026):**
+- Grundlage: UN-Richtlinien vom September 2023 („Guidelines for the use of the SDG logo, including the colour wheel, and 17 icons“).
+- Nutzung zur Information (veranschaulichend, nicht kommerziell, ohne Spendensammlung) ist ohne Genehmigung erlaubt. Bedingungen:
+  - Symbole vollständig (Nummer, Titel, Grafik) und unverändert;
+  - quadratisch, nicht neu gruppiert;
+  - kein Teil eines eigenen Logos;
+  - kein Anschein einer Billigung durch die Vereinten Nationen;
+  - Verweis auf die Richtlinien auf derselben Seite.
+- Die Seite hat keine Spendenfunktion; mit einer solchen wäre eine Genehmigung nötig.
+- Deutsche Fassung über UNRIC; die UN übernehmen für Übersetzungen keine Haftung.
+- Laut Richtlinie gilt die Erlaubnis bis 31.12.2030, also vor dem Start 2035; die Regel nach 2030 ist offen (R45). Die Lesart wurde der Zusammenfassung des Abrufwerkzeugs entnommen und ist an der Quelle zu prüfen.
+- Keine Rechtsberatung.
+- Fußnote des Webseitenentwurfs angepasst.
+
+**Datenquelle:** Projektrechnungen (Mikrosimulation, Modell E, Altlastendienst); UN-Richtlinien zu den SDG-Symbolen (September 2023).
+
+**Wodurch aufgefallen:** Beschluss der Initiative; Korrektur 101 durch `pruefe_stand_d.py`.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6298,6 +6369,7 @@ besetzt (Band I). Punkt B1 ist seit v3.12 Korrektur 52.
 | 98 | Fixpunkt in `modell_e.rechne` (v4.104): Abbruch, sobald der Baranteil konvergiert, auch wenn der Nachfrageimpuls noch aus dem Startwert stammt | Abbruch erst, wenn auch das Haushaltsmittel stabil ist. In v4.104 ohne Wirkung (Konvergenz erst im zweiten Schritt); nach Korrektur 97 hätte der Impuls 0,92 statt 1,84 % BIP betragen | Gegenprobe nach Korrektur 97, v4.105 |
 | 99 | Papier `CO2-und-Bodenabgabe-Haushalte-2026-11-21.md` (v4.105), Abschnitt 5, und R28: `stellschrauben.kapital` liefere über 38 % keine plausible Abstufung | Bedienfehler: Satz als Anteil (0,38) statt in Prozent (38) übergeben. Die Funktion ist richtig: +0,08 % BIP je Punkt, Wachstum −0,1 % BIP je Punkt (`anteil_drittel.json`). Papier und R28 berichtigt; keine Zahl der Rechnung betroffen | Rechnung der Kapitalseite, v4.106 |
 | 100 | `neustart_altlastendienst.toml` und Papiere v4.107 (Grundsystem „mit allen Hebeln 28,5–29,9 %“) und v4.109 (Empfehlung E25 (a) „rund 29–30 %“): Label +2 Punkte als verfügbarer Hebel mit Verweis auf die Grenze „höchstens +2“ (v4.103) | Die +2 Punkte sind seit v4.97 (Label 7/13/19/27) ausgeschöpft. Ohne Label: Nicht-Arbeit 44 % und Vermögensteuer 2 % ab 1 Mio. € tragen 25,6–27,3 %; V2 (Beschluss) trägt 23,7 % (`stand_d.json`). Papiere mit Hinweis versehen | Zusammenführen der Hebel für Stand D, v5.0.0 |
+| 101 | `stand_d.py` (Anteilsrente q) | q wurde auf drei Stellen gerundet statt abgerundet; mit dem Besitzstand am Boden (v5.5) verfehlte die gerundete Quote das Ziel „unter 60 % BIP bis 2098“ um ein Jahr (2099). Jetzt abgerundet (auch `altvermoegen.py`); q 0,931 → 0,930 | `pruefe_stand_d.py`, v5.5.0 |
 | 84 | `DATENZUGANG.md`, Prüfmappe, Forschungsseite, Working Paper: Repository „privat, Zugang auf Anfrage“; Webseite: Datum des Modellstands fest „18. Oktober 2026“ seit v4.8 | Repository seit 02.11.2026 öffentlich; Datum aus dem Logbuch je Version | Prüfbericht 4 (B28, B29); Vorschau der Webseite (v4.65) |
 | 83 | Forschungsseite v4.56/v4.57 (deutsch und englisch, Übersicht und Kit): „bisher 81 Korrekturen“, „68 Stufen“, beide von Hand geschrieben | 82 Korrekturen (Korrektur 82 in v4.56), 69 Stufen; seit v4.58 aus den Korrekturtabellen des Logbuchs und aus `modell/alles.py` gelesen | Rückmeldung der intern veranlassten Prüfung vom 01.11.2026 („Korrekturlog bei 81“), Gegenprobe gegen das Logbuch (v4.58) |
 | 82 | `DATENZUGANG.md`, Prüfmappe: Repository „öffentlich“ (Stand 24.10.2026) | am 01.11.2026 privat; Zugang für Prüfende auf Anfrage | Abfrage der Repository-Einstellungen für GitHub Pages (v4.56) |
@@ -6337,7 +6409,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.4.0
+## 7 | Offene Punkte, Stand v5.5.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
@@ -6391,6 +6463,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R42 | **Lebensarbeitszeit (v5.3.0):** Arbeitsrecht (Befristung nach Regelaltersgrenze, Altersgrenzenklauseln, Teilzeit ab 60); Gutschrift von Pflege und Ehrenamt im Konto für Lebensarbeitszeit; Erwerb der Rentner in der Mikrosimulation nach Einkommenshöhe statt pauschal 13 % | E32 bis E35 | v5.3.0 |
 | R43 | **Verteilung in zwei Schichten (v5.4.0):** Schicht 1 Grundsystem (gleich gerechnet in allen Ländern), Schicht 2 nationale Altlast (Deutschland beispielhaft); Seite und Kennzahlen danach ausrichten | Verteilungsaussagen | v5.4.0 |
 | R44 | **Baukasten der nationalen Altlastenverwaltung (v5.4.0):** Stellschrauben (q, Besitzstand, Freibetrag am Boden, Altvermögen), zulässige Spannen, Berichtspflicht im Register; Kosten in Punkten von q | E32b/c, A6 | v5.4.0 |
+| R45 | **SDG-Symbole (v5.5.0):** Erlaubnis zur Nutzung laut Richtlinie bis 31.12.2030; vor Veröffentlichung Wortlaut an der Quelle prüfen, deutsche Fassung (UNRIC) verwenden, Hinweis auf fehlende Billigung und Verweis auf die Richtlinien auf der Seite; bei Spendenfunktion Genehmigung einholen | Webseite, Ziele-Abschnitt | v5.5.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 

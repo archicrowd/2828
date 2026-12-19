@@ -1,0 +1,29 @@
+# Verteilung in zwei Schichten (R43) und Baukasten der nationalen Altlastenverwaltung (R44). modell/zwei_schichten.py (Logbuch v5.5.0)
+version = "v5.5.0"
+
+[schicht1]
+# Grundsystem bei unveränderten alten Renten (als würde die Altlast voll bedient): einheitlicher Boden, Halbanrechnung, CO₂ im Grundbedarf
+boden_monat = [1035.0, 1552.5]
+
+[baukasten]
+# Stellschrauben der nationalen Altlastenverwaltung (E37): Werte wählen, keine neuen Instrumente. Spannen sind Vorschläge der Initiative.
+[baukasten.q]
+name = "Anteilsrente q"
+art = "Ergebnis"
+regel = "größter Anteil, mit dem die Altschuld bis 2098 unter 60 % BIP sinkt (Deckel ein Zehntel der Steuern)"
+[baukasten.besitzstand]
+name = "Besitzstand der Bestandsrentner"
+spanne = "voll bis zum Median, abnehmend bis höchstens zum 3. Quartil; nominal eingefroren oder real"
+finanzierung = "Altvermögen (vorrangig) oder im Deckel"
+[baukasten.freibetrag]
+name = "Freibetrag auf die alte Rente am Boden"
+spanne_eur_monat = [0, 281.5]       # bis 50 % der Regelbedarfsstufe 1 (Muster § 82a SGB XII)
+finanzierung = "im Deckel"
+[baukasten.boden]
+name = "Besitzstand am Boden (Abstand zum einheitlichen Grundauskommen)"
+spanne = "0 bis heutiges nationales Niveau, nur Bestand am Start"
+finanzierung = "im Deckel"
+[baukasten.altvermoegen]
+name = "Einsatz des Altvermögens"
+spanne = "nur für befristete Aufgaben; Rest senkt die Altschuld"
+finanzierung = "Übergangsfonds"

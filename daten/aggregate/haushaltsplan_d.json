@@ -16,16 +16,16 @@
  "steuern": 33.8,
  "altlastendienst": 3.38,
  "ausgaben": {
-  "dividende": 4.67,
+  "dividende": 4.63,
   "gesundheit": 7.05,
-  "netz": 2.39,
+  "netz": 2.44,
   "bildung": 5.21,
   "wirtschaft": 4.44,
   "verwaltung": 2.82,
   "sicherheit": 2.74,
   "kommunal": 1.93
  },
- "rest_ruecklage_ausgleich": 2.55,
+ "rest_ruecklage_ausgleich": 2.54,
  "fonds": {
   "renten_b2_und_altersausgleich": 8.96,
   "zinsen": 1.04,

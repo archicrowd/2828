@@ -43,19 +43,21 @@
  },
  "haushalte": {
   "netto_je_stunde_eur": 13.35,
-  "fuenftel2_verlust_eur": -115,
-  "stunden_woche_ausgleich": 2.3,
-  "fuenftel2_nur_grv_verlust_eur": -278,
+  "fuenftel2_verlust_eur": -117,
+  "stunden_woche_ausgleich": 2.4,
+  "fuenftel2_nur_grv_verlust_eur": -281,
   "stunden_woche_ausgleich_nur_grv": 5.7
  },
  "boden": {
   "brutto_monat_eur": 440,
   "heute_bleibt_eur": 132,
-  "stand_d_rentner_bleibt_eur": 0,
+  "stand_d_rentner_bleibt_eur": 220,
+  "stand_d_rentner_bis_v54_bleibt_eur": 0,
   "halbanrechnung_bleibt_eur": 220,
   "effektive_belastung_pct": {
    "heute": 70,
-   "stand_d_rentner": 100,
+   "stand_d_rentner": 50,
+   "stand_d_rentner_bis_v54": 100,
    "halbanrechnung": 50
   },
   "kosten_halbanrechnung_mrd_jahr_ueberschlag": 0.31

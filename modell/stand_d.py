@@ -7,7 +7,7 @@ Altlastendienst: höchstens ein Zehntel der Steuern; Staatsschuld 2028, Beitrags
 Übergang der Bodenabgabe. Haushalte: Mikrosimulation mit Dividende, Zuschlag ein Zehntel, CO₂, Boden und B2 für Rentner.
 Ausgabe: daten/aggregate/stand_d.json
 """
-import contextlib, importlib.util, io, json, tomllib
+import contextlib, math, importlib.util, io, json, tomllib
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent
@@ -32,8 +32,12 @@ A_ = P["altlastendienst"]
 JAHRE_AUSWEIS = ["2028", "2030", "2035", "2040", "2045", "2050", "2055", "2060"]
 
 
+R_ = G.get("regeln", {})
+ZUSATZ = sum(R_.get("kosten_mrd", {}).values()) / P["bip_2028_mrd"] * 100     # v5.5: Regeln E31/E32 im Grundsystem (% BIP)
+
+
 def grund(a, ent, x, ks, stress=None):
-    st = dict(anteil_fest=a, ausgaben={j: ent - x for j in ME.JAHRE}, kapital_satz=float(ks))
+    st = dict(anteil_fest=a, ausgaben={j: ent - x + ZUSATZ for j in ME.JAHRE}, kapital_satz=float(ks))
     st.update(stress or {})
     return ME.rechne(st)
 
@@ -72,18 +76,23 @@ def main():
     deckel = A_["deckel_anteil_steuern"] * steuern
     k0 = AD.kosten_basis()
     u, ueb = AD.uebergang(2030)
-    uebergang = {j: k0[j] + u[j] for j in ME.JAHRE}                     # Altersausgleich R4, Stundung, Übergangskredit (u < 0: Fonds deckt)
+    ub = A_.get("ueberleben", {"0": 1.0})
+    ub_t = sorted((int(k), v) for k, v in ub.items())
+    import numpy as _np
+    bs = lambda j: A_.get("besitzstand_boden_mrd", 0.0) / P["bip_2028_mrd"] * 100 * float(_np.interp(j - P["jahr"], [x_ for x_, _ in ub_t], [v for _, v in ub_t]))
+    uebergang = {j: k0[j] + u[j] + bs(j) for j in ME.JAHRE}            # Altersausgleich R4, Stundung, Übergangskredit (u < 0: Fonds deckt); v5.5: Besitzstand am Boden (E32b)
     cw = lambda j: deckel - uebergang.get(j, uebergang[max(uebergang)])
     d0 = DGM.ALM.G["schuldenquote_2028"]
     p = A_["politischer_anteil"]
 
-    def pfad(q, zins):
-        return NA.pfad(cw, RN.z_variante(div28, dy, "B2", p, q), dy, zins / 100, d0, 2200)
+    def pfad(q, zins, d=None):
+        return NA.pfad(cw, RN.z_variante(div28, dy, "B2", p, q), dy, zins / 100, d0 if d is None else d, 2200)
 
-    def quote(zins):
-        if pfad(1.0, zins)[A_["ziel_jahr"]] <= A_["ziel_quote"]:
+    def quote(zins, d=None):
+        if pfad(1.0, zins, d)[A_["ziel_jahr"]] <= A_["ziel_quote"]:
             return 1.0
-        return round(1 - NA.bisekt(lambda y: pfad(1 - y, zins)[A_["ziel_jahr"]] - A_["ziel_quote"], 0.0, 1.0, n=30), 3)
+        # Korrektur 101 (v5.5): abrunden statt runden, damit die gerundete Quote das Ziel (60 % bis 2098) nicht verfehlt
+        return math.floor((1 - NA.bisekt(lambda y: pfad(1 - y, zins, d)[A_["ziel_jahr"]] - A_["ziel_quote"], 0.0, 1.0, n=30)) * 1000) / 1000
     q = quote(A_["fondszins"])
     pf = pfad(q, A_["fondszins"])
     zs = RN.z_variante(div28, dy, "B2", p, q)
@@ -93,18 +102,23 @@ def main():
                anteilsrente_q=q, anteilsrente_q_zinsregel=quote(A_["zinsregel"]), anteilsrente_q_zins_3=quote(3.0),
                fondsschuld={str(j): round(pf[j]) for j in (2030, 2040, 2050, 2060, 2070, 2080, 2090, 2098)},
                unter_60=next((j for j, v in pf.items() if v <= 60), None), spitze=round(max(pf.values())),
-               spitze_jahr=max(pf, key=pf.get), getilgt=next((j for j, v in pf.items() if v <= 0), None), begriff=A_["begriff"])
+               spitze_jahr=max(pf, key=pf.get), getilgt=next((j for j, v in pf.items() if v <= 0), None), begriff=A_["begriff"],
+               besitzstand_boden_2028_pct_bip=round(bs(P["jahr"]), 3),
+               anteilsrente_q_bei_hoeherer_altschuld={f"plus_{int(s_)}_punkte": quote(A_["fondszins"], d0 + s_) for s_ in A_.get("schuld_empfindlichkeit", [])})
     # 3 Haushalte (Mikrosimulation): Dividende des Grundsystems, Zuschlag ein Zehntel statt des alten Zuschlags, B2 für Rentner
     D = ME.ziel_eur(P["jahr"], a_fest)
     f = A_["deckel_anteil_steuern"] / (QO.FONDS / 31.22)
     bar = D * ME.TOPF
     kz = lambda z, satz=None, jahre=None: (1 - p) * q * z + 12 * bar
-    hh = CB.main(a=a_fest, D=D, f=f, kuerze=kz, nur_haushalte=True)
+    regel_r = {"anrechnung_arbeit": R_["rentner_anrechnung_arbeit"]} if "rentner_anrechnung_arbeit" in R_ else None
+    hh = CB.main(a=a_fest, D=D, f=f, kuerze=kz, nur_haushalte=True, rentner_regel=regel_r, co2_grundbedarf=R_.get("co2_im_grundbedarf", False))
     # 4 Gesamtlast
     last = dict(steuern_grundsystem=round(steuern, 2), altlastendienst=round(deckel, 2), vorsorge=P["vorsorge"]["pflicht_pct_bip"],
                 zusammen=round(steuern + deckel + P["vorsorge"]["pflicht_pct_bip"], 1))
     E = dict(version=P["version"], status="geltend (Stand D)", parameter=dict(grundsystem=G, altlastendienst=A_),
-             grundsystem=dict(anteil_fest_pct=round(a_fest * 100, 1), anteil_tragbar_pct=round(a * 100, 1), zuschlagsanteil_abgezogen_pct_bip=round(ent, 2),
+             grundsystem=dict(regeln=dict(zusatz_ausgaben_pct_bip=round(ZUSATZ, 3), co2_grundbedarf_mrd_mikro=hh.get("co2_grundbedarf_mrd"),
+                                          hinweis="E31/E32a einheitlich im Grundsystem; Rentnerboden in der Haushaltsrechnung weiter auf heutiger Grundsicherung = Besitzstand E32b (Beispiel Deutschland, aus dem Deckel)"),
+                              anteil_fest_pct=round(a_fest * 100, 1), anteil_tragbar_pct=round(a * 100, 1), zuschlagsanteil_abgezogen_pct_bip=round(ent, 2),
                               drittel_erreicht=drittel, fortschritt=[(f_["jahr"], f_["anteil_pct"]) for f_ in e["fortschritt"]],
                               ruecklage_min_pct_bip=e["ruecklage_min_pct_bip"], ruecklage_max_pct_bip=e["ruecklage_max_pct_bip"],
                               paket={j: {k: v for k, v in x_.items() if k in ("anteil_grundbedarf_pct", "bar_erwachsen", "bar_kind", "netz_x_je_einwohner", "gesamt_erwachsen", "gesamt_kind", "halber_grundbedarf")} for j, x_ in paket.items()},

@@ -1,6 +1,6 @@
 # Arbeit im Alter und fließende Lebensarbeitszeit
 
-Initiative 28:28 · Arbeitspapier zu Stand D · v5.3.0 · 19. Dezember 2026 · Prüfrechnung, nicht beschlossen
+Initiative 28:28 · Arbeitspapier zu Stand D · v5.3.0 · 19. Dezember 2026 · Prüfrechnung · Nachtrag v5.5.0: Halbanrechnung für Rentner (E32a) beschlossen und eingerechnet
 
 Rechnung: `modell/arbeit_im_alter.py` (+ `.toml`) → `daten/aggregate/arbeit_im_alter.json`. Beträge in Kaufkraft 2026.
 
@@ -72,8 +72,8 @@ Grenzen:
 |---|---|---|---|
 | Rentner über dem Boden, Stand D (Stufe 11 %) | 440 € | 392 € | 11 % |
 | Rentner am Boden, heute (§ 82 SGB XII) | 440 € | 132 € | 70 % |
-| **Rentner am Boden, Stand D (volle Anrechnung)** | 440 € | **0 €** | **100 %** |
-| Rentner am Boden, Vorschlag Halbanrechnung | 440 € | 220 € | 50 % |
+| Rentner am Boden, Stand D bis v5.4 (volle Anrechnung) | 440 € | 0 € | 100 % |
+| **Rentner am Boden, Stand D seit v5.5 (Halbanrechnung, E32a)** | 440 € | **220 €** | **50 %** |
 
 Grenzsatz in Stand D nach Monatseinkommen der Person:
 

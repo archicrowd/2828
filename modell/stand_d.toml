@@ -1,7 +1,7 @@
 # Stand D – geltende Rechnung ab Version 5.0 (Beschlüsse der Initiative vom 21.11. bis 17.12.2026). modell/stand_d.py → daten/aggregate/stand_d.json
 # Grundlage: Modell E (modell_e.py, v4.104 mit Korrekturen 97/98), Variante V2 (anteil_drittel, v4.106), Neustart (v4.107), Rückgabe B2 (v4.108),
 # Zehntel für Altaufgaben (v4.109), Begriff der Altlasten (Beschluss 17.12.2026).
-version = "v5.0.0"
+version = "v5.5.0"                    # v5.5: Regeln E31/E32a im Grundsystem, Besitzstand am Boden (E32b) im Deckel, Zeitplan E36
 jahr = 2028
 bip_2028_mrd = 4724.0                 # Kaufkraft 2026 (szenario38.toml)
 
@@ -14,6 +14,15 @@ label = [7, 13, 19, 27]               # Sonderstufe ein Drittel; Obergrenze der 
 co2_preis = 150                       # €/t, Regel L
 schritt_anteil = 0.1                  # fester Anteil am Grundbedarf in Schritten von 0,1 Punkten, so dass die Rücklage nie unter null fällt
 
+[grundsystem.regeln]
+# v5.5 (Beschlüsse 19.12.2026, E37 zwei Ebenen): einheitliche Regeln für alle am Grundauskommen
+rentner_anrechnung_arbeit = 0.5       # E32a: Arbeitseinkommen zur Hälfte angerechnet, auch für Rentner (vorher volle Anrechnung)
+co2_im_grundbedarf = true             # E31: der Grundbedarf schließt die CO₂-Mehrkosten ein (Haushalte mit Aufstockung)
+boden_einheitlich_monat = [1035.0, 1552.5]   # Grundauskommen Grundsystem: Grundbedarf × 1 / 1,5 (regel_boden, DE); höherer Boden der Rentner = nationaler Besitzstand
+# Kosten im Grundsystem (Mrd. € je Jahr, 2028): CO₂ im Grundbedarf aus der Mikrosimulation (Gegenprobe in stand_d.py), Halbanrechnung und
+# einheitlicher Boden aus grundsystem_regeln (v5.4); als zusätzliche Ausgaben im Fixpunkt des festen Anteils
+kosten_mrd = { co2_grundbedarf = 2.7, halbanrechnung_rentner = 0.31, boden_einheitlich = -0.56 }
+
 [altlastendienst]
 deckel_anteil_steuern = 0.10          # E27
 politischer_anteil = 0.31             # B2 (v4.108), Spanne 0,25–0,35
@@ -21,6 +30,9 @@ fondszins = 2.45
 zinsregel = 2.0                       # Kreditgeber Stufe 1: Zins höchstens Wachstum − 1 Punkt
 ziel_quote = 60.0
 ziel_jahr = 2098
+besitzstand_boden_mrd = 0.56          # E32b (Beispiel Deutschland): Abstand des bisherigen Rentnerbodens zum einheitlichen Boden, aus dem Deckel
+ueberleben = { 0 = 1.0, 5 = 0.758, 10 = 0.536, 20 = 0.192, 30 = 0.029, 40 = 0.0 }   # Bestand am Start (treffgenauigkeit, Gompertz, Annahme)
+schuld_empfindlichkeit = [5.0, 10.0]  # R39: Altschuld am Start 2035 höher als 2028 (Prozentpunkte BIP), Wirkung auf q
 begriff = "Altlasten sind alle Zahlungspflichten aus der Zeit vor dem Neustart: Staatsschulden, Rentenansprüche aus eingezahlten Beiträgen und die Kosten des Übergangs. Fällige Garantien kommen hinzu. Laufende Aufgaben wie der Erhalt von Straßen und Schulen gehören nicht dazu."
 
 [vorsorge]

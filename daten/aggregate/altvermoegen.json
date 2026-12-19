@@ -32,46 +32,46 @@
  },
  "bedarf": {
   "besitzstand_untere_haelfte_abschmelzend": {
-   "barwert_mrd": 31.0,
-   "spanne_nur_grv_mrd": 88.0
+   "barwert_mrd": 32.0,
+   "spanne_nur_grv_mrd": 90.0
   },
   "besitzstand_untere_haelfte_lebenslang": {
-   "barwert_mrd": 105.0,
-   "spanne_nur_grv_mrd": 219.0
+   "barwert_mrd": 107.0,
+   "spanne_nur_grv_mrd": 221.0
   },
   "einschleifzone_abschmelzend": {
-   "barwert_mrd": 51.0,
-   "spanne_nur_grv_mrd": 137.0,
-   "start_mrd_jahr": 15.2
+   "barwert_mrd": 52.0,
+   "spanne_nur_grv_mrd": 139.0,
+   "start_mrd_jahr": 15.5
   },
   "einschleifzone_lebenslang": {
-   "barwert_mrd": 187.0,
-   "spanne_nur_grv_mrd": 366.0
+   "barwert_mrd": 190.0,
+   "spanne_nur_grv_mrd": 369.0
   },
   "besitzstand_alle_abschmelzend": {
-   "barwert_mrd": 275.0,
-   "spanne_nur_grv_mrd": 577.0
+   "barwert_mrd": 279.0,
+   "spanne_nur_grv_mrd": 583.0
   },
   "dauerhaft_grundsystem": {
    "hinweis": "Grundauskommen mindestens heutiges Bürgergeldniveau (H0) und CO₂-Mehrkosten im Grundbedarf (H1): dauerhafte Regel, nicht aus Einmalvermögen",
-   "kosten_mrd_jahr": 4.0,
-   "pct_bip": 0.085,
-   "anteil_punkte_ueberschlag": 0.43
+   "kosten_mrd_jahr": 1.5,
+   "pct_bip": 0.032,
+   "anteil_punkte_ueberschlag": 0.16
   },
   "altlastendienst_q100": {
-   "barwert_mrd": 987.0,
-   "pct_bip": 20.89
+   "barwert_mrd": 1001.0,
+   "pct_bip": 21.2
   }
  },
  "altlastendienst": {
   "anfangsschuld_pct_bip": 81.3,
-  "q_heute": 0.931,
-  "einmalbetrag_fuer_q100_pct_bip": 20.89,
-  "einmalbetrag_fuer_q100_mrd": 987.0,
+  "q_heute": 0.93,
+  "einmalbetrag_fuer_q100_pct_bip": 21.2,
+  "einmalbetrag_fuer_q100_mrd": 1001.0,
   "q_bei_einmalbetrag": {
-   "2_pct_bip": 0.938,
-   "4_pct_bip": 0.944,
-   "6_pct_bip": 0.951
+   "2_pct_bip": 0.937,
+   "4_pct_bip": 0.943,
+   "6_pct_bip": 0.95
   },
   "fondsspitze_vorher_pct_bip": 150,
   "fondsspitze_nachher_pct_bip": 146
@@ -80,7 +80,7 @@
   "mrd": 150,
   "pct_bip_2028": 3.2,
   "zusammensetzung": "Sanfte Landung: Besitzstand der Bestandsrentner bis zum Median voll, bis zum 3. Quartil abnehmend, nominal eingefroren; obere Spanne (kleine Renten nur GRV) + 10 % Reserve",
-  "ausbaustufe_mrd": 400,
+  "ausbaustufe_mrd": 410,
   "ausbaustufe": "Besitzstand der Einschleifzone real und lebenslang (obere Spanne) + 10 % Reserve",
   "deckung_durch_potenzial_pct": 214,
   "rest_fuer_altlastendienst_mrd": 171,

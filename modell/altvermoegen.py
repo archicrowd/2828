@@ -12,7 +12,7 @@ benötigtes Vermögen auflösen, als allgemein gehaltenes Aufgabenheft der Umste
 3. Zielbudget: Bedarf der befristeten Aufgaben gegen das Potenzial; dauerhafte Regeln (Grundauskommen) gehören ins Grundsystem.
 Ausgabe: daten/aggregate/altvermoegen.json
 """
-import contextlib, importlib.util, io, json, tomllib
+import contextlib, importlib.util, io, json, math, tomllib
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent
@@ -71,7 +71,10 @@ def altlast_q():
     deckel = A_["deckel_anteil_steuern"] * steuern
     k0 = AD.kosten_basis()
     u, _ = AD.uebergang(2030)
-    ueb = {j: k0[j] + u[j] for j in ME.JAHRE}
+    import numpy as _np
+    ub_t = sorted((int(k), v) for k, v in A_.get("ueberleben", {"0": 1.0}).items())
+    bs = lambda j: A_.get("besitzstand_boden_mrd", 0.0) / SDm.P["bip_2028_mrd"] * 100 * float(_np.interp(j - SDm.P["jahr"], [x for x, _ in ub_t], [v for _, v in ub_t]))
+    ueb = {j: k0[j] + u[j] + bs(j) for j in ME.JAHRE}                  # v5.5: wie stand_d (Besitzstand am Boden E32b)
     cw = lambda j: deckel - ueb.get(j, ueb[max(ueb)])
     d0 = DGM.ALM.G["schuldenquote_2028"]
     p = A_["politischer_anteil"]
@@ -79,7 +82,7 @@ def altlast_q():
     def quote(d):
         if pfad(1.0, d)[A_["ziel_jahr"]] <= A_["ziel_quote"]:
             return 1.0
-        return round(1 - NA.bisekt(lambda y: pfad(1 - y, d)[A_["ziel_jahr"]] - A_["ziel_quote"], 0.0, 1.0, n=30), 3)
+        return math.floor((1 - NA.bisekt(lambda y: pfad(1 - y, d)[A_["ziel_jahr"]] - A_["ziel_quote"], 0.0, 1.0, n=30)) * 1000) / 1000   # wie stand_d (Korrektur 101)
     q0 = quote(d0)
     assert abs(q0 - SD["altlastendienst"]["anteilsrente_q"]) < 0.002, (q0, SD["altlastendienst"]["anteilsrente_q"])
     # kleinste Senkung der Anfangsschuld, mit der q = 1

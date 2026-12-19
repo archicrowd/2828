@@ -125,7 +125,11 @@ def neu_haushalt(g_person, n_pers, a, w, eps=0.0):
     fm, fb = HL.mwst_phi("DE", y)                                                       # v4.29
     y = y - fm * konsum * ((1 + EFF / 100) / (1 + HL.eff_alt("DE") / 100) - 1) - ZU / 100 * (st + fb * konsum * EFF / (100 + EFF))
     boden = 12 * P["neu"]["boden_monat"][n_pers - 1]                 # v4.26: heutige Grundsicherung (vorher Grundbedarf × 1 / 1,5)
-    return max(y, boden), max(0.0, boden - y)
+    anr = P["neu"].get("anrechnung_arbeit")                          # v5.5 (E32a, Stand D): Arbeitseinkommen zur Hälfte angerechnet; ohne Wert volle Anrechnung
+    if anr is None:
+        return max(y, boden), max(0.0, boden - y)
+    auf = max(0.0, boden - (y - (1 - anr) * e * n_pers))
+    return y + auf, auf
 
 
 def bedarf_heute(n_pers):

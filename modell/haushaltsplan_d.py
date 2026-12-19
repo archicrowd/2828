@@ -53,7 +53,8 @@ def main():
     verw = nv(A, "Allgemeine") - w("Staatsebene digital verschlankt")
     div_c = next(x for x in A if x["position"].startswith("– (neu)") and abs((x["nachher_pct_bip"] or 0) - 4.69) < 0.01)["nachher_pct_bip"]
     div = div_c * SD["grundsystem"]["paket"]["2028"]["bar_erwachsen"] / 232.0                       # Stand C: 232 € bar je Erwachsenem
-    ausg = dict(dividende=div, gesundheit=ges, netz=nv(A, "Krankheit") + nv(A, "Arbeitslos") + nv(A, "Familie"),
+    regeln = SD["grundsystem"].get("regeln", {}).get("zusatz_ausgaben_pct_bip", 0.0)          # v5.5: E31/E32a (Grundauskommen) im Netz
+    ausg = dict(dividende=div, gesundheit=ges, netz=nv(A, "Krankheit") + nv(A, "Arbeitslos") + nv(A, "Familie") + regeln,
                 bildung=nv(A, "Schulen") + nv(A, "Hochschulen"), wirtschaft=nv(A, "Wirtschaft") + nv(A, "Umwelt"), verwaltung=verw,
                 sicherheit=nv(A, "Verteidigung") + nv(A, "Öffentliche"), kommunal=nv(A, "Wohnen") + nv(A, "Freizeit"))
     rest = steuern - sum(ausg.values())

@@ -53,7 +53,10 @@ def _main(nur_grv):
     bar = D * ME.TOPF
     kz = lambda z, satz=None, jahre=None: (1 - p) * q * z + 12 * bar
     with contextlib.redirect_stdout(io.StringIO()):
-        Z = CB.main(a=a, D=D, f=f, kuerze=kz, nur_haushalte=True, zeilen=True)
+        RG = SDP["grundsystem"].get("regeln", {})                    # v5.5: dieselben Regeln wie stand_d (E31, E32a)
+        Z = CB.main(a=a, D=D, f=f, kuerze=kz, nur_haushalte=True, zeilen=True,
+                    rentner_regel={"anrechnung_arbeit": RG["rentner_anrechnung_arbeit"]} if "rentner_anrechnung_arbeit" in RG else None,
+                    co2_grundbedarf=RG.get("co2_im_grundbedarf", False))
     w, p_own, rent, dez = Z["w"], Z["p_own"], Z["rent"], Z["dez"]
     y0, y1, co2, r4 = Z["y0"], Z["y1"], Z["co2"], Z["r4"]
     status = np.array(Z["status"])
@@ -126,7 +129,7 @@ def _main(nur_grv):
     m = AUF1
     k1 = float((Wt[m] * dup(co2)[m]).sum() / 1e9)
     d_h1 = d + np.where(AUF1, dup(co2) / 12, 0.0)
-    hebel["H1_grundbedarf_co2"] = dict(kosten_mrd_jahr=round(k1, 1), zehntel1=st(d1, d_h1), gesamt=st(np.ones(2 * n, bool), d_h1), rentner=st(R, d_h1))
+    hebel["H1_grundbedarf_co2"] = dict(hinweis="seit v5.5 im Grundsystem (E31); Kosten hier deshalb 0, siehe stand_d.json grundsystem.regeln", kosten_mrd_jahr=round(k1, 1), zehntel1=st(d1, d_h1), gesamt=st(np.ones(2 * n, bool), d_h1), rentner=st(R, d_h1))
     # H2: Besitzstand für Bestandsrentner: kein Rentnerhaushalt unter sein heutiges Netto (Ausgleich der Differenz)
     k2 = float((Wt[R & (d < 0)] * -d[R & (d < 0)]).sum() * 12 / 1e9)
     d_h2 = np.where(R & (d < 0), 0.0, d)
@@ -150,7 +153,7 @@ def _main(nur_grv):
     lift = np.where(BG & AUF1 & ~R & (d_vor < 0), -d_vor, 0.0)
     k0 = float((Wt * lift).sum() * 12 / 1e9)
     d_h0 = d + lift
-    hebel["H0_boden_mindestens_heute"] = dict(kosten_mrd_jahr=round(k0, 1), zehntel1=st(d1, d_h0), gesamt=st(np.ones(2 * n, bool), d_h0),
+    hebel["H0_boden_mindestens_heute"] = dict(hinweis="seit v5.4 (E31 neu) nationale Option, nicht Grundsystem", kosten_mrd_jahr=round(k0, 1), zehntel1=st(d1, d_h0), gesamt=st(np.ones(2 * n, bool), d_h0),
                                               betroffene_haushalte_mio=round(float(Wt[lift > 0].sum() / 1e6), 2))
     d_h01 = d_h0 + np.where(AUF1, dup(co2) / 12, 0.0)
     d_h013 = np.where(unten & (d_h01 < 0), 0.0, d_h01)

@@ -1,6 +1,6 @@
 # Aufgabenheft der Umstellung: Altvermögen und Altlasten als Paar
 
-Initiative 28:28 · Arbeitspapier zu Stand D · v5.2.0 · 18. Dezember 2026 · Prüfrechnung, nicht beschlossen · Zeitplan nachgeführt in v5.4.0
+Initiative 28:28 · Arbeitspapier zu Stand D · v5.2.0 · 18. Dezember 2026 · Prüfrechnung, nicht beschlossen · Zeitplan nachgeführt in v5.4.0 · Zahlen nachgeführt in v5.5.0 (Regeln E31/E32a)
 
 Rechnungen: `modell/treffgenauigkeit.py` → `daten/aggregate/treffgenauigkeit.json`; `modell/altvermoegen.py` → `daten/aggregate/altvermoegen.json`.
 Beträge in Mrd. € (Bestände nominal Ende 2025, Bedarf in Kaufkraft 2026), Haushaltswerte in € je Monat (2028, Kaufkraft 2026).
@@ -20,7 +20,7 @@ Ergebnis:
 4. **Altvermögen:** Der Öffentliche Gesamthaushalt hat 1.199 Mrd. € Finanzvermögen (Destatis, Ende 2025).
    - Mit vorsichtigen Annahmen lassen sich rund 320 Mrd. € (6,8 % BIP) für die Umstellung freimachen, Spanne 150 bis 460 Mrd. €. Der größte Posten sind die Rücklagen der Sozialversicherung, die mit dem Wegfall der Beiträge frei werden.
 5. **Zielbudget: 150 Mrd. € (3,2 % BIP)** für eine „sanfte Landung“ der Bestandsrentner. Der Besitzstand gilt bis zum Median voll und läuft bis zum dritten Quartil aus; er ist nominal eingefroren, sodass die Lücken innerhalb weniger Jahre verschwinden.
-   - Ausbaustufe mit lebenslangem, realem Besitzstand: 400 Mrd. €.
+   - Ausbaustufe mit lebenslangem, realem Besitzstand: 410 Mrd. €.
    - Ein Einmalbetrag in den Altlastendienst wirkt dagegen schwach: Je 1 % BIP steigt die Anteilsrente nur um 0,33 Punkte. Anteilsrente 100 % würde 21 % BIP kosten.
 
 ## 2 Befund: Wie treffgenau ist die Haushaltsrechnung?
@@ -75,12 +75,12 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 
 | Besitzstand (Barwert ab Start, 2,45 %) | nominal eingefroren | real, lebenslang |
 |---|---|---|
-| untere Hälfte, Kante am Median | 31 (88) | 105 (219) |
-| **Einschleifzone: voll bis Median, abnehmend bis 3. Quartil (4.015 €)** | **51 (137)** | **187 (366)** |
-| alle Rentner | 275 (577) | 734 (1.193) |
+| untere Hälfte, Kante am Median | 32 (90) | 107 (221) |
+| **Einschleifzone: voll bis Median, abnehmend bis 3. Quartil (4.015 €)** | **52 (139)** | **190 (369)** |
+| alle Rentner | 279 (583) | 741 (1.200) |
 
 - Die Werte enthalten die rentennahen Jahrgänge (Zugang 5 % des Bestands je Jahr, Schutz läuft über zehn Jahre aus, Annahme). In Klammern steht die obere Spanne „nur GRV“.
-- Nominal eingefroren heißt: Der Betrag am Start bleibt in Euro gleich und schmilzt bei 2 % Inflation. Die Einschleifzone kostet im ersten Jahr 15,2 Mrd. €; nach zwei Jahren ist es die Hälfte, nach sechs Jahren weniger als ein Zehntel.
+- Nominal eingefroren heißt: Der Betrag am Start bleibt in Euro gleich und schmilzt bei 2 % Inflation. Die Einschleifzone kostet im ersten Jahr 15,5 Mrd. €; nach zwei Jahren ist es die Hälfte, nach sechs Jahren weniger als ein Zehntel.
 - Die steigende Dividende (Fortschrittsregel) verkürzt beide Pfade.
 
 ## 4 Das Paar: Grundsätze
@@ -123,7 +123,7 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 | A3 | Rücklagen der Beitragssysteme überführen | zum Start in den Übergangsfonds; 20 % Liquidität bleiben für das erste Jahr | Sozialversicherung | 2034–2035 | ≈ 145 |
 | A4 | Finanzanlagen und Beteiligungen prüfen | Wertpapiere und Fonds zur Hälfte; Beteiligungen: Aufgabe ja, bleibt öffentlich; Aufgabe nein, Verkauf über mehrere Jahre | Bund, Länder, Gemeinden | 2032–2040 | ≈ 140 |
 | A5 | Liegenschaften prüfen | ungenutzte Grundstücke und Gebäude verwerten, bevorzugt für Wohnen, Erbbaurecht statt Verkauf | alle | 2032–2045 | offen |
-| A6 | Sanfte Landung der Bestandsrentner | Besitzstand voll bis zum Median, abnehmend bis zum 3. Quartil, nominal eingefroren | Staat | ab Start | **≈ 137 mit A7** |
+| A6 | Sanfte Landung der Bestandsrentner | Besitzstand voll bis zum Median, abnehmend bis zum 3. Quartil, nominal eingefroren | Staat | ab Start | **≈ 139 mit A7** |
 | A7 | Rentennahe Jahrgänge | Besitzstand auf bis zum Start erworbene Ansprüche, über zehn Jahre auslaufend | Staat | Start bis +10 Jahre | in A6 |
 | A8 | Grundauskommen am Boden | H0: nicht unter dem heutigen Niveau; H1: CO₂-Mehrkosten im Grundbedarf | Grundsystem (dauerhaft) | ab Start | 4,0 je Jahr, nicht aus Altvermögen |
 | A9 | Rest an den Altlastendienst | was nach A6/A7 bleibt, senkt die Altschuld | Altlastendienst | nach Verwertung | ≈ 170 (Anteilsrente +1,2 Punkte) |
@@ -131,7 +131,7 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 ## 7 Zielbudget
 
 - **Zielbudget 150 Mrd. € (3,2 % BIP 2028).** Das ist die sanfte Landung (A6, A7) in der oberen Spanne, dazu 10 % Reserve. Das Potenzial deckt es etwa doppelt.
-- **Ausbaustufe 400 Mrd. € (8,5 % BIP)** für einen realen, lebenslangen Besitzstand der Einschleifzone. Das liegt über dem mittleren Potenzial und nur in der oberen Spanne darin.
+- **Ausbaustufe 410 Mrd. € (8,7 % BIP)** für einen realen, lebenslangen Besitzstand der Einschleifzone. Das liegt über dem mittleren Potenzial und nur in der oberen Spanne darin.
 - Dauerhafte Regeln (A8) kosten 0,085 % BIP im Jahr. Das sind überschlägig 0,4 Punkte am festen Anteil der Dividende (23,7 → 23,3 %), es sei denn, der Rest im deutschen Haushalt (R36) trägt sie.
 
 **Wirkung von A8 mit Besitzstand der unteren Hälfte (Prüfrechnung 2028, gerechnet mit der Kante am Median; die Einschleifzone A6 schützt zusätzlich bis zum 3. Quartil):**
@@ -165,3 +165,6 @@ Der Rentnerbestand schrumpft (Sterbetafel, e65 = 19,6 Jahre, Annahme): Nach 10 J
 - Deutsche Rentenversicherung: Kennzahlen der Finanzentwicklung, Nachhaltigkeitsrücklage Ende 2025 41,3 Mrd. € (41.302,9 Mio. €).
 - KENFO: Vermögen Ende 2025 25,6 Mrd. € (Fachpresse zum Geschäftsbericht, Sekundärquelle).
 - Projektrechnungen: `stand_d.json`, `haushaltsplan_d.json`, `treffgenauigkeit.json`, `altvermoegen.json`.
+
+
+**Nachtrag v5.5.0:** Grundauskommen mindestens auf heutigem Niveau (A8, H0) ist seit E31 neu eine nationale Option; die CO₂-Mehrkosten im Grundbedarf (H1) und die Halbanrechnung für Rentner (E32a) gehören seit v5.5 zum Grundsystem. Unterstes Zehntel in Stand D jetzt im Mittel +39 € (48 % mit mehr), mit H0 als nationaler Option +63 € (81 %).

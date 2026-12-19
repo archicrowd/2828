@@ -16,7 +16,7 @@ Einstieg: `INDEX.md` (Wegweiser, Stand A und Stand B, Naht zwischen beiden).
 ## Aktueller Stand: Stand D „Das Goldene Drittel“, Grundsystem und Altlastendienst (Fassung 5.x, seit v5.0.0)
 
 **Geltend ist seit v5.0.0 (17.12.2026) Stand D.** Er trennt das Grundsystem, das in jedem Staat gleich gilt, vom Altlastendienst, der national
-und befristet ist und höchstens ein Zehntel der Steuern beansprucht. Beschlüsse E22 bis E28 (Logbuch Band III, Abschnitt 7).
+und befristet ist und höchstens ein Zehntel der Steuern beansprucht. Beschlüsse E22 bis E37 (Logbuch Band III).
 
 | Baustein | Skript |
 |---|---|
@@ -24,11 +24,18 @@ und befristet ist und höchstens ein Zehntel der Steuern beansprucht. Beschlüss
 | Grundsystem: Modell E (Arbeit ⅓, Nicht-Arbeit 40 %, Boden 2 %, Vermögensteuer 1,5 % ab 1 Mio. €, Label 7/13/19/27, CO₂ 150 €/t, Digitalisierung) | `modell/modell_e.py`, `modell/stellschrauben.py`, `modell/anteil_drittel.py`, `modell/dynamik_satz.py` |
 | Altlastendienst: Fonds, Rückgabe der Beitragsansprüche (B2, Anteilsrente), Herleitung des Zehntels | `modell/neustart_altlastendienst.py`, `modell/rentenanspruch_neustart.py`, `modell/zehntel_herleitung.py` |
 | Haushalte: Mikrosimulation mit CO₂, Bodenabgabe, Rentnern | `modell/co2_boden_haushalte.py`, `modell/mikro_de.py`, `modell/mikro_rentner_de.py` |
+| Prüfrechnungen Stand D: Haushalt DE, Treffgenauigkeit, Altvermögen, Arbeit im Alter, Regeln, zwei Schichten | `modell/haushaltsplan_d.py`, `treffgenauigkeit.py`, `altvermoegen.py`, `arbeit_im_alter.py`, `grundsystem_regeln.py`, `zwei_schichten.py` |
 | Webseite Stand D (Vorentwurf, deutsch) | `seite/werkzeuge/stand_d_bau.py` → `seite/stand-d/de.html` |
 
-**Kernzahlen (2028, Kaufkraft 2026, Deutschland):** Dividendenpaket 679 € je Erwachsenem (bar 231 €, Netz 448 €), 633 € je Kind
-(bar 185 €); fester Anteil 23.7 % des Grundbedarfs, ein Drittel um 2060 über die Fortschrittsregel. Altlastendienst
-3.38 % BIP (ein Zehntel der Steuern), Anteilsrente 93 %, Fondsschuld unter 60 % BIP im Jahr 2098. Gesamtlast 41.2 % BIP.
+**Zeitplan (E36):** Diskussion des Konzepts bis 2032, vorbereitende Maßnahmen bis 2035, Start 2035.
+
+**Grundsatz (E37):** Das Grundsystem hat einheitliche Regeln ohne Unterschiede nach Alter oder Status; Rentenansprüche und Besitzstände sind Sache der nationalen
+Altlastenverwaltung innerhalb des Zehntels (Baukasten: `modell/zwei_schichten.py`, Regeln `modell/grundsystem_regeln.py`).
+
+**Kernzahlen (2028, Kaufkraft 2026, Deutschland, v5.5.0):** Dividendenpaket 677 € je Erwachsenem (bar 229 €, Netz 448 €), 631 € je Kind
+(bar 183 €); fester Anteil 23,4 % des Grundbedarfs, ein Drittel um 2060 über die Fortschrittsregel. Altlastendienst
+3,38 % BIP (ein Zehntel der Steuern), Anteilsrente 93 %, Fondsschuld unter 60 % BIP im Jahr 2098. Gesamtlast 41,2 % BIP.
+Grundsystem allein: 84,0 % der Haushalte mit mehr; mit der deutschen Altlast 60,5 %.
 
 **Noch auf Stand C (R34):** Konzept und Kurzfassung (`konzept33-bau.js`), Working Paper, Forschungsseite, Webseite in sechs Sprachen, `KENNZAHLEN.md`
 ab dem Abschnitt „Transformationsdividende“. Bis zum Neubau gilt für jede Zahl `stand_d.json`.

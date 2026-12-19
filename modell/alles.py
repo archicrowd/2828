@@ -108,6 +108,7 @@ STUFEN = [
     ("Stand D: Altvermögen und Altlasten (Potenzial, Zielbudget)", ["modell/altvermoegen.py"]),
     ("Stand D: Arbeit im Alter (Potenzial, Anrechnung am Boden)", ["modell/arbeit_im_alter.py"]),
     ("Stand D: Regeln im Grundsystem und nationale Altlastenverwaltung (E32)", ["modell/grundsystem_regeln.py"]),
+    ("Stand D: Verteilung in zwei Schichten und Baukasten (R43, R44)", ["modell/zwei_schichten.py"]),
     ("Gesamtlast Stand C mit Fonds und Pflichtvorsorge", ["modell/gesamtlast33.py"]),
     ("Gemeinsame Aufgaben: Pflichtquote, Kasse und Anrechnung", ["modell/dach_beitrag.py"]),
     ("Gemeindeformel je Kreis (Deutschland), Strukturzuschlag", ["modell/regionen_de.py"]),
