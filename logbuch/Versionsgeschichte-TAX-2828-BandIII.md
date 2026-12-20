@@ -6407,6 +6407,33 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 **Wodurch aufgefallen:** Auftrag der Initiative.
 
+### v5.7.1 — Nachprüfung, 4. Etappe: Bericht abgelegt, Angaben nachgeprüft, Stellungnahme (B27, B30, B31, D3′); Versionsstand aus Git
+
+**Art der Änderung: PATCH (Dokumentation, neue Prüfstufe ohne Rechenwirkung).** 20. Dezember 2026.
+
+**Anlass:** Prüfbericht der internen Prüfung, Zwischenstand vom 20.12.2026 (Prüflog 18–22). Die Nachprüfung wird auf v5.5.1 umgestellt (B30). Die Zitierkette hinkt hinterher (B31). Weitere Instanzen von B27. D3′ erster Teil ohne Fehlerbefund.
+
+**Umsetzung:**
+- Bericht abgelegt unter `beitraege/kvribbeck-2028/pruefung4/PRUEFBERICHT-2026-12-20.md`, ohne E-Mail-Adresse und Kontonamen.
+- Stellungnahme `projekt/Stellungnahme-Nachpruefung-2026-12-20.md`.
+- Angaben des Berichts am Repository nachgeprüft:
+  - bestätigt: Commit `51d82aa`, 57 Commits seit v4.63, sieben geänderte Prüfgüter, Dividende 373 → 245 €;
+  - richtiggestellt: Die FR-Anteile „ohne forfait“ sind nicht nachgerechnet, sie folgen aus v4.97. In v5.5.1 sind die Anteile mit und ohne forfait gleich; nachgeprüft: Der forfait kehrt an keinem Punkt der Lohnverteilung das Vorzeichen um;
+  - richtiggestellt: B27 ist für `verrechnung_haushalte.json` nicht behoben;
+  - offen gelegt: Bonifikation im Modell 239,00 € gegen 240,63 € im Bericht, beide nach Sekundärquellen;
+  - erklärt: Die konstante Differenz von 190 € ist der forfait logement ab drei Personen (189,57 €).
+- B27 systemisch: 68 von 88 Ergebnisdateien mit Versionsfeld tragen ein älteres Feld als ihre letzte inhaltliche Änderung. Neue Stufe `modell/versionsstand.py` → `daten/aggregate/versionsstand.csv`: je Datei die letzte Version mit inhaltlicher Änderung aus `git log`. Maßgeblich ist diese Liste, nicht das Feld.
+- B31: `CITATION.cff` auf Stand D und Modellstand des Repositorys (v5.7.1). Dazu der Hinweis, dass Forschungsseite und Archiv (DOI, letzte archivierte Fassung v4.58) Stand C beschreiben.
+- B30: Umstellung auf v5.5.1 und Rollforward-Klausel angenommen. Seit v5.5.1 sind `stand_d.json`, `zwei_schichten.json` und `haushaltsplan_d.json` inhaltlich unverändert.
+
+**Grenzen:** Tags lassen sich aus der Arbeitsumgebung nicht übertragen (HTTP 403), auf GitHub fehlen v5.0.0 bis v5.7.1. Die Parameter der prime d'activité bleiben bis zum Abschluss von D3′ unverändert.
+
+**Datenquelle:** keine neue; Git-Geschichte des Repositorys.
+
+**Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Prüfbericht der internen Prüfung (Prüflog 18–22, B27, B30, B31); die Gleichheit der FR-Anteile mit und ohne forfait und das Ausmaß von B27 fielen bei der Nachprüfung der Angaben auf.
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung

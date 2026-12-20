@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-message: "Wenn Sie dieses Modell oder seine Zahlen verwenden, nennen Sie bitte den Modellstand und die Nummer der Zahl (Forschungs-Kit, docs/daten/zahlen-zum-zitieren.csv)."
+message: "Wenn Sie dieses Modell oder seine Zahlen verwenden, nennen Sie bitte den Modellstand des Repositorys (Feld version) und die Ergebnisdatei. Die Forschungsseite und das Archiv mit DOI (10.5281/zenodo.23855733, letzte archivierte Fassung v4.58) beschreiben noch Stand C (Nachprüfung B31)."
 title: "Das Goldene Drittel – Modell, Logbuch und Dokumentation (TAX 28:28)"
 type: software
 license: MIT
 authors:
   - name: "Initiative 28:28"
     email: "2828@archicrowd.de"
-version: "v4.68"
-date-released: "2026-11-01"
+version: "v5.7.1"
+date-released: "2026-12-20"   # Modellstand des Repositorys, kein archiviertes Release (B31)
 url: "https://www.archicrowd.de"
 abstract: >-
-  Rechenmodell, Logbuch und Dokumentation zum Vorschlag „Das Goldene Drittel“ (Stand C): Tarif 0/11/19/25/33 % am Grundbedarf,
-  Wegfall der Sozialbeiträge mit Weitergabe der Arbeitgeberbeiträge, starkes Netz ohne Prämien, Transformationsdividende,
-  Pflichtvorsorge auf eigenem Konto, Mehrwertsteuer-Label und gemeinsamer Fonds für Altlasten der 30 Staaten. Statische Rechnung
-  auf Grundlage amtlicher Statistiken mit synthetischer Mikrosimulation für Deutschland; Prüfungen im Auftrag der Initiative
-  (Oktober 2026). Rechnung und Dokumentation wurden mit Unterstützung eines KI-Systems (Claude, Anthropic) erstellt; die
-  Verantwortung für Inhalt und Entscheidungen liegt bei der Initiative. Entwurf zur Diskussion, keine beschlossene Fassung.
+  Rechenmodell, Logbuch und Dokumentation zum Vorschlag „Das Goldene Drittel“, geltend Stand D (seit v5.0.0, Dezember 2026):
+  ein Grundsystem mit einheitlichen Regeln in allen Teilnehmerstaaten (Tarif 0/11/19/25/33 % am Grundbedarf, Nicht-Arbeit 40 %,
+  Bodenabgabe 2 %, Vermögensteuer 1,5 % ab 1 Mio. €, Mehrwertsteuer-Label 7/13/19/27 %, CO₂-Preis 150 €/t, Dividende als fester Anteil
+  am Grundbedarf, Grundauskommen, Pflichtvorsorge auf eigenem Konto) und eine nationale Altlastenverwaltung, die Staatsschulden und
+  Rentenansprüche aus Beiträgen mit höchstens einem Zehntel der Steuern bedient. Statische Rechnung auf Grundlage amtlicher
+  Statistiken mit synthetischer Mikrosimulation für Deutschland; interne Prüfungen im Auftrag der Initiative (Oktober bis Dezember
+  2026). Rechnung und Dokumentation wurden mit Unterstützung eines KI-Systems (Claude, Anthropic) erstellt; die Verantwortung für
+  Inhalt und Entscheidungen liegt bei der Initiative. Entwurf zur Diskussion, keine beschlossene Fassung.
 keywords:
   - Steuerreform
   - soziale Sicherung

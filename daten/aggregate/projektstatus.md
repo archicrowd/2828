@@ -1,6 +1,6 @@
 # Projektstatus (erzeugt von projekt/pruefe_projekt.py)
 
-Modellstand v4.104 · höchste Korrekturnummer 101 · 722 Dateien im Repository
+Modellstand v4.104 · höchste Korrekturnummer 101 · 726 Dateien im Repository
 
 ## Bausteine
 

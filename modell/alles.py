@@ -123,6 +123,7 @@ STUFEN = [
     ("Textentwurf gegen Rechnung", ["modell/pruefe_konzept.py", "--entwurf"]),
     ("Kennzahlen gegen Ergebnisdateien (KENNZAHLEN.md)", ["modell/pruefe_kennzahlen.py"]),
     ("Eingangswerte (Datenzugang)", ["modell/eingangswerte.py"]),
+    ("Versionsstand der Ergebnisdateien aus Git (Nachprüfung B27)", ["modell/versionsstand.py"]),
     ("Projektkarte (Datenzugang)", ["projekt/manifest.py"]),
     ("Projektprüfung", ["projekt/pruefe_projekt.py"]),
 ]
