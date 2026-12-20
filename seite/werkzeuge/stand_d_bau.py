@@ -25,6 +25,10 @@ SD = json.loads((AGG / "stand_d.json").read_text(encoding="utf-8"))
 HP = json.loads((AGG / "haushaltsplan_d.json").read_text(encoding="utf-8"))
 ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
+_i = S.index('<div><h4>Impressum und Datenschutz</h4><p>')
+IMPRESSUM = S[_i:S.index('</p></div>', _i) + len('</p></div>')]          # für die Fassung zum Hochladen unverändert (Name nur im Impressum)
+VERSION = "v5.6.0"
+AUS_UPLOAD = W / "seite" / "stand-d" / "de-hochladen.html"
 AUS = W / "seite" / "stand-d" / "de.html"
 e = html.escape
 
@@ -123,7 +127,7 @@ NEUCSS = """
 </style>
 </head>"""
 ersetze("</head>", NEUCSS)
-ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · v5.5.0 · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
+ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · ' + VERSION + ' · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
 zwischen('<div class="tb-right">', '<span class="langsel">',
          '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
          '      <a class="opt" href="#chancen">Verteilung</a>\n      <a href="#ziele">17 Ziele</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
@@ -254,6 +258,9 @@ ersetze("im Goldenen Drittel tragen die Steuern, und ein eigener Fonds trägt di
         "im Goldenen Drittel tragen die Steuern aus allen Quellen, und ein eigener, begrenzter Dienst trägt die alten Renten und Schulden ab.</p>")
 zwischen('<p class="gf-fuss">', '</p>', f'<p class="gf-fuss">{e(T["fuss"])}</p>')
 
+ersetze('content="Höchstens ein Drittel auf jedes Einkommen, ein starkes Netz ohne Prämie und jeden Monat eine Transformationsdividende. Kommunen und Regionen entscheiden selbst, die Gemeinschaft der Staaten sichert, was nur gemeinsam geht."',
+        'content="Höchstens ein Drittel auf jeden Euro aus Arbeit; Einkünfte ohne Arbeit, Boden, großes Erbe und große Vermögen tragen mehr. Jeden Monat eine Dividende aus dem gemeinsamen großen Erbe für alle. Regeln aus den Verträgen der Vereinten Nationen, offen gerechnet."')
+
 # ---------------------------------------------------------------- Kürzung (Initiative, 18.12.2026): Ebenen Staat–Kommune–Einzelner und
 # Kommunenrechner bleiben Teil des Konzepts, aber nicht auf der Seite; verborgen, weil die Skripte der Seite ihre Elemente suchen.
 verbergen('<section id="ebenen">', '</section>')
@@ -336,9 +343,8 @@ SDG_DIR = AUS.parent / "sdg"
 def symbol(i, t):
     datei = SDG_DIR / f"SDG{i + 1}DE.jpg"
     feld = f'<div class="nr" style="background:{FARBEN[i % 4]}">{i + 1}</div>'
-    if datei.exists():
-        return f'<div><img class="sdg" src="sdg/{datei.name}" width="88" height="88" alt="Ziel {i + 1}: {e(t)}" onerror="this.remove()">{feld}</div>'
-    return f'<div>{feld}</div>'
+    # immer eingebunden: liegt die Datei (noch) nicht neben der Seite, entfernt sich das Bild und das Nummernfeld erscheint
+    return f'<div><img class="sdg" src="sdg/{datei.name}" width="88" height="88" alt="Ziel {i + 1}: {e(t)}" onerror="this.remove()">{feld}</div>'
 ziele_html = "".join(f'<div>{symbol(i, t)}<div><h3>{e(t)}</h3><p>{e(x)}</p></div></div>' for i, (t, x) in enumerate(ZIELE))
 neu_ende = f'''
 <section id="ziele">
@@ -375,10 +381,40 @@ ersetze('<span class="t">Mitarbeiten</span><span class="d">Rechnungen, Daten und
 # ---------------------------------------------------------------- Fuß: Stand, ohne Impressum
 zwischen('<div><h4>Impressum und Datenschutz</h4><p>', '</p></div>',
          '<div><h4>Impressum und Datenschutz</h4><p>Im Vorentwurf ausgelassen; auf der veröffentlichten Seite wie bisher. Diese Seite verwendet keine Cookies und keine Tracker. Alle Modellrechnungen sind Illustrationen ohne Gewähr und ersetzen keine Steuer- oder Rechtsberatung.</p></div>')
-zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · v5.5.0 · Vorentwurf</b></p>')
+zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · ' + VERSION + ' · Vorentwurf</b></p>')
 ersetze("Die internen Prüfungen erfassen den Modellstand bis v4.42; die Änderungen seither werden nachgeprüft.",
         "Die internen Prüfungen erfassen den Modellstand bis v4.42; Stand D wird vor der Veröffentlichung geprüft.")
 
+# ---------------------------------------------------------------- Grundlagen und 17 Ziele nach vorn (Initiative, 20.12.2026): vor „Das große Erbe“
+_a = S.index('<h3 class="sub-h">Abgeleitet aus den Verträgen der Vereinten Nationen</h3>')
+_e = S.index('\n  </div>\n</section>', _a)
+_block = S[_a:_e]
+S = S[:_a] + S[_e:]
+_block = _block.replace('<h3 class="sub-h">', '<h2>', 1).replace('</h3>', '</h2>', 1)
+_grund = '<section id="grundlagen">\n  <div class="wrap">\n    ' + _block + '\n  </div>\n</section>\n\n'
+_z0 = S.index('<section id="ziele">')
+_z1 = S.index('</section>', _z0) + len('</section>')
+_ziele = S[_z0:_z1]
+S = S[:_z0] + S[_z1:]
+S = S.replace('<section id="erbe">', _grund + _ziele + '\n\n<section id="erbe">', 1)
+assert S.count('<section id="ziele">') == 1 and S.count('<section id="grundlagen">') == 1
+
 AUS.parent.mkdir(parents=True, exist_ok=True)
 AUS.write_text(S, encoding="utf-8")
+
+# ---------------------------------------------------------------- Fassung zum Hochladen: ohne Vorentwurf-Hinweis, Schriften vom Server, Impressum wie bisher
+U = S
+for alt, neu in (
+        (U[U.index('<p class="vorentwurf">'):U.index('</p>', U.index('<p class="vorentwurf">')) + 4], ""),
+        ("<title>Das Goldene Drittel – Vorentwurf Stand D</title>", "<title>Das Goldene Drittel</title>"),
+        (U[U.index('<meta name="claude:search"'):U.index('>', U.index('<meta name="claude:search"')) + 1], ""),
+        (U[U.index('<link rel="preconnect" href="https://fonts.googleapis.com">'):U.index('rel="stylesheet">', U.index('fonts.googleapis.com/css2')) + len('rel="stylesheet">')], ""),
+        (U[U.index('<div><h4>Impressum und Datenschutz</h4><p>'):U.index('</p></div>', U.index('<div><h4>Impressum und Datenschutz</h4><p>')) + len('</p></div>')], IMPRESSUM),
+        ("Stand D · " + VERSION + " · Vorentwurf", "Stand D · " + VERSION),
+        ("Stand D wird vor der Veröffentlichung geprüft.", "Stand D (seit v5.0) ist intern noch nicht geprüft."),
+):
+    assert alt in U, alt[:60]
+    U = U.replace(alt, neu, 1)
+assert "fonts.googleapis" not in U and "vorentwurf" not in U.lower().split("<style>")[0]
+AUS_UPLOAD.write_text(U, encoding="utf-8")
 print(AUS, len(S))

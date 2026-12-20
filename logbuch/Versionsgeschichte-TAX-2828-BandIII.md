@@ -6338,6 +6338,36 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 ---
 
+### v5.6.0 — Webseite: Grundlagen der Vereinten Nationen und 17 Ziele vor „Das große Erbe“; Fassung und Paket zum Hochladen
+
+**Art der Änderung: MINOR (Webseite, neues Bauwerkzeug; keine Rechnung).** 20. Dezember 2026.
+
+**Auftrag der Initiative (20.12.2026):** Den Block „Abgeleitet aus den Verträgen der Vereinten Nationen“ und „Was das Goldene Drittel für die 17 Ziele erreichen kann“ mit den Symbolen vor „Das große Erbe“ setzen; unric.org sei freigegeben; Webseitendaten für den Upload vorbereiten.
+
+**Umsetzung:**
+- `seite/werkzeuge/stand_d_bau.py`:
+  - neuer Abschnitt `#grundlagen` (aus „Eine offene Gemeinschaft der Staaten“ herausgelöst); danach `#ziele`, beide vor `#erbe`.
+  - Symbole werden immer eingebunden (`sdg/SDG<n>DE.jpg`); fehlt eine Datei, erscheint das Nummernfeld.
+  - Meta-Beschreibung auf Stand D.
+  - Neue Ausgabe `seite/stand-d/de-hochladen.html`: ohne Vorentwurf-Hinweis und ohne Suchhinweis, Schriften aus `fonts/` auf dem Server statt Google Fonts, Impressum unverändert aus der bisherigen Seite (Name nur dort), Hinweis „Stand D ist intern noch nicht geprüft“.
+- Neu `seite/werkzeuge/paket_d_bau.py` → `../paket-stand-d/de/` und `../paket-stand-d/Webseite-v5.6.0-de.zip` (neben dem Repository; zuerst unter `seite/paket/`, von der Projektprüfung als verwaist gemeldet und verlegt).
+  - Inhalt: de.html, sdg/, LIESMICH-HOCHLADEN.txt.
+  - Geprüft wird, dass nur auf dem Server vorhandene Schriften verlangt werden und keine Vorentwurf-Bestandteile übrig sind.
+
+**Offen:**
+- Die Symbole fehlen weiter: unric.org ist in dieser Arbeitssitzung trotz Freigabe gesperrt (Proxy, HTTP 403). Die Freigabe wirkt vermutlich erst in einer neuen Sitzung, oder die Dateien werden angehängt (R45).
+- Die übrigen Sprachfassungen stehen auf Stand C (R34).
+- Stand D ist nicht geprüft.
+- R36 (Rest im Haushalt DE) und R45 (SDG-Erlaubnis bis 2030) sind vor dem Hochladen zu entscheiden.
+
+**Datenquelle:** keine neue.
+
+**Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6428,7 +6458,7 @@ nicht geklärt.
 
 ---
 
-## 7 | Offene Punkte, Stand v5.5.1
+## 7 | Offene Punkte, Stand v5.6.0
 
 Bereinigt am 23.10.2026 (v4.27). Die ungeordnete Sammelliste der Versionen v3.23 bis v4.26 ist aufgelöst: Erledigtes steht mit der Version, in der es
 abgeschlossen wurde, Überholtes mit dem Grund; nur Offenes bleibt in 7.1. Die frühere Fassung dieses Abschnitts steht im Git-Verlauf (Commit v4.26).
