@@ -1,0 +1,141 @@
+{
+ "version": "v5.7.0",
+ "status": "Werte für den Rechner der Seite (Stand D)",
+ "kaufkraft": 2026,
+ "jahre": [
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040,
+  2041,
+  2042,
+  2043,
+  2044,
+  2045,
+  2046,
+  2047,
+  2048,
+  2049,
+  2050,
+  2051,
+  2052,
+  2053,
+  2054,
+  2055,
+  2056,
+  2057,
+  2058,
+  2059,
+  2060
+ ],
+ "div": [
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  241.42,
+  249.67,
+  257.93,
+  266.18,
+  274.44,
+  282.69,
+  293.01,
+  303.32,
+  313.64,
+  323.96,
+  334.27,
+  344.59,
+  354.91,
+  365.23,
+  375.54,
+  385.86
+ ],
+ "topf": 0.9482651604493822,
+ "zuschlag_pct": 9.859,
+ "div_mikro_de": 2747.17,
+ "co2": {
+  "direkt_je_fuenftel_eur": [
+   221,
+   298,
+   375,
+   415,
+   456
+  ],
+  "grenzen_aeq": [
+   20126,
+   28165,
+   36343,
+   48032
+  ],
+  "indirekt_je_euro_konsum": 0.00995
+ },
+ "boden": {
+  "eigentuemer_faktor": 10.0164,
+  "elastizitaet": 0.5,
+  "mieter_vorteil_eur": 256
+ },
+ "gegenprobe": [
+  {
+   "brutto": 42000,
+   "erw": 1,
+   "kind": 0,
+   "mikro_de_neu": 34664,
+   "formel_seite": 34639,
+   "abweichung_pct": -0.07
+  },
+  {
+   "brutto": 30000,
+   "erw": 1,
+   "kind": 1,
+   "mikro_de_neu": 30013,
+   "formel_seite": 29994,
+   "abweichung_pct": -0.07
+  },
+  {
+   "brutto": 60000,
+   "erw": 2,
+   "kind": 2,
+   "mikro_de_neu": 52562,
+   "formel_seite": 52592,
+   "abweichung_pct": 0.06
+  },
+  {
+   "brutto": 90000,
+   "erw": 1,
+   "kind": 0,
+   "mikro_de_neu": 62321,
+   "formel_seite": 62392,
+   "abweichung_pct": 0.11
+  },
+  {
+   "brutto": 20000,
+   "erw": 1,
+   "kind": 0,
+   "mikro_de_neu": 20417,
+   "formel_seite": 20371,
+   "abweichung_pct": -0.23
+  }
+ ]
+}

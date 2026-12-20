@@ -1,0 +1,4 @@
+# Einkommensrechner der Webseite auf Stand D (Logbuch v5.7.0). modell/rechner_d.py
+version = "v5.7.0"
+jahre = [2028, 2060]          # Zeitstrahl des Rechners (wie bisher)
+haushalte_beispiel = [[42000, 1, 0], [30000, 1, 1], [60000, 2, 2], [90000, 1, 0], [20000, 1, 0]]   # Gegenprobe Formel der Seite gegen mikro_de.neu

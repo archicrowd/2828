@@ -158,7 +158,8 @@ def main(a=None, D=None, f=None, kuerze=None, nur_haushalte=False, zeilen=False,
         auf = np.array([z["neu"][wg][1] for z in Z])
         return dict(w=wv, p=pv, p_own=p_own, rent=rent, dez=dez, aeq=aeq, y0=y0, y1=y1, co2=co2, boden_eig=boden_eig * np.where(rent, 0.0, 1.0),
                     boden_verm=boden_verm, mieter_heute=mieter_heute, r4=r4, bg_heute=bg, gs_heute=gs, auf_neu=auf,
-                    status=[z["status"] for z in Z], typ=[z["typ"] for z in Z], kinder=np.array([z["kinder"] for z in Z]), D=D)
+                    status=[z["status"] for z in Z], typ=[z["typ"] for z in Z], kinder=np.array([z["kinder"] for z in Z]), D=D,
+                    quint=quint, kons=kons, co2_dir=co2_dir, co2_ind=co2_ind, cum=cum)   # v5.7: für den Rechner (rechner_d.py)
     if nur_haushalte:
         return dict(dividende_vor_kinderanteil=D, bar_erwachsen=round(D * ME.TOPF), bar_kind=round(D * ME.S * ME.TOPF), zuschlag_faktor=round(f, 3), faelle=faelle,
                     co2_je_haushalt_monat=round(ww(co2) / 12), co2_dezile=co2_dez, boden_mehr_je_eigentuemer_monat=round(float((wv * p_own * boden_eig).sum() / (wv * p_own).sum()) / 12),

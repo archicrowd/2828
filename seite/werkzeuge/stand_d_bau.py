@@ -27,7 +27,7 @@ ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 _i = S.index('<div><h4>Impressum und Datenschutz</h4><p>')
 IMPRESSUM = S[_i:S.index('</p></div>', _i) + len('</p></div>')]          # für die Fassung zum Hochladen unverändert (Name nur im Impressum)
-VERSION = "v5.6.0"
+VERSION = "v5.7.0"
 AUS_UPLOAD = W / "seite" / "stand-d" / "de-hochladen.html"
 AUS = W / "seite" / "stand-d" / "de.html"
 e = html.escape
@@ -123,14 +123,18 @@ NEUCSS = """
 .ziele17::after{content:"";background:var(--paper)}
 .ziele17>div{background:var(--paper);display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 18px;align-items:start}
 .ziele17 .nr{width:88px;height:88px;display:grid;place-items:center;color:#fff;font:700 30px var(--disp)}.ziele17 img.sdg{display:block;width:88px;height:88px}.ziele17 img.sdg+.nr{display:none}
+.klapp{margin-top:20px;border-top:1px solid var(--line)}.klapp>summary{cursor:pointer;list-style:none;font:600 15px var(--disp);color:var(--accent);padding:14px 0}
+.klapp>summary::-webkit-details-marker{display:none}.klapp>summary::before{content:"▸ "}.klapp[open]>summary::before{content:"▾ "}.klapp>summary:hover{text-decoration:underline}
+.sdgzeile{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;margin-top:22px;padding-bottom:4px}.sdgk{flex:0 0 64px}.sdgk img{display:block;width:64px;height:64px}
+.sdgk b{display:grid;place-items:center;width:64px;height:64px;color:#fff;font:700 22px var(--disp)}.sdgk img+b{display:none}
 .ziele17 h3{font:700 16px var(--disp);margin:0 0 4px}.ziele17 p{margin:0;font-size:15px;line-height:1.5}
 </style>
 </head>"""
 ersetze("</head>", NEUCSS)
 ersetze('<nav class="titleblock"', '<p class="vorentwurf">Vorentwurf Stand D · ' + VERSION + ' · nicht veröffentlicht · Zahlen aus der geltenden Rechnung</p>\n<nav class="titleblock"')
 zwischen('<div class="tb-right">', '<span class="langsel">',
-         '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
-         '      <a class="opt" href="#chancen">Verteilung</a>\n      <a href="#ziele">17 Ziele</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
+         '<div class="tb-right">\n      <a href="#vorzeichen">Vorzeichenwechsel</a>\n      <a href="#ziele">17 Ziele</a>\n      <a href="#erbe">Großes Erbe</a>\n      <a class="opt" href="#konzept">Konstruktion</a>\n'
+         '      <a href="#rechner">Rechner</a>\n      <a class="opt" href="#chancen">Verteilung</a>\n      <a class="opt" href="#sicherungen">International</a>\n'
          '      <a class="opt" href="#offen">Mitmachen</a>\n      <span class="langsel">', inklusiv=True)
 
 # ---------------------------------------------------------------- Hero
@@ -221,10 +225,46 @@ zwischen('<div class="pos">Dividende</div>', '</div>\n      <div class="mass"><d
       <div class="mass"><div class="pos">Das starke Netz</div>''', inklusiv=True)
 ersetze("wer die Anpassung unterlässt, zahlt die Differenz in den Altlastenfonds.", "wer die Anpassung unterlässt, zahlt die Differenz an das Gemeinwesen.")
 
-# ---------------------------------------------------------------- Rechner: verborgen
-i = S.index('<section id="rechner">')
-j = S.index("</section>", i) + len("</section>")
-S = S[:i] + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n" + S[j:]
+# ---------------------------------------------------------------- Rechner auf Stand D (v5.7.0; Werte aus modell/rechner_d.py)
+RD = json.loads((AGG / "rechner_d.json").read_text(encoding="utf-8"))
+_k = S.index("Object.assign(D,") + len("Object.assign(D,")
+_obj, _end = json.JSONDecoder().raw_decode(S[_k:])
+_rr = _obj["rr"]
+assert _rr["jahre"] == RD["jahre"], "Jahre des Rechners weichen ab"
+_rr.update(div=RD["div"], topf=RD["topf"], zu=[RD["zuschlag_pct"]] * len(RD["jahre"]), zuschlag=RD["zuschlag_pct"],
+           co2=dict(dir=RD["co2"]["direkt_je_fuenftel_eur"], gr=RD["co2"]["grenzen_aeq"], ind=RD["co2"]["indirekt_je_euro_konsum"]),
+           boden=dict(c=RD["boden"]["eigentuemer_faktor"], mieter=RD["boden"]["mieter_vorteil_eur"]))
+S = S[:_k] + json.dumps(_obj, ensure_ascii=False) + S[_k + _end:]
+_a = S.index("function neuR(")
+_b = S.index("function rset()", _a)
+S = S[:_a] + """function neuR(i,b,e,k,j){const t=R.jahre.indexOf(j),DIV=R.div[t]*12*R.topf,EFF=R.eff[t],reg=j>=2035?'2035':'2028';
+  const brutto=b+R.weitergabe*R.ag[reg][i],st=estR(brutto+DIV)+(e-1)*estR(DIV),div=DIV*e+k*DIV*R.s,netto=brutto-st+div;
+  const konsum=kqR(netto)*netto,mm=konsum*((1+EFF/100)/(1+R.eff_alt/100)-1),mb=konsum*EFF/(100+EFF);
+  const ZU=R.zu[t],x=netto-mm-ZU/100*(st+mb),F=R.gb*(1+0.5*(e-1)+R.kw*k),auf=Math.max(0,F-div-R.anr*Math.max(0,x-div));
+  return {netto:x+auf-R.vorsorge*b,div:div,auf:auf,konsum:konsum};}
+""" + S[_b:]
+_a = S.index("function rechner(){")
+_b = S.index("if(D.rrs)", _a)
+S = S[:_a] + """function rechner(){const i=Math.max(0,Math.min(R.brutto.length-1,Math.round((+$('brutto').value-R.brutto[0])/R.schritt))),br=R.brutto[i],e=+val('erw'),k=+val('kin'),j=+$('rj').value;
+  const reg=j>=2035?'2035':'2028',h=R.heute[reg+'|'+e+'|'+k][i],n=neuR(i,br,e,k,j);
+  const aeq=h/(1+0.5*(e-1)+0.3*k),q=R.co2.gr.filter(g=>aeq>=g).length,co2=n.auf>0?0:R.co2.dir[q]+R.co2.ind*n.konsum;
+  const wohn=val('wohn')==='eigen'?-R.boden.c*Math.sqrt(Math.max(aeq,1)):R.boden.mieter,nn=n.netto-co2+wohn,d=nn-h;
+  const sg=x=>(x>=0?'+':'−')+eur(Math.abs(x));
+  $('bruttoval').textContent=eur(br);$('rjval').textContent=j;
+  $('r-st').textContent=eur(h/12);$('r-satz').textContent=eur(nn/12);$('r-soz').textContent=eur(n.div/12);$('r-cb').textContent=sg((wohn-co2)/12);$('r-mon').textContent=sg(d);
+  const hh=fill(e>1?T.js_erw_n:T.js_erw_1,{n:e})+(k?T.js_und+fill(k>1?T.js_kind_n:T.js_kind_1,{n:k}):'');
+  $('r-jahr').textContent=sg(d/12);$('r-jahrsub').textContent=fill(T.js_rechner_sub,{j:j,hh:hh});
+  const m=Math.max(h,nn,1);$('bi-st').style.width=h/m*100+'%';$('bi-dv').style.width=nn/m*100+'%';
+  $('b-st').textContent=eur(h/12);$('b-dv').textContent=eur(nn/12);}
+seg('wohn',rechner);
+""" + S[_b:]
+ersetze('<label class="lbl">Kinder</label>', '<label class="lbl">Wohnen</label>\n        <div class="seg" id="wohn"><button type="button" aria-pressed="true" data-v="miete">zur Miete</button><button type="button" aria-pressed="false" data-v="eigen">im Eigentum</button></div>\n        <label class="lbl">Kinder</label>')
+ersetze('darin Transformationsdividende des Haushalts</span><span class="v" id="r-soz"></span></div>',
+        'darin Dividende des Haushalts</span><span class="v" id="r-soz"></span></div>\n        <div class="res-row"><span class="k">darin CO₂-Preis und Wohnen (Grundsteuer, Bodenabgabe)</span><span class="v" id="r-cb"></span></div>')
+zwischen('<h2>Rechnen Sie selbst nach</h2>', '</p>',
+         '<h2>Rechnen Sie selbst nach</h2>\n    <p class="lede">Was Ihrem Haushalt im Goldenen Drittel mehr im Geldbeutel bleibt als heute – ohne Sozialabgaben auf den Lohn, mit Dividende, CO₂-Preis und Bodenabgabe.</p>')
+zwischen('<p class="fineprint">Heute: Lohnsteuer', '</p>',
+         f'<p class="fineprint">Heute: Lohnsteuer, Solidaritätszuschlag und Sozialbeiträge der Beschäftigten nach Recht 2026, Kindergeld, Bürgergeld (Wohngeld nicht gerechnet); ab 2035 Beitragssätze nach IGES-Projektion (eine Studie, Sekundärquelle). Goldenes Drittel (Stand D): 80 % der gesparten Arbeitgeberbeiträge im Lohn (bis zum Sechsfachen des Grundbedarfs), Tarif 0/11/19/25/33⅓ % auf Lohn und Dividende, keine Sozialbeiträge, eigene Vorsorge 10 % des Lohns aufs eigene Konto abgezogen, Mehrwertsteuer nach Label, Altlastendienst (ein Zehntel der Steuern, Zuschlag {de(RD["zuschlag_pct"], 1)} %). CO₂-Preis 150 € je Tonne: direkt nach Einkommensfünftel, indirekt über den Konsum; wer aufgestockt wird, erhält ihn im Grundbedarf ersetzt. Mietende sparen die heutige Umlage der Grundsteuer ({eur(RD["boden"]["mieter_vorteil_eur"])} im Jahr); Eigentümer zahlen die Bodenabgabe von 2 % (Schätzung nach Einkommen, Stundung ab 65). Die Dividende ist ein fester Anteil des Grundbedarfs und steigt nach der Fortschrittsregel. Weitere Erwachsene ohne eigenes Einkommen; Grundauskommen mit Anrechnung des eigenen Einkommens zur Hälfte. Heutige Kaufkraft; 2028 als Maßstab (Start 2035). Schätzung der Initiative; die Formel entspricht der Haushaltsrechnung auf 0,3 % genau.</p>')
 
 # ---------------------------------------------------------------- Ebenen: Kasten zur Dividende, 100-€-Regler verborgen
 zwischen('<h3>Warum eine Transformationsdividende?</h3>', '</div>\n    <div class="effects">',
@@ -265,6 +305,19 @@ ersetze('content="Höchstens ein Drittel auf jedes Einkommen, ein starkes Netz o
 # Kommunenrechner bleiben Teil des Konzepts, aber nicht auf der Seite; verborgen, weil die Skripte der Seite ihre Elemente suchen.
 verbergen('<section id="ebenen">', '</section>')
 verbergen('<section id="gemeinde">', '</section>')
+
+# Geldfluss: Einnahmen- und Ausgabenseite gleich hoch (Initiative, 20.12.2026): Abstände je Seite so, dass beide Säulen gleich lang sind
+_g0 = S.index("function zeichne(zustand){")
+_g1 = S.index("return svg;}", _g0)
+_z = S[_g0:_g1]
+_z = _z.replace("const g=el('g',{},svg);",
+                "const g=el('g',{},svg);\n  const nq=S.quellen.length,nz=S.ziele.length,sq=S.quellen.reduce((a,q)=>a+q[1],0),sz=S.ziele.reduce((a,q)=>a+q[1],0),"
+                "TOT=Math.max(sq,sz)*PX+(Math.max(nq,nz)-1)*PAD,GQ=(TOT-sq*PX)/Math.max(1,nq-1),GZ=(TOT-sz*PX)/Math.max(1,nz-1);", 1)
+_i1 = _z.index("y+=h+PAD;});")
+_z = _z[:_i1] + "y+=h+GQ;});" + _z[_i1 + len("y+=h+PAD;});"):]
+_i2 = _z.index("y+=h+PAD;});")
+_z = _z[:_i2] + "y+=h+GZ;});" + _z[_i2 + len("y+=h+PAD;});"):]
+S = S[:_g0] + _z + S[_g1:]
 
 # ---------------------------------------------------------------- Chancen: Verteilung nach Zehnteln statt Gini und Tabelle aus Stand C
 verbergen('<div class="bess">', 'an einer Stelle der Kommunen und Regionen</span></div></div>')
@@ -398,6 +451,62 @@ _ziele = S[_z0:_z1]
 S = S[:_z0] + S[_z1:]
 S = S.replace('<section id="erbe">', _grund + _ziele + '\n\n<section id="erbe">', 1)
 assert S.count('<section id="ziele">') == 1 and S.count('<section id="grundlagen">') == 1
+
+# ---------------------------------------------------------------- Aufklappbare Nebeninhalte und Reihenfolge (Initiative, 20.12.2026)
+def div_ende(text, start):
+    """Index hinter dem zum <div …> bei start gehörenden </div>."""
+    tiefe, i = 0, start
+    while True:
+        a_, b_ = text.find("<div", i), text.find("</div>", i)
+        if a_ != -1 and a_ < b_:
+            tiefe += 1; i = a_ + 4
+        else:
+            tiefe -= 1; i = b_ + 6
+            if tiefe == 0:
+                return i
+
+
+def klapp(abschnitt, anfang, hinweis, bis=None, inklusiv_bis=False):
+    """Packt im Abschnitt den Bereich ab `anfang` (ein <div …> oder bis zu `bis`) in ein aufklappbares Feld mit Hinweis."""
+    global S
+    a0 = S.index(f'<section id="{abschnitt}"')
+    i = S.index(anfang, a0)
+    if bis is None:
+        j = div_ende(S, i)
+    else:
+        j = S.index(bis, i) + (len(bis) if inklusiv_bis else 0)
+    S = S[:i] + f'<details class="klapp"><summary>{hinweis}</summary>' + S[i:j] + "</details>" + S[j:]
+
+
+klapp("grundlagen", '<div class="effects">', "Aufklappen: die neun Grundlagen im Einzelnen")
+klapp("ziele", '<div class="ziele17">', "Aufklappen: was das Konzept für jedes der 17 Ziele erreichen kann")
+klapp("chancen", '<div class="mass-grid">', "Aufklappen: Netz, Bildung, Forschung und Kommunen im Einzelnen")
+klapp("klub", '<h3 class="sub-h">Was die Gemeinschaft verbindet</h3>', "Aufklappen: was die Gemeinschaft verbindet", bis='\n  </div>\n</section>')
+klapp("erfahrung", '<div class="reg-grid"', "Aufklappen: sechs Beispiele aus anderen Ländern")
+klapp("gestern", '<div class="zwei-erbe">', "Aufklappen: ein Zehntel, Rückgabe der Beiträge, Rangfolge bei Knappheit", bis='\n  </div>\n</section>')
+# Zeile der 17 Symbole (eine Reihe, wie die Richtlinien es erlauben) über dem aufklappbaren Feld
+_zeile = '<div class="sdgzeile" role="list" aria-label="Die 17 Ziele">' + "".join(
+    f'<span class="sdgk" role="listitem"><img src="sdg/SDG{n}DE.jpg" width="64" height="64" alt="Ziel {n}: {e(t)}" onerror="this.remove()"><b style="background:{FARBEN[(n - 1) % 4]}">{n}</b></span>'
+    for n, (t, _) in enumerate(ZIELE, 1)) + "</div>"
+S = S.replace('<details class="klapp"><summary>Aufklappen: was das Konzept', _zeile + '<details class="klapp"><summary>Aufklappen: was das Konzept', 1)
+
+REIHE = ["problem", "vorzeichen", "grundlagen", "ziele", "erbe", "konzept", "rechner", "chancen", "geldfluss", "zeitpfad",
+         "sicherungen", "klub", "erfahrung", "gestern", "offen"]
+_vers = []
+for _h in ("ebenen", "gemeinde"):
+    _a0 = S.index(f'<div hidden class="stand-c-alt"><section id="{_h}"')
+    _a1 = S.index("</section></div>", _a0) + len("</section></div>")
+    _vers.append(S[_a0:_a1]); S = S[:_a0] + S[_a1:]
+_teile = {}
+_pos = S.index('<section id="problem"')
+for _id in REIHE:
+    _a0 = S.index(f'<section id="{_id}"')
+    _a1 = S.index("</section>", _a0) + len("</section>")
+    _teile[_id] = S[_a0:_a1]; S = S[:_a0] + S[_a1:]
+    if _a0 < _pos:
+        _pos -= _a1 - _a0
+S = S[:_pos] + "\n\n".join(_teile[_id] for _id in REIHE) + "\n" + "".join(_vers) + S[_pos:]
+assert all(S.count(f'<section id="{_id}"') == 1 for _id in REIHE)
 
 AUS.parent.mkdir(parents=True, exist_ok=True)
 AUS.write_text(S, encoding="utf-8")

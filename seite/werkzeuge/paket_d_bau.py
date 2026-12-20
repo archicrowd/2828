@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upload-Paket der deutschen Webseite Stand D (v5.6.0).
+"""Upload-Paket der deutschen Webseite Stand D (v5.7.0).
 
 Stellt zusammen, was auf dem Server die deutsche Seite (de.html, Stand C) ersetzt:
   de.html            aus seite/stand-d/de-hochladen.html (gebaut mit stand_d_bau.py; ohne Vorentwurf-Hinweis, Impressum wie bisher,
@@ -20,7 +20,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parents[2]
 QUELLE = W / "seite" / "stand-d" / "de-hochladen.html"
 SDG = W / "seite" / "stand-d" / "sdg"
-VERSION = "v5.6.0"
+VERSION = "v5.7.0"
 ZIEL = Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "paket-stand-d" / "de"
 SCHRIFTEN_ALT = W / "seite" / "stand-a-national" / "de.html"
 

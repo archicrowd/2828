@@ -6368,6 +6368,47 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 ---
 
+### v5.7.0 — Webseite: Einkommensrechner auf Stand D zurück, Reihenfolge der Abschnitte, Klappfelder, Flussbild beidseitig gleich hoch
+
+**Art der Änderung: MINOR (neues Rechenskript für die Seite; Webseite).** 20. Dezember 2026.
+
+**Auftrag der Initiative (20.12.2026):** Reihenfolge der Blöcke logischer; Flussdiagramm auf Einnahmen- und Ausgabenseite gleich hoch; unwichtigere Inhalte aufklappbar mit Hinweis; der Einkommensrechner soll zurück (der Vorentwurf hatte ihn, v5.2.0 hatte ihn verborgen, weil er noch auf Stand C rechnete).
+
+**Umsetzung:**
+- Neu `modell/rechner_d.py` (+ `rechner_d.toml`) → `daten/aggregate/rechner_d.json`. Es liefert dem Rechner der Seite die Werte von Stand D:
+  - Dividende je Erwachsenem vor Kinderanteil 241,42 € (2028 bis 2045), steigend bis 385,86 € (2060); Kaufkraft 2026; Topf-Faktor 0,948;
+  - Zuschlag des Altlastendienstes 9,859 % (aus szenario38 nach `setze`, wie stand_d);
+  - CO₂ direkt je Einkommensfünftel 221 / 298 / 375 / 415 / 456 € im Jahr, indirekt 0,00995 € je Euro Konsum (aus `co2_boden_haushalte`, Rückgabe `zeilen` um Fünftel, Konsum und CO₂ erweitert);
+  - Wohnen: Mieter sparen die heutige Umlage der Grundsteuer, 256 € im Jahr; Eigentümer zahlen die Bodenabgabe von 2 %, geschätzt 10,02 € × (Äquivalenzeinkommen)^0,5 im Jahr (Annahme der Haushaltsrechnung, Elastizität 0,5).
+  - Gegenprobe: Die Formel der Seite wird gegen `mikro_rentner_de.neu` für fünf Haushalte gerechnet. Abweichung −0,23 bis +0,11 % (größte bei 20.000 € allein). Die Seite nennt „auf 0,3 % genau“.
+- `seite/werkzeuge/stand_d_bau.py`:
+  - Rechner wieder sichtbar, gerechnet auf Stand D. Neu sind der Schalter Wohnen (zur Miete / im Eigentum) und die Zeile „darin CO₂-Preis und Wohnen“. Haushalte mit Aufstockung zahlen kein CO₂, weil der Grundbedarf es ersetzt. Das Jahr 2028 bleibt Maßstab (Start 2035, Kaufkraft 2026).
+  - Flussbild: Beide Spalten werden auf dieselbe Gesamthöhe gestreckt (heute 475,6 / 475,6 Pixel, Goldenes Drittel 446,7 / 446,7). Die Breite der Bänder bleibt proportional zum Anteil am BIP. Bisher war die Einnahmenseite um die neuen Schulden und Entgelte höher.
+  - Reihenfolge: Ausgangslage → Vorzeichenwechsel → Grundlagen → 17 Ziele → großes Erbe → Konzept → Rechner → Verteilung → Geldfluss → Zeitpfad → Spielregeln und Karte → Gemeinschaft → Erfahrungen → Altlasten → Mitmachen. Davor stand der Rechner nicht auf der Seite, die Verteilung kam nach dem Geldfluss, und die Gemeinschaft stand hinter den Erfahrungen.
+  - Aufklappbar mit Hinweis „Aufklappen: …“ (sechs Felder): die neun Grundlagen, die Beschreibung der 17 Ziele, Netz/Bildung/Forschung/Kommunen, was die Gemeinschaft verbindet, Beispiele anderer Länder, Einzelheiten der Altlasten. Über den 17 Zielen steht eine Zeile mit allen 17 Symbolen, vollständig und unverändert.
+  - Navigation ergänzt um „Rechner“.
+- Upload-Paket v5.7.0 neu gebaut (`../paket-stand-d/Webseite-v5.7.0-de.zip`).
+
+**Geprüft:** Browsertest 1280 und 400 Pixel ohne Seitenfehler und ohne waagerechten Bildlauf. Fälle 2028 (Kaufkraft 2026, monatlich, mehr im Geldbeutel):
+- 42.000 € allein zur Miete +498 €;
+- 42.000 € allein im Eigentum +337 €;
+- 20.000 € allein +252 €;
+- 60.000 € Paar mit zwei Kindern +267 €, im Jahr 2060 +893 €.
+
+**Grenzen:**
+- Der Rechner ist eine Formel auf Grundlage der synthetischen Mikrosimulation, keine Einzelfallberechnung.
+- Die Bodenabgabe der Eigentümer ist eine Schätzung nach Einkommen; der tatsächliche Bodenwert ist nicht bekannt.
+- Die Nicht-Inanspruchnahme heute ist nicht abgebildet; der Rechner nimmt volle Inanspruchnahme an.
+- Stand D ist nicht geprüft. Die Symbole fehlen weiter (R45).
+
+**Datenquelle:** keine neue; Werte aus stand_d, szenario38, co2_boden_haushalte, regel_boden und mikro_rentner_de.
+
+**Bewegte Zahl:** keine geltende Kennzahl. Neu ausgewiesen: Rechnerwerte, Beispiel 42.000 € allein zur Miete +498 € im Monat (2028, Kaufkraft 2026); Gegenprobe ≤ 0,23 %.
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
