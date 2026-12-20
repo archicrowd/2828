@@ -6473,6 +6473,51 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 **Wodurch aufgefallen:** Auftrag der Initiative.
 
+### v5.9.0 — Webseite Stand D in sechs Sprachen (en, fr, it, es, pl neu), mit den Zahlen der Länderrechnung
+
+**Art der Änderung: MINOR (Webseite).** 20. Dezember 2026.
+
+**Auftrag der Initiative (20.12.2026):** „Lege die verschiedenen Sprachen als Webseiten neu an.“ Entschieden: mit Länderzahlen (v5.8.0).
+
+**Umsetzung:**
+- `seite/werkzeuge/stand_d_bau.py` hat einen Länder-Modus (`STAND_D_LAND` = FR, IT, ES, PL oder EU30). Er baut die deutsche Zwischenfassung mit den Zahlen des Landes aus `stand_d_laender.json`:
+  - Anteil am Grundbedarf, Dividendenpaket, Pfad bis 2060, Anteilsrente q, Jahr unter 60 %, Rentenbeispiel ohne Altersausgleich;
+  - Rechner mit dem heutigen System des Landes (Raster der Länderseiten) und den Stand-D-Werten des Landes; en mit Länderwahl DE/FR/IT/ES/PL in Euro;
+  - ein Kasten mit den Anteilen der Beschäftigten mit mehr im Land;
+  - Verteilung nach Zehnteln, Geldfluss und Vorzeichenwechsel bleiben als „Beispiel Deutschland“ gekennzeichnet, weil es sie nur für Deutschland gibt.
+  Ohne `STAND_D_LAND` bleibt die deutsche Seite unverändert (geprüft: nur die Versionsnummer ändert sich).
+- Neu `seite/werkzeuge/stand_d_sprachen.py`: übersetzt die Zwischenfassung Token für Token.
+  - Unveränderte Teile aus Stand C kommen aus der vorhandenen Sprachfassung von Stand C (Seiten strukturgleich; dort Zahlen des Landes, die Stand D nicht geändert hat, etwa Tarifstufen und Gemeindeformel).
+  - Neue Texte kommen aus `seite/werkzeuge/sprachen_d/<sprache>.json` (je etwa 185 Texte; Zahlen werden beim Nachschlagen durch Platzhalter ersetzt und im Format der Sprache wieder eingesetzt).
+  - Fehlt eine Übersetzung, bricht der Bau mit Liste ab.
+  - Je Sprache entstehen ein Vorentwurf und eine Fassung zum Hochladen.
+- Upload-Paket `../paket-stand-d/Webseite-v5.9.0.zip` mit allen sechs Sprachen und Ordner `sdg/` (Symbole je Sprache, `SDG<n><SPRACHE>.jpg`).
+
+**Länderwerte auf den Seiten (2028, Kaufkraft 2026; Beispiel alleinstehend am Durchschnittslohn des Landes, mehr im Monat):**
+- Frankreich: Paket 534 € (bar 98 €), Anteil 10,6 %, q 67,4 %; Beispiel 287 €;
+- Italien: Paket 455 € (bar 155 €), Anteil 18,9 %, q 57,6 %; Beispiel 397 €;
+- Spanien: Paket 415 € (bar 129 €), Anteil 17,0 %, q 84,7 %; Beispiel 262 €;
+- Polen: Paket 281 € (bar 114 €), Anteil 18,1 %, q 100,0 %; Beispiel 894 zł;
+- Englische Fassung: Mittel der 30 Staaten (Paket 508 €, bar 147 €), Rechner mit Länderwahl.
+
+**Geprüft:**
+- Browsertest aller fünf Seiten bei 1280 und 400 Pixel: keine Seitenfehler, kein waagerechter Bildlauf.
+- Rechner und Dividendenpaket zeigen die Werte der Länderrechnung; in Polen in Złoty.
+- Suche nach deutschen Resten im sichtbaren Text ohne Befund (außer „Länder“ als Eigenname im Geldfluss).
+
+**Grenzen:**
+- Die Übersetzungen sind maschinell (Claude) und muttersprachlich gegenzulesen (wie B16).
+- Die Namen der 17 Ziele sind die offiziellen Kurzbezeichnungen nach Gedächtnis, an der Quelle zu prüfen.
+- Die Symbole fehlen in allen Sprachen (R45).
+- Zahlen der Länder sind Prüfrechnung (R46).
+- Konzept, Kurzfassung, Working Paper und Forschungsseite stehen weiter auf Stand C (R34).
+
+**Datenquelle:** keine neue.
+
+**Bewegte Zahl:** keine (Darstellung).
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung

@@ -1,4 +1,4 @@
-# Projektsteuerung TAX 28:28 (Stand v5.7.0, 20. Dezember 2026)
+# Projektsteuerung TAX 28:28 (Stand v5.9.0, 20. Dezember 2026)
 
 Maßgeblich ist das private Repository `archicrowd/2828` (main). Der Projektraum „2525" spiegelt Logbuch
 Band I bis III und diese Anleitung; der Abgleich geschieht von Hand.
@@ -20,15 +20,18 @@ Autorin des Konzepts: Initiative 28:28 (Name nur im Impressum der Webseite). Liz
   - v5.4 Zeitplan, zwei Ebenen;
   - v5.5 Regeln E31/E32a im Grundsystem, Besitzstand am Boden im Deckel, zwei Schichten der Verteilung, Korrektur 101;
   - v5.6 Webseite: Grundlagen und 17 Ziele vor dem Erbe, Fassung zum Hochladen;
-  - v5.7 Webseite: Einkommensrechner auf Stand D (`modell/rechner_d.py`), Reihenfolge, Klappfelder, Flussbild gleich hoch.
+  - v5.7 Webseite: Einkommensrechner auf Stand D (`modell/rechner_d.py`), Reihenfolge, Klappfelder, Flussbild gleich hoch; v5.7.1 Nachprüfung 4. Etappe beantwortet;
+  - v5.8 Stand D je Land (`modell/stand_d_laender.py`), Korrektur 102;
+  - v5.9 Webseite in sechs Sprachen auf Stand D (`seite/werkzeuge/stand_d_sprachen.py`, Übersetzungen in `seite/werkzeuge/sprachen_d/`).
 - **Offen** (Logbuch Band III, Abschnitt 7):
-  - R34 Dokumente auf Stand D (Konzept, Working Paper, Forschungsseite, Sprachen; Rechner DE seit v5.7.0 auf Stand D);
+  - R34 Dokumente auf Stand D (Konzept, Working Paper, Forschungsseite; Webseite in sechs Sprachen seit v5.9.0 auf Stand D);
+  - R46 Länderrechnung Stand D vertiefen;
   - R36 Rest im Haushalt DE;
   - R38 Treffgenauigkeit;
   - R39 Umstellung auf Start 2035;
   - R41/R42 Arbeit im Alter;
   - R43/R44 Darstellung und Baukasten.
-- Webseitenentwurf: `seite/werkzeuge/stand_d_bau.py` → `seite/stand-d/de.html` (nicht veröffentlicht), Fassung zum Hochladen `seite/stand-d/de-hochladen.html`, Paket `seite/werkzeuge/paket_d_bau.py`.
+- Webseitenentwurf: `seite/werkzeuge/stand_d_bau.py` → `seite/stand-d/de.html` (nicht veröffentlicht), Fassung zum Hochladen `seite/stand-d/de-hochladen.html`, Sprachfassungen `seite/werkzeuge/stand_d_sprachen.py` → `seite/stand-d/<sprache>.html`, Paket `seite/werkzeuge/paket_d_bau.py` (sechs Sprachen).
 
 ## Vorläufer: Stand C (bis v4.109)
 **Stand C „Das Goldene Drittel“** war bis v4.109 geltend (Skripte im README, Abschnitt „Aktueller Stand“). **v4.97 (16.11.2026):** belegte Einnahmen (`modell/deckung_belegt.py`) und Regeln vom 16.11.2026 (Satz ein Drittel, Grundbedarf im Tarif 12.072 €, Label 7/13/19/27 mit Stufenwanderung, Erbschaftsfreibetrag 2 × Grundbedarf, Stundungskredit Elternhaus 1 % bis 20 Jahre); Dividende DE 245 € je Erwachsenem 2028 (Kaufkraft 2026), Fondsbeitrag 5,32 % BIP; Rentnerhaushalte mit mehr 23,1 % (R16 offen). **v4.98:** Kurzdarstellung mit Varianten (`projekt/Kurzdarstellung-Rentner-Unternehmen-CO2-2026-11-16.md`): Ursache der Rentnerverluste ist vor allem das Label (Korrektur 94), Empfehlung Altersausgleich R4; CO₂-Position um 0,38 % BIP zu hoch (freie Zuteilung), Empfehlung nationale Abgabe K2; Entscheidungen offen. **v4.99:** Strukturanalyse Einnahmen (Arbeit, Kapital, Konsum) und Ausgaben (Gemeinwesen, Unterstützung, Verwaltung), heute gegen Goldenes Drittel (`projekt/Strukturanalyse-Einnahmen-Ausgaben-2026-11-18.md`): Dividende ist Restgröße (3,33 → 0,67 % BIP bis 2060), Lenkungsabgaben 2,8 % BIP fallen weg, Kapital statisch, Verwaltung der Staatsebene nicht abgebildet (−2,2 % BIP gegen DE); Empfehlungen S1–S7 offen. **v4.100:** Quote mit Puffer und steigender Dividende (`projekt/Quote-und-Wirkungslogik-2026-11-18.md`): erst Regel L (Lenkungsabgaben an den Fonds, Dividende erhält barwertgleiche 1,24 % BIP) und Glättung, dann Satz 37 % (Label fest; Dividende 100 → 137 € bis 2060) bzw. 40 % mit Staatsebene; Wirkungslogik nach UNDG 2017: Register der Annahmen und Risiken empfohlen. **v4.101:** Szenario 38 (`projekt/Szenario-38-2026-11-18.md`): Regel L, Puffer, Glättung, Altersausgleich R4, CO₂ K2 bei 38 % → Dividende 150 → 207 € (2028–2060; geltend 245 → 104 €), Last mit Vorsorge 42,1 % BIP, 2028 haben 52 % der Haushalte mehr (geltend 63 %), Rentner mit R4 64 %; Korrektur 95 (v4.100 ohne Netz-Rückwirkung, Dividenden zu niedrig; 37 % berichtigt 163 → 224 €). **v4.102:** Dynamik je Satz (`projekt/Dynamik-und-Satz-2026-11-21.md`): 38 % bremst die Belebung (BIP +0,9 % statt +2,7 % auf Dauer; Grenzbelastung 55.000 € 47,0 % = heute); Szenario 38 mit eigener Dynamik 142 → 196 €; Korrektur 96 (geltende Dynamik auf Eingaben v4.84, Umstellung auf v4.97 kostet 4–6 € Dividende, Beschluss offen). **v4.103:** Stabile Dividende als Maxime (`projekt/Stabile-Dividende-Stellschrauben-2026-11-21.md`): ½ Grundbedarf (516 €) fehlen 5–6,7 % BIP; Paket A (Boden 1,5 %, Subventionen, CO₂ 150, Gesundheit digital, Staatsebene digital, Bürokratie digital) trägt dauerhaft 16 % des Grundbedarfs (165 → 182 €), Paket D 22,5 % (233 → 256 €); Vorschlag Maxime „fester Anteil, nie sinkend, steigt mit der Rücklage bis ½“. **v4.104:** Beschluss der Initiative: Dividende als Paket (Netz + Baranteil ≥ 100 € für Erwachsene und Kinder), kommuniziert mit dem Gesamtwert. Modell E (`projekt/Modell-E-Dividendenpaket-2026-11-21.md`): Gesamtwert 781 € (bar 337, Netz 444) je Erwachsenem 2028, fester Anteil 34,5 % des Grundbedarfs, mit Fortschrittsregel ½ bis 2060; Stresstests: Baranteil stets ≥ 197 €; größtes Risiko Fondszins (3,5 % → 26,8 %). Der folgende Absatz beschreibt den Vorläufer Stand B.

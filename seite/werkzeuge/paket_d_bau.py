@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Upload-Paket der deutschen Webseite Stand D (v5.7.0).
+"""Upload-Paket der Webseite Stand D in sechs Sprachen (v5.9.0; bis v5.7.0 nur deutsch).
 
-Stellt zusammen, was auf dem Server die deutsche Seite (de.html, Stand C) ersetzt:
-  de.html            aus seite/stand-d/de-hochladen.html (gebaut mit stand_d_bau.py; ohne Vorentwurf-Hinweis, Impressum wie bisher,
-                     Schriften aus fonts/ auf dem Server)
-  sdg/SDG<n>DE.jpg   die 17 offiziellen Symbole (deutsche Fassung UNRIC), soweit in seite/stand-d/sdg/ vorhanden
+Stellt zusammen, was auf dem Server die Seiten von Stand C ersetzt:
+  de.html, en.html, fr.html, it.html, es.html, pl.html   aus seite/stand-d/<sprache>-hochladen.html (stand_d_bau.py, stand_d_sprachen.py;
+                     ohne Vorentwurf-Hinweis, Impressum wie bisher, Schriften aus fonts/ auf dem Server)
+  sdg/SDG<n><SPRACHE>.jpg   die offiziellen Symbole der 17 Ziele je Sprache, soweit in seite/stand-d/sdg/ vorhanden
   LIESMICH-HOCHLADEN.txt
-Nicht im Paket: fonts/ (liegt auf dem Server; geprüft wird, dass die Seite nur dort vorhandene Schriften verlangt), die übrigen
-Sprachfassungen (stehen weiter auf Stand C, R34).
+Nicht im Paket: fonts/ (liegt auf dem Server; geprüft wird, dass die Seiten nur dort vorhandene Schriften verlangen).
 
 Aufruf: python3 seite/werkzeuge/paket_d_bau.py [Zielordner]   (Vorgabe: ../paket-stand-d neben dem Repository; im Repository meldet die Projektprüfung den Ordner als verwaist)
 """
@@ -18,47 +17,51 @@ import zipfile
 from pathlib import Path
 
 W = Path(__file__).resolve().parents[2]
-QUELLE = W / "seite" / "stand-d" / "de-hochladen.html"
 SDG = W / "seite" / "stand-d" / "sdg"
-VERSION = "v5.7.0"
-ZIEL = Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "paket-stand-d" / "de"
+VERSION = "v5.9.0"
+SPRACHEN = ("de", "en", "fr", "it", "es", "pl")
+ZIEL = Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "paket-stand-d" / "seite"
 SCHRIFTEN_ALT = W / "seite" / "stand-a-national" / "de.html"
 
 
 def main() -> int:
-    html = QUELLE.read_text(encoding="utf-8")
     muster = re.compile(r"url\('(fonts/[^']+)'\)")
     alt = set(muster.findall(SCHRIFTEN_ALT.read_text(encoding="utf-8")))
-    neu = set(muster.findall(html))
-    if not neu <= alt:
-        sys.exit(f"FEHLER: de.html verlangt Schriften, die auf dem Server fehlen könnten: {sorted(neu - alt)}")
-    if "fonts.googleapis" in html or 'class="vorentwurf"' in html:
-        sys.exit("FEHLER: Fassung zum Hochladen enthält noch Vorentwurf-Bestandteile")
-    verlangt = sorted(set(re.findall(r'src="(sdg/SDG\d+DE\.jpg)"', html)))
-    vorhanden = sorted(p.name for p in SDG.glob("SDG*DE.jpg"))
     if ZIEL.exists():
         shutil.rmtree(ZIEL)
     (ZIEL / "sdg").mkdir(parents=True)
-    shutil.copy2(QUELLE, ZIEL / "de.html")
-    for n in vorhanden:
-        shutil.copy2(SDG / n, ZIEL / "sdg" / n)
-    fehlt = 17 - len(vorhanden)
+    fehlen = {}
+    for sp in SPRACHEN:
+        quelle = W / "seite" / "stand-d" / f"{sp}-hochladen.html"
+        html = quelle.read_text(encoding="utf-8")
+        neu = set(muster.findall(html))
+        if not neu <= alt:
+            sys.exit(f"FEHLER: {sp}.html verlangt Schriften, die auf dem Server fehlen könnten: {sorted(neu - alt)}")
+        if "fonts.googleapis" in html or 'class="vorentwurf"' in html:
+            sys.exit(f"FEHLER: {sp}.html enthält noch Vorentwurf-Bestandteile")
+        shutil.copy2(quelle, ZIEL / f"{sp}.html")
+        verlangt = sorted(set(re.findall(r'src="sdg/(SDG\d+[A-Z]{2}\.jpg)"', html)))
+        for n in verlangt:
+            if (SDG / n).exists():
+                shutil.copy2(SDG / n, ZIEL / "sdg" / n)
+        fehlen[sp] = [n for n in verlangt if not (SDG / n).exists()]
     (ZIEL / "LIESMICH-HOCHLADEN.txt").write_text(
-        f"Das Goldene Drittel – deutsche Seite Stand D ({VERSION})\n\n"
-        "1. de.html ersetzt die bisherige de.html im Wurzelverzeichnis der Seite.\n"
-        "2. Ordner sdg/ neben de.html hochladen (17 Symbole der Ziele, deutsche Fassung UNRIC, unverändert).\n"
+        f"Das Goldene Drittel – Webseite Stand D in sechs Sprachen ({VERSION})\n\n"
+        "1. de.html, en.html, fr.html, it.html, es.html und pl.html ersetzen die bisherigen Dateien im Wurzelverzeichnis der Seite.\n"
+        "2. Ordner sdg/ neben die Seiten hochladen (Symbole der 17 Ziele je Sprache, unverändert: SDG<n>DE.jpg, SDG<n>EN.jpg usw.).\n"
         "3. fonts/ bleibt auf dem Server unverändert.\n"
-        "4. Die übrigen Sprachfassungen (en, fr, it, es, pl) stehen weiter auf Stand C und zeigen andere Zahlen.\n\n"
-        + (f"ACHTUNG: {fehlt} Symbole fehlen; die Seite zeigt dort Nummernfelder.\n" if fehlt else "Alle 17 Symbole enthalten.\n"),
+        "4. Die Zahlen der Sprachfassungen stammen aus der Länderrechnung (stand_d_laender, Prüfrechnung); en zeigt das Mittel der 30 Staaten\n"
+        "   und einen Rechner mit Länderwahl. Übersetzungen maschinell, muttersprachlich gegenzulesen.\n\n"
+        + "".join(f"ACHTUNG {sp}: {len(f)} Symbole fehlen; die Seite zeigt dort Nummernfelder.\n" for sp, f in fehlen.items() if f),
         encoding="utf-8")
     dateien = sorted(p for p in ZIEL.rglob("*") if p.is_file())
-    zipname = ZIEL.parent / f"Webseite-{VERSION}-de.zip"
+    zipname = ZIEL.parent / f"Webseite-{VERSION}.zip"
     with zipfile.ZipFile(zipname, "w", zipfile.ZIP_DEFLATED) as z:
         for p in dateien:
             z.write(p, p.relative_to(ZIEL))
     for p in dateien:
         print(f"{p.relative_to(ZIEL)!s:<30}{p.stat().st_size:>9} Bytes")
-    print(f"Schriften geprüft ({len(neu)} verlangt, alle auf dem Server). Symbole: {len(vorhanden)} von 17 (verlangt in de.html: {len(verlangt)}). Paket: {zipname}")
+    print(f"Schriften geprüft (alle auf dem Server). Fehlende Symbole je Sprache: { {k: len(v) for k, v in fehlen.items()} }. Paket: {zipname}")
     return 0
 
 

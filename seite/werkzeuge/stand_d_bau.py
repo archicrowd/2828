@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Webseite Stand D, deutscher Vorentwurf, zweite Fassung (v5.1.0).
+"""Webseite Stand D, deutscher Vorentwurf (v5.1.0), mit Länder-Modus für die Sprachfassungen (v5.9.0).
 
 Grundlage ist die vorhandene Seite seite/stand-c/de.html (Aufbau, Gestaltung, Grafiken: Stufentarif, Label, Ebenen, Geldfluss, Kommunenrechner,
 Weltkarte der Teilnehmerstaaten, Vereinte Nationen). Dieses Skript übernimmt sie und ändert Abschnitt für Abschnitt:
@@ -15,11 +15,16 @@ Weltkarte der Teilnehmerstaaten, Vereinte Nationen). Dieses Skript übernimmt si
 Elemente mit Zahlen aus Stand C, die Skripte der Seite brauchen (Rechner, 100-€-Regler, alter Zeitpfad, Gini), bleiben verborgen im Dokument.
 Zahlen aus stand_d.json und haushaltsplan_d.json. Ausgabe: seite/stand-d/de.html (nicht veröffentlicht, ohne Impressum).
 """
+import copy
 import html
 import json
+import os
 from pathlib import Path
 
-W = Path(__file__).resolve().parents[2]
+W = Path(os.environ.get("TAX2828", Path(__file__).resolve().parents[2]))
+# Länder-Modus (v5.9.0): STAND_D_LAND = FR, IT, ES, PL oder EU30 baut die deutsche Zwischenfassung mit den Zahlen des Landes
+# (stand_d_laender.json); stand_d_sprachen.py übersetzt sie. ⟦LAND⟧ und ⟦HEUTE⟧ sind Platzhalter für die Übersetzung.
+LAND = os.environ.get("STAND_D_LAND") or None
 AGG = W / "daten" / "aggregate"
 SD = json.loads((AGG / "stand_d.json").read_text(encoding="utf-8"))
 HP = json.loads((AGG / "haushaltsplan_d.json").read_text(encoding="utf-8"))
@@ -27,9 +32,9 @@ ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 _i = S.index('<div><h4>Impressum und Datenschutz</h4><p>')
 IMPRESSUM = S[_i:S.index('</p></div>', _i) + len('</p></div>')]          # für die Fassung zum Hochladen unverändert (Name nur im Impressum)
-VERSION = "v5.7.0"
+VERSION = "v5.9.0"
 AUS_UPLOAD = W / "seite" / "stand-d" / "de-hochladen.html"
-AUS = W / "seite" / "stand-d" / "de.html"
+AUS = Path(os.environ["STAND_D_AUS"]) if LAND else W / "seite" / "stand-d" / "de.html"
 e = html.escape
 
 g, a, hh = SD["grundsystem"], SD["altlastendienst"], SD["haushalte"]
@@ -40,6 +45,7 @@ vz = HP["vorzeichen"]
 _q, _p = SD["altlastendienst"]["anteilsrente_q"], SD["parameter"]["altlastendienst"]["politischer_anteil"]
 BSP = dict(rente=1500, beitrag=round(1500 * (1 - _p) * _q), div=SD["grundsystem"]["paket"]["2028"]["bar_erwachsen"], r4=55)   # R4: 55 € je Person (co2_boden_haushalte.toml)
 BSP["summe"] = BSP["beitrag"] + BSP["div"] + BSP["r4"]
+CUR = "€"
 
 
 def de(x, n=0):
@@ -48,7 +54,39 @@ def de(x, n=0):
 
 
 def eur(x):
+    return de(x) + " " + CUR
+
+
+def eur_de(x):
+    """Beträge des deutschen Beispiels (Mikrosimulation) bleiben in Euro."""
     return de(x) + " €"
+
+
+if LAND:
+    LJ = json.loads((AGG / "stand_d_laender.json").read_text(encoding="utf-8"))["staaten"]
+    LX = LJ[LAND]
+    FXL = LX.get("fx", 1.0)
+    CUR = "zł" if LAND == "PL" else "€"
+    g, a = copy.deepcopy(g), copy.deepcopy(a)
+    g["anteil_fest_pct"] = LX["anteil_pct"]["2028"]
+    _bar, _kind, _netz = (round(LX[k]["2028"] * FXL) for k in ("dividende_bar_erwachsen_eur", "dividende_bar_kind_eur", "netz_je_einwohner_eur"))
+    if "rechner" in LX:      # Baranteil wie im Rechner (ungerundet aus der Dividende vor Kinderanteil, in Landeswährung)
+        _bar = round(LX["rechner"]["div"][0] * LX["rechner"]["topf"])
+        _kind = round(LX["rechner"]["div"][0] * LX["rechner"]["topf"] * 0.8)
+    p28 = dict(p28, bar_erwachsen=_bar, bar_kind=_kind, netz_x_je_einwohner=_netz, gesamt_erwachsen=_bar + _netz, gesamt_kind=_kind + _netz)
+    p60 = dict(p60, bar_erwachsen=round(LX["rechner"]["div"][-1] * LX["rechner"]["topf"]) if "rechner" in LX else round(LX["dividende_bar_erwachsen_eur"]["2060"] * FXL))
+    g["fortschritt"] = [[int(j), v] for j, v in LX["anteil_pfad_pct"].items()]
+    g["drittel_erreicht"] = next((j for j, v in g["fortschritt"] if v >= 33.3), None)
+    if LAND == "EU30":
+        _q = LX["altlastendienst"]["anteilsrente_q_bip_gewichtet"]
+        a.update(anteilsrente_q=_q, unter_60=2098)
+        _r0 = round(1500 * LX["grundbedarf_monat_eur"] / LJ["DE"]["grundbedarf_monat_eur"] / 50) * 50
+        BSP = dict(rente=_r0, beitrag=round(_r0 * (1 - _p) * _q), div=_bar, r4=None)
+    else:
+        a.update(anteilsrente_q=LX["altlastendienst"]["anteilsrente_q"], unter_60=LX["altlastendienst"]["unter_60"])
+        _rb = LX["rentenbeispiel"]
+        BSP = dict(rente=_rb["anspruch"], beitrag=_rb["rente_aus_beitraegen"], div=_bar, r4=None)
+    BSP["summe"] = BSP["beitrag"] + BSP["div"]
 
 
 def _finde(alt):
@@ -190,7 +228,7 @@ vorzeichen = f'''
         <div class="gross">{eur(p28["gesamt_erwachsen"])}</div>
         <div class="st"><i style="width:{p28["bar_erwachsen"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i><i style="width:{p28["netz_x_je_einwohner"] / p28["gesamt_erwachsen"] * 100:.1f}%"></i></div>
         <dl><dt>auf Ihr Konto, ohne Antrag</dt><dd>{eur(p28["bar_erwachsen"])}</dd><dt>Gesundheit, Pflege, Absicherung</dt><dd>{eur(p28["netz_x_je_einwohner"])}</dd><dt>je Kind, davon auf das Konto</dt><dd>{eur(p28["gesamt_kind"])} · {eur(p28["bar_kind"])}</dd></dl>
-        <p class="fineprint" style="margin-top:14px">Kaufkraft 2026, Deutschland. Gesundheit, Pflege und Absicherung als Wert je Einwohner, keine Auszahlung. Der Baranteil ist ein fester Anteil des Grundbedarfs ({de(g["anteil_fest_pct"], 1)} %): Er sinkt nie und steigt mit dem Fortschritt; Ziel ist ein Drittel.</p>
+        <p class="fineprint" style="margin-top:14px">Kaufkraft 2026, {"⟦LAND⟧" if LAND else "Deutschland"}. Gesundheit, Pflege und Absicherung als Wert je Einwohner, keine Auszahlung. Der Baranteil ist ein fester Anteil des Grundbedarfs ({de(g["anteil_fest_pct"], 1)} %): Er sinkt nie und steigt mit dem Fortschritt; Ziel ist ein Drittel.</p>
       </div>
     </div>
   </div>
@@ -234,7 +272,32 @@ assert _rr["jahre"] == RD["jahre"], "Jahre des Rechners weichen ab"
 _rr.update(div=RD["div"], topf=RD["topf"], zu=[RD["zuschlag_pct"]] * len(RD["jahre"]), zuschlag=RD["zuschlag_pct"],
            co2=dict(dir=RD["co2"]["direkt_je_fuenftel_eur"], gr=RD["co2"]["grenzen_aeq"], ind=RD["co2"]["indirekt_je_euro_konsum"]),
            boden=dict(c=RD["boden"]["eigentuemer_faktor"], mieter=RD["boden"]["mieter_vorteil_eur"]))
+if LAND:
+    # Rechner des Landes: heutiges System aus dem Raster der Länderseiten, Werte von Stand D aus stand_d_laender.json
+    import contextlib, importlib.util, io
+    _spec = importlib.util.spec_from_file_location("db_d", W / "seite" / "werkzeuge" / "drittel_bau.py")
+    DB = importlib.util.module_from_spec(_spec)
+    with contextlib.redirect_stdout(io.StringIO()):
+        _spec.loader.exec_module(DB)
+
+    def rr_stand_d(c, in_eur):
+        r = DB.rr_de() if c == "DE" else DB.rr_land(c, in_eur=in_eur)
+        x = LJ[c]["rechner"]
+        f = 1 / LJ[c].get("fx", 1.0) if (in_eur and c == "PL") else 1.0
+        r.update(div=[round(v * f, 2) for v in x["div"]], topf=x["topf"], zu=x["zu"], zuschlag=x["zu"][0],
+                 co2=dict(dir=[round(v * f, 1) for v in x["co2"]["dir"]], gr=[round(v * f) for v in x["co2"]["gr"]], ind=x["co2"]["ind"]),
+                 boden=dict(c=round(x["boden"]["c"] * f ** 0.5, 4), mieter=x["boden"]["mieter"]))
+        return r
+    if LAND == "EU30":
+        _obj["rrs"] = {c: rr_stand_d(c, True) for c in ("DE", "FR", "IT", "ES", "PL")}
+        _obj["rr"] = _obj["rrs"]["DE"]
+    else:
+        _obj["rr"] = rr_stand_d(LAND, False)
 S = S[:_k] + json.dumps(_obj, ensure_ascii=False) + S[_k + _end:]
+if LAND == "EU30":
+    _kn = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-v="{c}">{n}</button>' for i, (c, n) in enumerate(
+        (("DE", "Deutschland"), ("FR", "Frankreich"), ("IT", "Italien"), ("ES", "Spanien"), ("PL", "Polen"))))
+    ersetze('<label class="lbl" for="brutto">', f'<label class="lbl">Land für den Vergleich</label><div class="seg" id="rland">{_kn}</div><label class="lbl" for="brutto">')
 _a = S.index("function neuR(")
 _b = S.index("function rset()", _a)
 S = S[:_a] + """function neuR(i,b,e,k,j){const t=R.jahre.indexOf(j),DIV=R.div[t]*12*R.topf,EFF=R.eff[t],reg=j>=2035?'2035':'2028';
@@ -263,7 +326,15 @@ ersetze('darin Transformationsdividende des Haushalts</span><span class="v" id="
         'darin Dividende des Haushalts</span><span class="v" id="r-soz"></span></div>\n        <div class="res-row"><span class="k">darin CO₂-Preis und Wohnen (Grundsteuer, Bodenabgabe)</span><span class="v" id="r-cb"></span></div>')
 zwischen('<h2>Rechnen Sie selbst nach</h2>', '</p>',
          '<h2>Rechnen Sie selbst nach</h2>\n    <p class="lede">Was Ihrem Haushalt im Goldenen Drittel mehr im Geldbeutel bleibt als heute – ohne Sozialabgaben auf den Lohn, mit Dividende, CO₂-Preis und Bodenabgabe.</p>')
-zwischen('<p class="fineprint">Heute: Lohnsteuer', '</p>',
+FEIN_LAND = ('<p class="fineprint">Heute: ⟦HEUTE⟧ Goldenes Drittel (Stand D): 80 % der gesparten Arbeitgeberbeiträge im Lohn (bis zum Sechsfachen des Grundbedarfs), '
+             'Tarif 0/11/19/25/33⅓ % am Grundbedarf des Landes auf Lohn und Dividende, keine Sozialbeiträge, eigene Vorsorge 10 % des Lohns aufs eigene Konto abgezogen, '
+             f'Mehrwertsteuer nach Label, Altlastendienst (ein Zehntel der Steuern, Zuschlag {de(RD["zuschlag_pct"], 1)} %). CO₂-Preis 150 € je Tonne, nach Einkommensfünftel '
+             'und Konsum; die deutschen Werte sind mit den Emissionen des Landes skaliert (Eurostat 2022); wer aufgestockt wird, erhält ihn im Grundbedarf ersetzt. '
+             'Für Mietende ist kein Vorteil angesetzt, weil die Umlage der heutigen Grundsteuer je Land verschieden geregelt ist; Eigentümer zahlen die Bodenabgabe von 2 % '
+             '(Schätzung nach Einkommen wie in Deutschland, Stundung ab 65). Die Dividende ist der Anteil des Grundbedarfs, den das Land trägt, und steigt nach der Fortschrittsregel. '
+             'Weitere Erwachsene ohne eigenes Einkommen; Grundauskommen mit Anrechnung des eigenen Einkommens zur Hälfte. Heutige Kaufkraft; 2028 als Maßstab (Start 2035). '
+             'Schätzung der Initiative (Länderrechnung, Prüfrechnung).</p>')
+zwischen('<p class="fineprint">Heute: Lohnsteuer', '</p>', FEIN_LAND) if LAND else zwischen('<p class="fineprint">Heute: Lohnsteuer', '</p>',
          f'<p class="fineprint">Heute: Lohnsteuer, Solidaritätszuschlag und Sozialbeiträge der Beschäftigten nach Recht 2026, Kindergeld, Bürgergeld (Wohngeld nicht gerechnet); ab 2035 Beitragssätze nach IGES-Projektion (eine Studie, Sekundärquelle). Goldenes Drittel (Stand D): 80 % der gesparten Arbeitgeberbeiträge im Lohn (bis zum Sechsfachen des Grundbedarfs), Tarif 0/11/19/25/33⅓ % auf Lohn und Dividende, keine Sozialbeiträge, eigene Vorsorge 10 % des Lohns aufs eigene Konto abgezogen, Mehrwertsteuer nach Label, Altlastendienst (ein Zehntel der Steuern, Zuschlag {de(RD["zuschlag_pct"], 1)} %). CO₂-Preis 150 € je Tonne: direkt nach Einkommensfünftel, indirekt über den Konsum; wer aufgestockt wird, erhält ihn im Grundbedarf ersetzt. Mietende sparen die heutige Umlage der Grundsteuer ({eur(RD["boden"]["mieter_vorteil_eur"])} im Jahr); Eigentümer zahlen die Bodenabgabe von 2 % (Schätzung nach Einkommen, Stundung ab 65). Die Dividende ist ein fester Anteil des Grundbedarfs und steigt nach der Fortschrittsregel. Weitere Erwachsene ohne eigenes Einkommen; Grundauskommen mit Anrechnung des eigenen Einkommens zur Hälfte. Heutige Kaufkraft; 2028 als Maßstab (Start 2035). Schätzung der Initiative; die Formel entspricht der Haushaltsrechnung auf 0,3 % genau.</p>')
 
 # ---------------------------------------------------------------- Ebenen: Kasten zur Dividende, 100-€-Regler verborgen
@@ -325,6 +396,16 @@ zwischen('<p class="fineprint">Modellrechnung des Projekts, 2028, heutige Kaufkr
 i = S.index('<h3 class="sub-h">Gerechter verteilt? Der Gini-Koeffizient</h3>')
 j = S.index("  </div>\n</section>", i)
 dz = fall["dezile"]
+LAND_BOX = ""
+if LAND and LAND != "EU30":
+    _am = LX["anteil_beschaeftigte_mit_mehr"]
+    LAND_BOX = (f'<div class="box" style="margin-top:22px"><h3>⟦LAND⟧ nach der Länderrechnung</h3><p>Die Säulen und Anteile oben stammen aus der Mikrosimulation '
+                f'für Deutschland. Für ⟦LAND⟧ gibt es bisher eine gröbere Rechnung mit Beschäftigten: Mehr als heute haben {de(_am["alleinstehend"])} % der Alleinstehenden, '
+                f'{de(_am["alleinerziehend, 1 Kind"])} % der Alleinerziehenden mit einem Kind und {de(_am["Paar, ein Einkommen, 2 Kinder"])} % der Paare mit zwei Kindern und einem Einkommen. '
+                'Die Rechnung überträgt die deutsche Lohnverteilung auf das Land und überschätzt die Anteile eher.</p></div>\n    ')
+elif LAND == "EU30":
+    LAND_BOX = ('<div class="box" style="margin-top:22px"><h3>Andere Länder</h3><p>Die Säulen und Anteile oben stammen aus der Mikrosimulation für Deutschland. '
+                'Für Frankreich, Italien, Spanien und Polen gibt es bisher eine gröbere Rechnung mit Beschäftigten; der Rechner oben zeigt sie für jedes dieser Länder.</p></div>\n    ')
 dmax = max(abs(x["mittel_eur"]) for x in dz)
 saeulen = "".join(
     f'<div class="d"><span class="w">{"+" if x["mittel_eur"] > 0 else ""}{de(x["mittel_eur"])}<small class="eu">&nbsp;€</small></span><div class="s"><i class="{"neg" if x["mittel_eur"] < 0 else ("null" if abs(x["mittel_eur"]) < 20 else "pos")}" style="height:{max(abs(x["mittel_eur"]) / dmax * 100, 1.5):.0f}%"></i></div><span class="n">{i_ + 1}</span></div>'
@@ -332,7 +413,7 @@ saeulen = "".join(
 verteilung = f'''<h3 class="sub-h">Mehr Solidarität: Die Lasten werden neu verteilt</h3>
     <p class="lede">Wer viel aus Kapital, Boden und großem Vermögen bezieht, trägt mehr; wer von seiner Arbeit lebt, behält mehr. In allen unteren neun Zehnteln der Einkommen haben die Haushalte im Mittel mehr als heute. Das reichste Zehntel trägt mehr.</p>
     <div class="chart-card">
-      <div class="unit">Mehr oder weniger im Monat gegen heute, im Mittel je Haushalt in € – nach Einkommen geordnet</div>
+      <div class="unit">{"Beispiel Deutschland: " if LAND else ""}Mehr oder weniger im Monat gegen heute, im Mittel je Haushalt in € – nach Einkommen geordnet</div>
       <div class="dezil" role="img" aria-label="Mittel je Einkommenszehntel">{saeulen}</div>
       <div class="dezachse"><span>← die 10 % mit den niedrigsten Einkommen</span><span>die 10 % mit den höchsten Einkommen →</span></div>
       <p class="fineprint" style="margin-top:14px">So lesen: Alle Haushalte sind nach ihrem Einkommen in zehn gleich große Gruppen geordnet. Gruppe 1 sind die 10 % mit den niedrigsten Einkommen, Gruppe 10 die 10 % mit den höchsten. Jede Säule zeigt, wie viel ein Haushalt dieser Gruppe im Mittel mehr (grün) oder weniger (rot) im Monat hat als heute. Deutschland, 2028, heutige Kaufkraft, mit CO₂-Preis, Bodenabgabe und Altlastendienst. Der höhere Satz auf Kapitaleinkommen und die Vermögensteuer sind noch nicht je Haushalt eingerechnet; das reichste Zehntel trägt deshalb mehr als gezeigt.</p>
@@ -341,10 +422,10 @@ verteilung = f'''<h3 class="sub-h">Mehr Solidarität: Die Lasten werden neu vert
       <div><b>{de(fall["gesamt"]["mit_mehr_pct"])} %</b><span>aller Haushalte haben mehr</span></div>
       <div><b>{de(fall["erwerbsalter"]["mit_mehr_pct"])} %</b><span>der Haushalte im Erwerbsalter</span></div>
       <div><b>{de(fall["mieter"]["mit_mehr_pct"])} %</b><span>der Mieterhaushalte</span></div>
-      <div><b>+{eur(fall["erwerbsalter"]["mittel_eur"])}</b><span>im Mittel im Erwerbsalter, im Monat</span></div>
+      <div><b>+{eur_de(fall["erwerbsalter"]["mittel_eur"])}</b><span>im Mittel im Erwerbsalter, im Monat</span></div>
     </div>
-    <div class="box" style="margin-top:22px"><h3>Zwei Schichten: was das Grundsystem bewirkt – und was vom Alten bleibt</h3>
-      <p>Das Grundsystem allein – gleich gerechnet in jedem Teilnehmerstaat – gibt <b>{de(ZS["schicht1_grundsystem"]["gesamt"]["mit_mehr_pct"])} von 100 Haushalten</b> mehr als heute, darunter {de(ZS["schicht1_grundsystem"]["rentner"]["mit_mehr_pct"])} von 100 Rentnerhaushalten. Hinzu kommt in jedem Land die eigene Vergangenheit: alte Schulden und Rentenansprüche, begrenzt auf ein Zehntel der Steuern. In Deutschland senkt sie den Anteil der Haushalte mit mehr auf {de(fall["gesamt"]["mit_mehr_pct"])} von 100; sie trifft vor allem die höheren alten Renten. <a href="#gestern">Mehr dazu unten.</a></p>
+    {LAND_BOX}<div class="box" style="margin-top:22px"><h3>Zwei Schichten: was das Grundsystem bewirkt – und was vom Alten bleibt</h3>
+      <p>{"Beispiel Deutschland: " if LAND else ""}Das Grundsystem allein – gleich gerechnet in jedem Teilnehmerstaat – gibt <b>{de(ZS["schicht1_grundsystem"]["gesamt"]["mit_mehr_pct"])} von 100 Haushalten</b> mehr als heute, darunter {de(ZS["schicht1_grundsystem"]["rentner"]["mit_mehr_pct"])} von 100 Rentnerhaushalten. Hinzu kommt in jedem Land die eigene Vergangenheit: alte Schulden und Rentenansprüche, begrenzt auf ein Zehntel der Steuern. In Deutschland senkt sie den Anteil der Haushalte mit mehr auf {de(fall["gesamt"]["mit_mehr_pct"])} von 100; sie trifft vor allem die höheren alten Renten. <a href="#gestern">Mehr dazu unten.</a></p>
     </div>
     '''
 S = S[:i] + verteilung + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n" + S[j:]
@@ -353,7 +434,7 @@ S = S[:i] + verteilung + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n
 treppe = "".join(f'<li style="--h:{v / 40 * 100:.0f}%"><span>{de(v, 1)} %</span><em>{j_}</em></li>' for j_, v in fs)
 zwischen('<h2>Die Transformationsdividende im Wandel</h2>', '<details class="mehr" open>',
          f'''<h2>Die Dividende sinkt nie – sie wächst mit dem Fortschritt</h2>
-    <p class="lede">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} im Monat. Eine Rücklage gleicht schwache Jahre aus, damit sie nie sinkt. Wenn Automatisierung, weniger Bürokratie und ein Markt ohne Grenzen die Wirtschaft stärken, steigt der Anteil – ein Drittel des Grundbedarfs wird um {g["drittel_erreicht"]} erreicht, 2060 sind es {eur(p60["bar_erwachsen"])}. Bleibt dieser Fortschritt aus, bleibt die Dividende gesichert, aber ohne Anstieg.</p>
+    <p class="lede">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} im Monat. Eine Rücklage gleicht schwache Jahre aus, damit sie nie sinkt. Wenn Automatisierung, weniger Bürokratie und ein Markt ohne Grenzen die Wirtschaft stärken, steigt der Anteil – {f'ein Drittel des Grundbedarfs wird um {g["drittel_erreicht"]} erreicht, 2060 sind es {eur(p60["bar_erwachsen"])}.' if g["drittel_erreicht"] else f'bis 2060 auf {de(g["fortschritt"][-1][1], 1)} % des Grundbedarfs, das sind {eur(p60["bar_erwachsen"])} im Monat.'} Bleibt dieser Fortschritt aus, bleibt die Dividende gesichert, aber ohne Anstieg.</p>
     <div class="chart-card"><div class="unit">Fester Anteil der Dividende am Grundbedarf</div><ol class="treppe" aria-label="Anteil am Grundbedarf je Jahr">{treppe}</ol>
     <p class="fineprint">Rechnung der Initiative (Stand D), Kaufkraft 2026. Der Anteil steigt nach der Fortschrittsregel, wenn die Rücklage drei Jahre über ihrem Ziel liegt. Angenommen ist ein Wachstumsschub durch Automatisierung in der Spanne der Literatur (Acemoglu 2024 bis OECD 2024).</p></div>
     ''', inklusiv=False)
@@ -415,10 +496,10 @@ neu_ende = f'''
     <p class="lede">Ein Neustart beginnt nicht bei null. Staatsschulden und Rentenansprüche aus eingezahlten Beiträgen werden geachtet – aber begrenzt, damit sie die kommenden Generationen nicht erdrücken.</p>
     <div class="zwei-erbe">
       <div><h3>Höchstens ein Zehntel</h3><p>Für alte Schulden, Rentenansprüche und die Kosten des Übergangs zahlt jede Generation höchstens ein Zehntel ihrer Steuern. So viel braucht es, um in 70 Jahren abzutragen, was in 70 Jahren entstanden ist. {a["unter_60"]} ist die alte Schuld auf ein gewöhnliches Maß gesunken.</p></div>
-      <div><h3>Eingezahltes kommt zurück</h3><p>Wer Beiträge gezahlt hat, erhält diesen Anspruch aus dem Zehntel zurück, so weit es reicht. Was früher ohne Beitrag versprochen wurde, ersetzt die Dividende für alle. Kleine Renten schützt ein Besitzstand; wer dazuverdient, behält mindestens die Hälfte. Ein Beispiel: Aus {eur(BSP["rente"])} gesetzlicher Rente werden {eur(BSP["beitrag"])} Rente aus Beiträgen, dazu {eur(BSP["div"])} Dividende und {eur(BSP["r4"])} Altersausgleich – zusammen {eur(BSP["summe"])} vor Steuern.</p></div>
+      <div><h3>Eingezahltes kommt zurück</h3><p>Wer Beiträge gezahlt hat, erhält diesen Anspruch aus dem Zehntel zurück, so weit es reicht. Was früher ohne Beitrag versprochen wurde, ersetzt die Dividende für alle. Kleine Renten schützt ein Besitzstand; wer dazuverdient, behält mindestens die Hälfte. {f'Ein Beispiel: Aus {eur(BSP["rente"])} gesetzlicher Rente werden {eur(BSP["beitrag"])} Rente aus Beiträgen, dazu {eur(BSP["div"])} Dividende und {eur(BSP["r4"])} Altersausgleich – zusammen {eur(BSP["summe"])} vor Steuern.' if BSP["r4"] else f'Ein Beispiel: Aus {eur(BSP["rente"])} Rente werden {eur(BSP["beitrag"])} Rente aus Beiträgen, dazu {eur(BSP["div"])} Dividende – zusammen {eur(BSP["summe"])} vor Steuern; ein Altersausgleich kann hinzukommen.'}</p></div>
       <div><h3>Wenn es nicht reicht</h3><p>Dann verzichten zuerst die Geldgeber auf Gewinne, danach tragen Rentner und Anleihegläubiger gemeinsam. Grundbedarf, Netz und die eigene Vorsorge bleiben immer geschützt.</p></div>
     </div>
-    <p class="fineprint">Für viele heutige Rentnerinnen und Rentner bedeutet die Rückgabe nach Beiträgen weniger als heute (Rechnung der Initiative für Deutschland: im Mittel {eur(fall["rentner"]["mittel_eur"])} im Monat je Rentnerhaushalt; der Anteil ohne Beitrag ist für alle gleich angesetzt). Wie die Rückgabe im Einzelnen gestaltet wird, entscheidet jedes Land in seiner Altlastenverwaltung, mit wenigen gemeinsamen Stellschrauben und innerhalb des Zehntels. Beispiel: Rente aus Beiträgen = 69 % des heutigen Anspruchs (der Teil ohne Beitrag, pauschal 31 %, entfällt) × {de(a['anteilsrente_q'] * 100)} % (Anteil, den das Zehntel trägt).</p>
+    <p class="fineprint">Für viele heutige Rentnerinnen und Rentner bedeutet die Rückgabe nach Beiträgen weniger als heute (Rechnung der Initiative für Deutschland: im Mittel {eur_de(fall["rentner"]["mittel_eur"])} im Monat je Rentnerhaushalt; der Anteil ohne Beitrag ist für alle gleich angesetzt). Wie die Rückgabe im Einzelnen gestaltet wird, entscheidet jedes Land in seiner Altlastenverwaltung, mit wenigen gemeinsamen Stellschrauben und innerhalb des Zehntels. Beispiel: Rente aus Beiträgen = 69 % des heutigen Anspruchs (der Teil ohne Beitrag, pauschal 31 %, entfällt) × {de(a['anteilsrente_q'] * 100)} % (Anteil, den das Zehntel trägt).</p>
   </div>
 </section>
 
@@ -511,6 +592,11 @@ assert all(S.count(f'<section id="{_id}"') == 1 for _id in REIHE)
 AUS.parent.mkdir(parents=True, exist_ok=True)
 AUS.write_text(S, encoding="utf-8")
 
+if LAND and not os.environ.get("STAND_D_AUS_UPLOAD"):
+    print(AUS, len(S))
+    raise SystemExit(0)
+if LAND:
+    AUS_UPLOAD = Path(os.environ["STAND_D_AUS_UPLOAD"])
 # ---------------------------------------------------------------- Fassung zum Hochladen: ohne Vorentwurf-Hinweis, Schriften vom Server, Impressum wie bisher
 U = S
 for alt, neu in (
