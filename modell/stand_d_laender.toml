@@ -1,0 +1,34 @@
+# Stand D je Land (modell/stand_d_laender.py → daten/aggregate/stand_d_laender.json), Logbuch v5.8.0. Prüfrechnung.
+# Referenzländer der Sprachfassungen: FR (fr), IT (it), ES (es), PL (pl), DE (de, Abgleich); EU30 = Mittel der 30 Staaten (en).
+version = "v5.8.0"
+staaten = ["DE", "FR", "IT", "ES", "PL"]
+
+# Grundsystem: Der feste Anteil am Grundbedarf ist die Regel; wie viel davon ein Land trägt, folgt aus seiner Steuerbasis und seinen Aufgaben.
+# Annahme: Verhältnis der tragbaren Dividende (in Anteilen des eigenen Grundbedarfs) Land/DE wie im Modell des Möglichkeitsraums 2028
+# (laenderseiten.json, Stand C v4.97), auf den deutschen Pfad von Stand D übertragen; Schritte von 0,1 Punkten, abgerundet.
+schritt_anteil_pct = 0.1
+
+# Wohnen je Land (Rechner): Bodenabgabe der Eigentümer mit demselben Verhältnis von Bodenwert zu Einkommen wie in Deutschland (Annahme):
+# Faktor DE × (Durchschnittslohn Land / DE)^0,5. Mieter: kein Vorteil angesetzt, weil die Umlage der heutigen Grundsteuer auf die Miete
+# je Land verschieden geregelt ist (vorsichtig, Annahme).
+mieter_vorteil_ausser_de = 0.0
+
+# Beispielhaushalte der Seiten (Vielfache des Durchschnittslohns des Landes)
+beispiele = [[1.0, 1, 0], [0.5, 1, 0], [1.0, 1, 1], [1.0, 2, 2], [2.0, 1, 0]]
+
+# Altlastendienst: Deckel ein Zehntel der Steuern des Landes; Steuern = Stand D DE + (Deckung Land − Deckung DE) aus dem Möglichkeitsraum
+# (Annahme). Rentenansprüche B2 je Land aus Eurostat (gf1002/gf1003, Tabelle 29, Anteil 65+), Übergangskosten wie DE (Annahme, ohne den
+# deutschen Besitzstand am Boden). Startschuld 2028: Referenzländer aus laenderseiten.toml (fortgeschrieben), übrige Staaten MR.D["schuld"]
+# (letzter Istwert, nicht fortgeschrieben, Annahme).
+
+# CO₂ der Haushalte je Land (Rechner): deutsche Werte je Einkommensfünftel skaliert mit den direkten Emissionen der Haushalte je Einwohner,
+# der indirekte Teil mit den Emissionen der Wirtschaft je Euro BIP. Eurostat env_ac_ainah_r2, CO₂ ohne Biomasse, 2022, Tausend Tonnen,
+# abgerufen 20.12.2026 über die Eurostat-API (Web-Abruf). HH = Haushalte, TOTAL = alle Wirtschaftszweige ohne Haushalte.
+[co2_kt_2022]
+DE = { hh = 169027.92, total = 538227.21 }
+FR = { hh = 101916.83, total = 233361.94 }
+IT = { hh = 102754.35, total = 243742.43 }
+ES = { hh = 63479.09, total = 178178.88 }
+PL = { hh = 47609.57, total = 288030.00 }
+EU27 = { hh = 673350.05, total = 2301329.55 }
+

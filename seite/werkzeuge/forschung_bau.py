@@ -28,8 +28,14 @@ DOI_ARCHIV = {"v4.58": "10.5281/zenodo.23855734"}   # Modellstand → DOI der ar
 
 def _korrekturen():
     """Höchste vergebene Korrekturnummer aus den Korrekturtabellen des Logbuchs (alle Nummern bis dahin besetzt; Korrektur 83)."""
-    t = "".join((W / "logbuch" / n).read_text(encoding="utf-8") for n in ("Versionsgeschichte-TAX-2828-BandII.md", "Versionsgeschichte-TAX-2828-BandIII.md"))
-    return max(int(m) for m in re.findall(r"^\| (\d+) \|", t, re.M))
+    # Korrektur 102 (v5.8.0): nur die Korrekturtabellen (Abschnitt „## 4 | Korrekturen“) lesen; vorher zählte jede Tabellenzeile mit einer
+    # Zahl in der ersten Spalte, etwa „| 2060 | …“ im Eintrag v5.5.0, und die Seiten nannten 2060 Korrekturen.
+    nummern = []
+    for n in ("Versionsgeschichte-TAX-2828-BandII.md", "Versionsgeschichte-TAX-2828-BandIII.md"):
+        t = (W / "logbuch" / n).read_text(encoding="utf-8")
+        for m in re.finditer(r"^## 4 \| Korrekturen.*?(?=^## |\Z)", t, re.M | re.S):
+            nummern += [int(x) for x in re.findall(r"^\| (\d+) \|", m.group(0), re.M)]
+    return max(nummern)
 
 
 def _stufen():

@@ -1,6 +1,6 @@
 # Projektstatus (erzeugt von projekt/pruefe_projekt.py)
 
-Modellstand v4.104 · höchste Korrekturnummer 101 · 726 Dateien im Repository
+Modellstand v4.104 · höchste Korrekturnummer 102 · 729 Dateien im Repository
 
 ## Bausteine
 
@@ -121,6 +121,7 @@ Modellstand v4.104 · höchste Korrekturnummer 101 · 726 Dateien im Repository
 | N76 | B31 Drittel-System | B31 Drittel-System | offen |
 | N77 | B31 Drittel-System | B31 Drittel-System | offen |
 | N78 | B31 Drittel-System | B31 Drittel-System | offen |
+| N79 | B31 Drittel-System | B31 Drittel-System | offen |
 
 ## Ergebnis dieses Laufs
 
@@ -174,3 +175,4 @@ Modellstand v4.104 · höchste Korrekturnummer 101 · 726 Dateien im Repository
 - Hinweis: Naht N76 offen: B31 Drittel-System -> B31 Drittel-System: v5.4.0: Prüfrechnung
 - Hinweis: Naht N77 offen: B31 Drittel-System -> B31 Drittel-System: v5.5.0
 - Hinweis: Naht N78 offen: B31 Drittel-System -> B31 Drittel-System: v5.7.0
+- Hinweis: Naht N79 offen: B31 Drittel-System -> B31 Drittel-System: v5.8.0

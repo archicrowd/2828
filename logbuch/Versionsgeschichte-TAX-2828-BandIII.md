@@ -6434,6 +6434,45 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 **Wodurch aufgefallen:** Prüfbericht der internen Prüfung (Prüflog 18–22, B27, B30, B31); die Gleichheit der FR-Anteile mit und ohne forfait und das Ausmaß von B27 fielen bei der Nachprüfung der Angaben auf.
 
+### v5.8.0 — Stand D je Land: Frankreich, Italien, Spanien, Polen und Mittel der 30 (Grundsystem, Altlastendienst, Haushalte)
+
+**Art der Änderung: MINOR (neue Rechnung, Prüfrechnung).** 20. Dezember 2026.
+
+**Auftrag der Initiative (20.12.2026):** Die Sprachfassungen der Webseite neu anlegen. Auf Rückfrage entschieden: zuerst Stand D je Land rechnen, dann die Seiten mit eigenen Länderzahlen bauen.
+
+**Rechnung:** neu `modell/stand_d_laender.py` (+ `.toml`) → `daten/aggregate/stand_d_laender.json`.
+- **Schicht 1, Grundsystem:**
+  - Die Regel ist gleich, der tragbare feste Anteil je Land nicht. Annahme: Verhältnis der Tragfähigkeit Land/DE in Anteilen des eigenen Grundbedarfs wie im Modell des Möglichkeitsraums 2028 (laenderseiten.json, Stand C v4.97), übertragen auf den deutschen Pfad von Stand D, in Schritten von 0,1 Punkten abgerundet.
+  - Netz je Einwohner: deutscher Wert × Anteil des Netzes am BIP × BIP je Kopf, je Land gegen DE.
+- **Schicht 2, Altlastendienst:**
+  - Deckel ein Zehntel der Steuern des Landes; Steuern = Stand D DE + Unterschied der Deckung im Möglichkeitsraum (Annahme).
+  - Rentenansprüche nach B2 aus Eurostat (gf1002/gf1003, Tabelle 29, Anteil 65+).
+  - Staatsschuld 2028: Referenzländer fortgeschrieben (laenderseiten.toml), übrige Staaten letzter Istwert (Annahme).
+  - Übergangskosten wie DE, ohne den deutschen Besitzstand am Boden (Annahme). Gerechnet für alle 30 Staaten.
+- **Haushalte:**
+  - Formel des Rechners der Seite mit dem heutigen System des Landes (Raster der Länderseiten, OECD-geprüft), Dividende des Landes, Zuschlag 9,859 % wie DE.
+  - CO₂ je Einkommensfünftel: deutsche Werte skaliert mit den Emissionen der Haushalte je Einwohner und der Wirtschaft je Euro BIP (Eurostat env_ac_ainah_r2, 2022, abgerufen 20.12.2026).
+  - Bodenabgabe der Eigentümer mit dem deutschen Verhältnis von Bodenwert zu Einkommen (Annahme); Mietende ohne Vorteil außerhalb Deutschlands (vorsichtig).
+- **Ergebnisse 2028 (Kaufkraft 2026; Polen in Euro umgerechnet):**
+  - Frankreich: Anteil 10,6 % (2060: 17,0 %), bar 98 €, Paket 534 €; Altlastendienst 3,3 % BIP, q 67,4 %, Spitze 160 % BIP; Beschäftigte mit mehr (allein / alleinerziehend / Paar mit zwei Kindern) 73,3 / 84,4 / 97,8 %;
+  - Italien: Anteil 18,9 % (2060: 30,3 %), bar 155 €, Paket 455 €; Altlastendienst 3,3 % BIP, q 57,6 %, Spitze 165 % BIP; Beschäftigte mit mehr (allein / alleinerziehend / Paar mit zwei Kindern) 100,0 / 100,0 / 100,0 %;
+  - Spanien: Anteil 17,0 % (2060: 27,2 %), bar 129 €, Paket 415 €; Altlastendienst 3,4 % BIP, q 84,7 %, Spitze 154 % BIP; Beschäftigte mit mehr (allein / alleinerziehend / Paar mit zwei Kindern) 100,0 / 100,0 / 100,0 %;
+  - Polen: Anteil 18,1 % (2060: 29,0 %), bar 114 €, Paket 281 €; Altlastendienst 3,3 % BIP, q 100,0 %, Spitze 132 % BIP; Beschäftigte mit mehr (allein / alleinerziehend / Paar mit zwei Kindern) 100,0 / 91,1 / 97,8 %;
+  - Mittel der 30: Anteil 17,3 %, bar 147 €, Paket 508 €; Anteilsrente BIP-gewichtet 87,3 %, alle 30 Staaten erreichen 60 % BIP bis 2098, 21 davon mit voller Rückgabe.
+- **Gegenprobe Deutschland:** Mit der Z-Reihe der zehn ergibt die Methode q = 93,2 % (stand_d: 93,0 %; Rest aus Rundung des Zuschlagsanteils). Mit den deutschen Rentenansprüchen statt dem Mittel der zehn steigt q auf 99,9 % (Z 2028 7,9 statt 8,0 % BIP). Der geltende Wert bleibt bis zur Entscheidung 93 %.
+
+**Grenzen:**
+- Die Tragfähigkeit je Land stammt aus Stand C; eine eigene Deckungsrechnung von Stand D je Land fehlt.
+- Die Anteile mit mehr beruhen auf der groben deutschen Lohnverteilung (sieben Gruppen) und nur auf Beschäftigten. Für Deutschland ergibt dieselbe Methode 100,0 / 100,0 / 91,1 %, die Mikrosimulation 79,4 % der Haushalte im Erwerbsalter. Die Länderanteile sind deshalb eher zu hoch.
+- Altersausgleich und nationale Besitzstände sind je Land nicht gerechnet.
+- Für Frankreich und Italien bedeutet die Regel einen deutlichen Einschnitt bei den Renten aus Beiträgen (q 67 bzw. 58 %).
+
+**Datenquelle:** Eurostat env_ac_ainah_r2 (CO₂ ohne Biomasse, 2022, Web-Abruf über die Eurostat-API am 20.12.2026); übrige Werte aus vorhandenen Ergebnisdateien (Möglichkeitsraum: Eurostat gf1002/gf1003, nasa_10_pens1).
+
+**Bewegte Zahl:** keine geltende Kennzahl (Prüfrechnung). Neu ausgewiesen: Länderwerte Stand D (Tabelle in `KENNZAHLEN.md`); Nebenbefund q DE mit eigener Z-Reihe 99,9 %.
+
+**Wodurch aufgefallen:** Auftrag der Initiative.
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung
@@ -6487,6 +6526,7 @@ besetzt (Band I). Punkt B1 ist seit v3.12 Korrektur 52.
 | 99 | Papier `CO2-und-Bodenabgabe-Haushalte-2026-11-21.md` (v4.105), Abschnitt 5, und R28: `stellschrauben.kapital` liefere über 38 % keine plausible Abstufung | Bedienfehler: Satz als Anteil (0,38) statt in Prozent (38) übergeben. Die Funktion ist richtig: +0,08 % BIP je Punkt, Wachstum −0,1 % BIP je Punkt (`anteil_drittel.json`). Papier und R28 berichtigt; keine Zahl der Rechnung betroffen | Rechnung der Kapitalseite, v4.106 |
 | 100 | `neustart_altlastendienst.toml` und Papiere v4.107 (Grundsystem „mit allen Hebeln 28,5–29,9 %“) und v4.109 (Empfehlung E25 (a) „rund 29–30 %“): Label +2 Punkte als verfügbarer Hebel mit Verweis auf die Grenze „höchstens +2“ (v4.103) | Die +2 Punkte sind seit v4.97 (Label 7/13/19/27) ausgeschöpft. Ohne Label: Nicht-Arbeit 44 % und Vermögensteuer 2 % ab 1 Mio. € tragen 25,6–27,3 %; V2 (Beschluss) trägt 23,7 % (`stand_d.json`). Papiere mit Hinweis versehen | Zusammenführen der Hebel für Stand D, v5.0.0 |
 | 101 | `stand_d.py` (Anteilsrente q) | q wurde auf drei Stellen gerundet statt abgerundet; mit dem Besitzstand am Boden (v5.5) verfehlte die gerundete Quote das Ziel „unter 60 % BIP bis 2098“ um ein Jahr (2099). Jetzt abgerundet (auch `altvermoegen.py`); q 0,931 → 0,930 | `pruefe_stand_d.py`, v5.5.0 |
+| 102 | `forschung_bau.py` (Zahl der Korrekturen), daraus Working Paper und Forschungsseite (Modell-Repository, seit v5.5.0) | Die Zählung las jede Tabellenzeile des Logbuchs mit einer Zahl in der ersten Spalte, darunter „| 2060 | …“ im Eintrag v5.5.0; Working Paper und Forschungsseite nannten „2060 Korrekturen“. Jetzt nur die Korrekturtabellen (Abschnitt 4); richtig 101, mit dieser 102 | beim Bau der PDFs (Ursache der wiederkehrenden Meldung „PDF veraltet“ war die Zahl der Stufen; dabei fiel die Zahl der Korrekturen auf), v5.8.0 |
 | 84 | `DATENZUGANG.md`, Prüfmappe, Forschungsseite, Working Paper: Repository „privat, Zugang auf Anfrage“; Webseite: Datum des Modellstands fest „18. Oktober 2026“ seit v4.8 | Repository seit 02.11.2026 öffentlich; Datum aus dem Logbuch je Version | Prüfbericht 4 (B28, B29); Vorschau der Webseite (v4.65) |
 | 83 | Forschungsseite v4.56/v4.57 (deutsch und englisch, Übersicht und Kit): „bisher 81 Korrekturen“, „68 Stufen“, beide von Hand geschrieben | 82 Korrekturen (Korrektur 82 in v4.56), 69 Stufen; seit v4.58 aus den Korrekturtabellen des Logbuchs und aus `modell/alles.py` gelesen | Rückmeldung der intern veranlassten Prüfung vom 01.11.2026 („Korrekturlog bei 81“), Gegenprobe gegen das Logbuch (v4.58) |
 | 82 | `DATENZUGANG.md`, Prüfmappe: Repository „öffentlich“ (Stand 24.10.2026) | am 01.11.2026 privat; Zugang für Prüfende auf Anfrage | Abfrage der Repository-Einstellungen für GitHub Pages (v4.56) |
@@ -6581,6 +6621,7 @@ Reihenfolge in 7.1: erwartete Wirkung auf die Rechnung der verfügbaren Einkomme
 | R43 | **Verteilung in zwei Schichten (v5.4.0):** Schicht 1 Grundsystem (gleich gerechnet in allen Ländern), Schicht 2 nationale Altlast (Deutschland beispielhaft); Seite und Kennzahlen danach ausrichten | Verteilungsaussagen | v5.4.0 |
 | R44 | **Baukasten der nationalen Altlastenverwaltung (v5.4.0):** Stellschrauben (q, Besitzstand, Freibetrag am Boden, Altvermögen), zulässige Spannen, Berichtspflicht im Register; Kosten in Punkten von q | E32b/c, A6 | v5.4.0 |
 | R45 | **SDG-Symbole (v5.5.0):** Erlaubnis zur Nutzung laut Richtlinie bis 31.12.2030; vor Veröffentlichung Wortlaut an der Quelle prüfen, deutsche Fassung (UNRIC) verwenden, Hinweis auf fehlende Billigung und Verweis auf die Richtlinien auf der Seite; bei Spendenfunktion Genehmigung einholen | Webseite, Ziele-Abschnitt | v5.5.0 |
+| R46 | **Stand D je Land (v5.8.0):** eigene Deckungsrechnung des Grundsystems je Land statt der Tragfähigkeit aus Stand C; Altlastendienst Deutschland mit eigener statt der Z-Reihe der zehn (q 93 gegen 99,8 %) entscheiden; Altersausgleich und Besitzstände je Land; Anteile mit mehr aus Mikrodaten statt grober Lohnverteilung | Länderseiten, Altlastendienst | v5.8.0 |
 
 ### 7.2 Offen – Entscheidungen der Initiative
 

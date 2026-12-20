@@ -22,6 +22,19 @@ Zeitplan (E36): Diskussion bis 2032, Vorbereitung bis 2035, Start 2035. Die Rech
 | Mittel je Einkommenszehntel (gesamt) | 39 / 215 / 172 / 199 / 241 / 274 / 299 / 270 / 194 / -191 € | Zehntel 1 bis 10 |
 | Altvermögen, Zielbudget | Potenzial ≈ 321 Mrd. €, Zielbudget 150 Mrd. € (sanfte Landung), Ausbaustufe 410 Mrd. € | Aufgabenheft, Prüfrechnung, nicht beschlossen |
 
+### Stand D je Land (Prüfrechnung v5.8.0, nicht geltend)
+
+Quelle: `daten/aggregate/stand_d_laender.json`. 2028, Kaufkraft 2026, Euro (Polen umgerechnet). Grundsystem: deutscher Pfad × Tragfähigkeit Land/DE aus dem Möglichkeitsraum (Annahme). Altlastendienst mit den eigenen Rentenansprüchen und der eigenen Staatsschuld des Landes. Die Zeile Deutschland ist die Gegenprobe mit der deutschen statt der Z-Reihe der zehn; geltend bleibt die Tabelle oben (q 93 %, mit eigener Z-Reihe 99,8 %).
+
+| Land | Anteil am Grundbedarf | Dividende bar Erw. / Kind | Paket je Erw. | Altlastendienst |
+|---|---|---|---|---|
+| Deutschland | 23,4 % | 229 € / 183 € | 677 € | 3,38 % BIP, q 99,8 % |
+| Frankreich | 10,6 % | 98 € / 78 € | 534 € | 3,32 % BIP, q 67,4 % |
+| Italien | 18,9 % | 155 € / 124 € | 455 € | 3,29 % BIP, q 57,6 % |
+| Spanien | 17,0 % | 129 € / 103 € | 415 € | 3,35 % BIP, q 84,7 % |
+| Polen | 18,1 % | 114 € / 91 € | 281 € | 3,29 % BIP, q 100,0 % |
+| 30 Staaten des Möglichkeitsraums | 17,3 % | 147 € / 117 € | 508 € | q 87,3 % (BIP-gewichtet), alle 30 erreichen 60 % bis 2098 |
+
 Die folgenden Abschnitte beschreiben **Stand C** (Vorläufer, bis v4.109) und bleiben als Referenz.
 
 # Kennzahlen Stand C (Vorläufer)

@@ -110,6 +110,7 @@ STUFEN = [
     ("Stand D: Regeln im Grundsystem und nationale Altlastenverwaltung (E32)", ["modell/grundsystem_regeln.py"]),
     ("Stand D: Verteilung in zwei Schichten und Baukasten (R43, R44)", ["modell/zwei_schichten.py"]),
     ("Stand D: Einkommensrechner der Webseite, Parameter und Gegenprobe", ["modell/rechner_d.py"]),
+    ("Stand D je Land: FR, IT, ES, PL, Mittel der 30 (Grundsystem, Altlastendienst, Haushalte)", ["modell/stand_d_laender.py"]),
     ("Gesamtlast Stand C mit Fonds und Pflichtvorsorge", ["modell/gesamtlast33.py"]),
     ("Gemeinsame Aufgaben: Pflichtquote, Kasse und Anrechnung", ["modell/dach_beitrag.py"]),
     ("Gemeindeformel je Kreis (Deutschland), Strukturzuschlag", ["modell/regionen_de.py"]),
