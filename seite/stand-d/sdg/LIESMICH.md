@@ -22,5 +22,13 @@ Umgesetzt in `seite/werkzeuge/stand_d_bau.py` (`sdg_fassung`); gilt beim Bau, `p
 
 Je abgelegter Datei hier Quelle (Adresse) und Abrufdatum nachtragen.
 
+**Abgelegt:**
+- EN, `SDG1EN.jpg` bis `SDG17EN.jpg` (466 × 466, JPEG, unverändert): von der Initiative am 21.12.2026 übermittelt, Dateinamen
+  `E_SDG_Icons-01.jpg` bis `-17.jpg` wie im Ordner der Vereinten Nationen
+  `https://www.un.org/sustainabledevelopment/wp-content/uploads/2015/05/` (Adresse aus einer Sekundärquelle, aus der Arbeitsumgebung
+  nicht abrufbar, an der Quelle zu prüfen). Sichtprüfung: Symbol 10 in der seit 1.1.2018 geltenden Fassung (Kreis mit Gleichheitszeichen);
+  Aufschriften entsprechen den englischen Kurznamen der Ziele.
+- Alle übrigen Sprachen unvollständig (keine Dateien) → nach der Regel zeigen alle sechs Fassungen die englischen Symbole.
+
 Nutzung nur zur Information nach den Richtlinien der Vereinten Nationen (September 2023):
 https://www.un.org/sustainabledevelopment/news/communications-material/ (R45).

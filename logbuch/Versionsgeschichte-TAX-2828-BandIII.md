@@ -6561,6 +6561,27 @@ Nummernfelder (R45).
 
 **Wodurch aufgefallen:** Auftrag der Initiative; die Kurzformen der deutschen Namen beim Abgleich mit UNRIC.
 
+### v5.9.2 — Webseite freigegeben; englische Symbole der 17 Ziele auf allen sechs Fassungen
+
+**Art der Änderung: PATCH (Webseite, Dokumentation).** 21. Dezember 2026.
+
+**Freigabe:** Die Initiative hat die Webseite Stand D in sechs Sprachen (v5.9.0/v5.9.1) am 21.12.2026 freigegeben („Die Webseiten sind freigegeben“). Die Freigabe gilt der Darstellung; die Zahlen bleiben Prüfrechnung (Länder, R46), Stand D ist intern noch nicht geprüft (Nachprüfung läuft, B30). Entscheidung der Initiative vom selben Tag: Es werden die englischen Symbole verwendet.
+
+**Umsetzung:**
+- `seite/stand-d/sdg/SDG1EN.jpg` bis `SDG17EN.jpg`: die 17 englischen Symbole, unverändert (466 × 466, JPEG). Die Initiative hat sie übermittelt; die Dateinamen `E_SDG_Icons-01.jpg` bis `-17.jpg` entsprechen dem Ordner der Vereinten Nationen (Adresse aus einer Sekundärquelle, an der Quelle zu prüfen).
+- Sichtprüfung: Symbol 10 in der seit 1.1.2018 geltenden Fassung; Aufschriften wie die englischen Kurznamen. Quelle und Prüfung in `seite/stand-d/sdg/LIESMICH.md`.
+- Nach der Regel aus v5.9.1 zeigen alle sechs Fassungen die englischen Symbole; der Herkunftshinweis nennt die englische Fassung.
+- Die Reihe der 17 Symbole über dem Klappfeld bricht jetzt um, statt seitlich zu scrollen. Vorher waren bei 1280 Pixel Breite nur 15 sichtbar.
+- Upload-Paket `../paket-stand-d/Webseite-v5.9.2.zip` mit sechs Seiten und 17 Symbolen.
+
+**Geprüft:** Browsertest (de, fr, pl bei 1280 und 400 Pixel): alle 34 Bildverweise je Seite geladen, keine Seitenfehler, kein waagerechter Bildlauf.
+
+**Datenquelle:** Symbole der Vereinten Nationen (englische Fassung), Nutzung zur Information nach den Richtlinien vom September 2023 (R45).
+
+**Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Freigabe und Auftrag der Initiative.
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung

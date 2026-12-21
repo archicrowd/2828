@@ -1,4 +1,4 @@
-# Projektsteuerung TAX 28:28 (Stand v5.9.1, 21. Dezember 2026)
+# Projektsteuerung TAX 28:28 (Stand v5.9.2, 21. Dezember 2026)
 
 Maßgeblich ist das private Repository `archicrowd/2828` (main). Der Projektraum „2525" spiegelt Logbuch
 Band I bis III und diese Anleitung; der Abgleich geschieht von Hand.
@@ -23,6 +23,7 @@ Autorin des Konzepts: Initiative 28:28 (Name nur im Impressum der Webseite). Liz
   - v5.7 Webseite: Einkommensrechner auf Stand D (`modell/rechner_d.py`), Reihenfolge, Klappfelder, Flussbild gleich hoch; v5.7.1 Nachprüfung 4. Etappe beantwortet;
   - v5.8 Stand D je Land (`modell/stand_d_laender.py`), Korrektur 102;
   - v5.9 Webseite in sechs Sprachen auf Stand D (`seite/werkzeuge/stand_d_sprachen.py`, Übersetzungen in `seite/werkzeuge/sprachen_d/`).
+  - v5.9.2 Webseite von der Initiative freigegeben (21.12.2026); englische Symbole der 17 Ziele auf allen sechs Fassungen.
   - v5.9.1 Symbole der 17 Ziele: fehlt in einer Sprache eines, alle 17 englisch; deutsche Namen nach UNRIC; Namen aller Sprachen an der Quelle geprüft.
 - **Offen** (Logbuch Band III, Abschnitt 7):
   - R34 Dokumente auf Stand D (Konzept, Working Paper, Forschungsseite; Webseite in sechs Sprachen seit v5.9.0 auf Stand D);

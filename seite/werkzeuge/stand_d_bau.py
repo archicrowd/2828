@@ -32,7 +32,7 @@ ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 _i = S.index('<div><h4>Impressum und Datenschutz</h4><p>')
 IMPRESSUM = S[_i:S.index('</p></div>', _i) + len('</p></div>')]          # für die Fassung zum Hochladen unverändert (Name nur im Impressum)
-VERSION = "v5.9.1"
+VERSION = "v5.9.2"
 AUS_UPLOAD = W / "seite" / "stand-d" / "de-hochladen.html"
 AUS = Path(os.environ["STAND_D_AUS"]) if LAND else W / "seite" / "stand-d" / "de.html"
 e = html.escape
@@ -163,7 +163,7 @@ NEUCSS = """
 .ziele17 .nr{width:88px;height:88px;display:grid;place-items:center;color:#fff;font:700 30px var(--disp)}.ziele17 img.sdg{display:block;width:88px;height:88px}.ziele17 img.sdg+.nr{display:none}
 .klapp{margin-top:20px;border-top:1px solid var(--line)}.klapp>summary{cursor:pointer;list-style:none;font:600 15px var(--disp);color:var(--accent);padding:14px 0}
 .klapp>summary::-webkit-details-marker{display:none}.klapp>summary::before{content:"▸ "}.klapp[open]>summary::before{content:"▾ "}.klapp>summary:hover{text-decoration:underline}
-.sdgzeile{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;margin-top:22px;padding-bottom:4px}.sdgk{flex:0 0 64px}.sdgk img{display:block;width:64px;height:64px}
+.sdgzeile{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-bottom:4px}.sdgk{flex:0 0 64px}.sdgk img{display:block;width:64px;height:64px}
 .sdgk b{display:grid;place-items:center;width:64px;height:64px;color:#fff;font:700 22px var(--disp)}.sdgk img+b{display:none}
 .ziele17 h3{font:700 16px var(--disp);margin:0 0 4px}.ziele17 p{margin:0;font-size:15px;line-height:1.5}
 </style>
