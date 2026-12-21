@@ -14,7 +14,8 @@ Ablauf je Sprache:
 Fehlt eine Übersetzung, bricht das Skript mit der Liste ab (--fehlende schreibt sie nach /tmp).
 Ausgabe: seite/stand-d/<sprache>.html und <sprache>-hochladen.html.
 Übersetzungen: seite/werkzeuge/sprachen_d/<sprache>.json, maschinell (Claude, 20.12.2026), muttersprachlich gegenzulesen. Namen der 17 Ziele nach
-den offiziellen Kurzbezeichnungen der Vereinten Nationen bzw. ihrer Informationszentren (aus dem Gedächtnis, an der Quelle zu prüfen).
+den Aufschriften der offiziellen Symbole der Vereinten Nationen bzw. ihrer Informationszentren (am 21.12.2026 an der Quelle
+geprüft, Logbuch v5.9.1).
 """
 import json, os, re, subprocess, sys, difflib
 from pathlib import Path
@@ -153,8 +154,8 @@ class Sprache:
             if not BUCHST.search(v):
                 return m.group(0)
             return f'{a}="{self.text(v, "attr").replace(chr(34), "&quot;")}"'
-        t = re.sub(r'\b(' + "|".join(ATTR_TXT) + r')="([^"]*)"', f, t)
-        return re.sub(r'(src="sdg/SDG\d+)DE(\.jpg")', lambda m: m.group(1) + self.sp.upper() + m.group(2), t)
+        # Symbole der 17 Ziele: die Fassung (eigene Sprache oder ersatzweise englisch) wählt stand_d_bau.py im Länder-Modus
+        return re.sub(r'\b(' + "|".join(ATTR_TXT) + r')="([^"]*)"', f, t)
 
 
 def objekte(js):

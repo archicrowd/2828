@@ -32,7 +32,7 @@ ZS = json.loads((AGG / "zwei_schichten.json").read_text(encoding="utf-8"))
 S = (W / "seite" / "stand-c" / "de.html").read_text(encoding="utf-8")
 _i = S.index('<div><h4>Impressum und Datenschutz</h4><p>')
 IMPRESSUM = S[_i:S.index('</p></div>', _i) + len('</p></div>')]          # für die Fassung zum Hochladen unverändert (Name nur im Impressum)
-VERSION = "v5.9.0"
+VERSION = "v5.9.1"
 AUS_UPLOAD = W / "seite" / "stand-d" / "de-hochladen.html"
 AUS = Path(os.environ["STAND_D_AUS"]) if LAND else W / "seite" / "stand-d" / "de.html"
 e = html.escape
@@ -451,42 +451,69 @@ ersetze('<h3>Altlasten halb selbst, halb gemeinsam</h3><p>nach dem Vorbild der g
         '<h3>Altlasten begrenzt, künftige Generationen geschützt</h3><p>zum Wohl heutiger und künftiger Generationen (Klimarahmenkonvention Art. 3 Abs. 1); Schuldentragfähigkeit und geordnete Umschuldung (Ziel 17.4)</p>')
 
 # ---------------------------------------------------------------- 17 Ziele und „Was von gestern bleibt“ (neu, vor „Mitmachen“)
+# Namen wie auf den Symbolen der deutschen Fassung (UNRIC, https://unric.org/de/17ziele/, Symbole am 21.12.2026 einzeln gelesen;
+# Ziel 12 nach dem Symbol „Nachhaltige/r“, der Seitentext von UNRIC schreibt „Nachhaltiger“).
 ZIELE = [
     ("Keine Armut", "Niemand fällt unter den Grundbedarf: Grundauskommen für alle, die Dividende kommt jeden Monat ohne Antrag."),
     ("Kein Hunger", "Der Grundbedarf bleibt steuerfrei und gesichert; Lebensmittel stehen im günstigsten Label. Teilnehmerstaaten leisten einen Entwicklungsbeitrag (Vorschlag: 0,7 % ihres Einkommens)."),
     ("Gesundheit und Wohlergehen", "Gesundheit und Pflege für alle, aus Steuern bezahlt, ohne Prämie und ohne Lücke."),
     ("Hochwertige Bildung", "Für jedes Kind erhalten Kommunen und Regionen einen festen Betrag – mehr Kinder, mehr Geld für Schulen. Wer lernt oder neu anfängt, verliert nicht den Halt."),
     ("Geschlechtergleichheit", "Jeder Erwachsene erhält seine eigene Dividende und wird einzeln besteuert, ohne Splitting. Zeiten der Kindererziehung zählen beim Rentenanspruch."),
-    ("Sauberes Wasser", "Wasser und Abwasser liegen bei den Kommunen, mit festen Beträgen je Einwohner. Pestizide und Dünger stehen in der teuersten Stufe des Labels."),
-    ("Saubere Energie", "Der CO₂-Preis macht saubere Energie günstiger, das Label belohnt sparsame Geräte – und wer wenig verbraucht, gewinnt mit der Dividende."),
-    ("Gute Arbeit und Wachstum", "Arbeit trägt höchstens ein Drittel, ohne Sozialabgaben auf den Lohn. Jeder zusätzlich verdiente Euro lohnt sich – in jedem Alter. Eine Tätigkeitsbörse vor Ort und digital vermittelt auch kleine Arbeit für wenige Stunden."),
-    ("Innovation und Infrastruktur", "Ein gemeinsamer Forschungsraum, Gründen ohne Abgabenhürde; besteuert wird der Boden, nicht das Gebäude – Bauen und Sanieren lohnen sich."),
+    ("Sauberes Wasser und Sanitäreinrichtungen", "Wasser und Abwasser liegen bei den Kommunen, mit festen Beträgen je Einwohner. Pestizide und Dünger stehen in der teuersten Stufe des Labels."),
+    ("Bezahlbare und saubere Energie", "Der CO₂-Preis macht saubere Energie günstiger, das Label belohnt sparsame Geräte – und wer wenig verbraucht, gewinnt mit der Dividende."),
+    ("Menschenwürdige Arbeit und Wirtschaftswachstum", "Arbeit trägt höchstens ein Drittel, ohne Sozialabgaben auf den Lohn. Jeder zusätzlich verdiente Euro lohnt sich – in jedem Alter. Eine Tätigkeitsbörse vor Ort und digital vermittelt auch kleine Arbeit für wenige Stunden."),
+    ("Industrie, Innovation und Infrastruktur", "Ein gemeinsamer Forschungsraum, Gründen ohne Abgabenhürde; besteuert wird der Boden, nicht das Gebäude – Bauen und Sanieren lohnen sich."),
     ("Weniger Ungleichheiten", "Einkünfte ohne Arbeit, großes Erbe und große Vermögen tragen mehr; die unteren Einkommen haben mehr als heute."),
-    ("Nachhaltige Städte", "Die Bodenabgabe bremst Spekulation und darf nicht auf Mieten umgelegt werden. Starke Kommunen entscheiden selbst."),
-    ("Nachhaltiger Konsum", "Das Label zeigt den Fußabdruck jedes Produkts; Schädliches kostet ein Drittel, klimaschädliche Subventionen fallen weg."),
-    ("Klimaschutz", "150 € je Tonne CO₂, an alle zurückgegeben. Das Pariser Abkommen ist Voraussetzung der Teilnahme."),
+    ("Nachhaltige Städte und Gemeinden", "Die Bodenabgabe bremst Spekulation und darf nicht auf Mieten umgelegt werden. Starke Kommunen entscheiden selbst."),
+    ("Nachhaltige/r Konsum und Produktion", "Das Label zeigt den Fußabdruck jedes Produkts; Schädliches kostet ein Drittel, klimaschädliche Subventionen fallen weg."),
+    ("Maßnahmen zum Klimaschutz", "150 € je Tonne CO₂, an alle zurückgegeben. Das Pariser Abkommen ist Voraussetzung der Teilnahme."),
     ("Leben unter Wasser", "Weniger Dünger und Pestizide in Flüssen und Meeren durch die Sonderstufe; das Label erfasst den Ressourcenverbrauch."),
     ("Leben an Land", "Die Bodenabgabe macht brachliegende Grundstücke teuer und schont so neue Flächen; chemischer Pflanzenschutz wird teurer."),
-    ("Frieden und starke Institutionen", "Rechtsstaatlichkeit ist Bedingung der Teilnahme. Ein gemeinsames Gericht steht jedem offen, alle Werte stehen in einem öffentlichen Register."),
-    ("Partnerschaften", "Eine offene Gemeinschaft der Staaten, Besteuerung am Ort der Kunden und ein geordneter Umgang mit alten Schulden."),
+    ("Frieden, Gerechtigkeit und starke Institutionen", "Rechtsstaatlichkeit ist Bedingung der Teilnahme. Ein gemeinsames Gericht steht jedem offen, alle Werte stehen in einem öffentlichen Register."),
+    ("Partnerschaften zur Erreichung der Ziele", "Eine offene Gemeinschaft der Staaten, Besteuerung am Ort der Kunden und ein geordneter Umgang mit alten Schulden."),
 ]
 FARBEN = ["#0F3B5C", "#1D7A4F", "#6497B8", "#B8860B"]
-# Offizielle Symbole (deutsche Fassung UNRIC) als eigene Dateien in seite/stand-d/sdg/SDG<n>DE.jpg, unverändert und vollständig (Richtlinien der
-# Vereinten Nationen, September 2023). Fehlt eine Datei, steht ersatzweise ein Nummernfeld.
-SDG_DIR = AUS.parent / "sdg"
+# Offizielle Symbole als eigene Dateien in seite/stand-d/sdg/SDG<n><SPRACHE>.jpg, unverändert (Richtlinien der Vereinten Nationen, September 2023).
+# Regel (Initiative, 21.12.2026): Die Symbole werden nie verändert. Fehlt in einer Sprache auch nur eines, zeigt diese Sprache alle 17 in der
+# englischen Fassung. Liegen auch die englischen nicht vollständig vor, stehen für alle 17 Nummernfelder (kein Gemisch aus Bild und Feld).
+SDG_DIR = W / "seite" / "stand-d" / "sdg"
+SDG_SPRACHE = {"EU30": "EN"}.get(LAND, LAND) if LAND else "DE"      # Länder-Modus: Sprache der Fassung (EU30 → englisch)
+
+
+def sdg_fassung(kennung):
+    """Kennung der Symbolfassung (DE, EN, …) oder None, wenn weder die eigene noch die englische Fassung vollständig vorliegt."""
+    for k in (kennung, "EN"):
+        if all((SDG_DIR / f"SDG{n}{k}.jpg").is_file() for n in range(1, 18)):
+            return k
+    return None
+
+
+SDG = sdg_fassung(SDG_SPRACHE)
+
+
+def sdg_bild(n, t, groesse, klasse=""):
+    if SDG is None:
+        return ""
+    k = f' class="{klasse}"' if klasse else ""
+    return f'<img{k} src="sdg/SDG{n}{SDG}.jpg" width="{groesse}" height="{groesse}" alt="Ziel {n}: {e(t)}">'
+
+
 def symbol(i, t):
-    datei = SDG_DIR / f"SDG{i + 1}DE.jpg"
     feld = f'<div class="nr" style="background:{FARBEN[i % 4]}">{i + 1}</div>'
-    # immer eingebunden: liegt die Datei (noch) nicht neben der Seite, entfernt sich das Bild und das Nummernfeld erscheint
-    return f'<div><img class="sdg" src="sdg/{datei.name}" width="88" height="88" alt="Ziel {i + 1}: {e(t)}" onerror="this.remove()">{feld}</div>'
+    return f'<div>{sdg_bild(i + 1, t, 88, "sdg")}{feld}</div>'
 ziele_html = "".join(f'<div>{symbol(i, t)}<div><h3>{e(t)}</h3><p>{e(x)}</p></div></div>' for i, (t, x) in enumerate(ZIELE))
+# Herkunftsangabe der Symbole; im Länder-Modus immer der Satz, den die Übersetzungsdateien kennen (sie nennen keine Sprachfassung).
+SDG_HERKUNFT = ("Symbole der Ziele: Vereinte Nationen, deutsche Fassung des Regionalen Informationszentrums der Vereinten Nationen (UNRIC); "
+                if LAND or SDG == "DE" else
+                "Symbole der Ziele: Vereinte Nationen, englische Fassung (die deutsche liegt nicht vollständig vor); " if SDG == "EN" else
+                "Die Felder zeigen die Nummern der Ziele; die Symbole der Vereinten Nationen liegen noch nicht vor und werden, sobald abgelegt, ")
 neu_ende = f'''
 <section id="ziele">
   <div class="wrap">
     <h2>Was das Goldene Drittel für die 17 Ziele erreichen kann</h2>
     <p class="lede">Die Vereinten Nationen haben sich 17 Ziele für nachhaltige Entwicklung gesetzt. Jede Regel des Goldenen Drittels zahlt auf mindestens eines davon ein – und jeder Teilnehmerstaat berichtet regelmäßig, wie weit er gekommen ist.</p>
     <div class="ziele17">{ziele_html}</div>
-    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). Symbole der Ziele: Vereinte Nationen, deutsche Fassung des Regionalen Informationszentrums der Vereinten Nationen (UNRIC); verwendet zur Information nach den <a href="https://www.un.org/sustainabledevelopment/news/communications-material/">Richtlinien der Vereinten Nationen für das SDG-Logo und die 17 Symbole</a>. Der Inhalt dieser Seite wurde von den Vereinten Nationen weder geprüft noch gebilligt und gibt nicht die Auffassung der Vereinten Nationen, ihrer Bediensteten oder ihrer Mitgliedstaaten wieder.</p>
+    <p class="fineprint">Was das Konzept erreichen soll; gerechnet sind bisher die Wirkungen auf Armut und die unteren Einkommen (Ziele 1 und 10). {SDG_HERKUNFT}verwendet zur Information nach den <a href="https://www.un.org/sustainabledevelopment/news/communications-material/">Richtlinien der Vereinten Nationen für das SDG-Logo und die 17 Symbole</a>. Der Inhalt dieser Seite wurde von den Vereinten Nationen weder geprüft noch gebilligt und gibt nicht die Auffassung der Vereinten Nationen, ihrer Bediensteten oder ihrer Mitgliedstaaten wieder.</p>
   </div>
 </section>
 
@@ -567,7 +594,7 @@ klapp("erfahrung", '<div class="reg-grid"', "Aufklappen: sechs Beispiele aus and
 klapp("gestern", '<div class="zwei-erbe">', "Aufklappen: ein Zehntel, Rückgabe der Beiträge, Rangfolge bei Knappheit", bis='\n  </div>\n</section>')
 # Zeile der 17 Symbole (eine Reihe, wie die Richtlinien es erlauben) über dem aufklappbaren Feld
 _zeile = '<div class="sdgzeile" role="list" aria-label="Die 17 Ziele">' + "".join(
-    f'<span class="sdgk" role="listitem"><img src="sdg/SDG{n}DE.jpg" width="64" height="64" alt="Ziel {n}: {e(t)}" onerror="this.remove()"><b style="background:{FARBEN[(n - 1) % 4]}">{n}</b></span>'
+    f'<span class="sdgk" role="listitem">{sdg_bild(n, t, 64)}<b style="background:{FARBEN[(n - 1) % 4]}">{n}</b></span>'
     for n, (t, _) in enumerate(ZIELE, 1)) + "</div>"
 S = S.replace('<details class="klapp"><summary>Aufklappen: was das Konzept', _zeile + '<details class="klapp"><summary>Aufklappen: was das Konzept', 1)
 

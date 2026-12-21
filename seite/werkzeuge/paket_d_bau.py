@@ -18,7 +18,7 @@ from pathlib import Path
 
 W = Path(__file__).resolve().parents[2]
 SDG = W / "seite" / "stand-d" / "sdg"
-VERSION = "v5.9.0"
+VERSION = "v5.9.1"
 SPRACHEN = ("de", "en", "fr", "it", "es", "pl")
 ZIEL = Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "paket-stand-d" / "seite"
 SCHRIFTEN_ALT = W / "seite" / "stand-a-national" / "de.html"

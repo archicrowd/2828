@@ -6520,6 +6520,49 @@ Unverändert: Altlastendienst 3,38 % BIP, Gesamtlast 41,2 % BIP, Fondsschuld unt
 
 ---
 
+### v5.9.1 — Symbole der 17 Ziele: Regel für fehlende Sprachfassungen, amtliche Namen geprüft
+
+**Art der Änderung: PATCH (Webseite).** 21. Dezember 2026.
+
+**Auftrag der Initiative (21.12.2026):** Symbole laden (DE von UNRIC, EN/FR/ES von un.org, IT/PL von den Informationszentren), unverändert in
+`seite/stand-d/sdg/` als `SDG<n><SPRACHE>.jpg` ablegen, Quelle in `LIESMICH.md`; Namen der 17 Ziele in `sprachen_d/*.json` mit den offiziellen
+Bezeichnungen abgleichen. Nachtrag: „Ändere niemals die Symbole selbst. Fehlt eines, wähle in der Sprache komplett die englischen Symbole.
+Ansonsten entscheide nach Sinnfälligkeit.“
+
+**Umsetzung:**
+- Regel in `stand_d_bau.py` (`sdg_fassung`): eigene Fassung, wenn alle 17 Dateien vorliegen; sonst alle 17 englischen; liegen auch die nicht
+  vollständig vor, Nummernfelder für alle 17 (kein Gemisch). Die Bilder werden nur noch eingebunden, wenn die Fassung vollständig ist
+  (vorher immer mit `onerror`). Im Länder-Modus wählt `stand_d_bau.py` die Fassung der Zielsprache (EU30 → EN); die Ersetzung `DE` → Sprache in
+  `stand_d_sprachen.py` entfällt. Der Herkunftshinweis der deutschen Seite nennt die verwendete Fassung.
+- Geprüft in einer Kopie mit Platzhalterdateien (16 DE, 17 EN, 17 FR): de → EN, fr → FR, it → EN, en → EN; Hinweis „englische Fassung“ auf der
+  deutschen Seite.
+- Deutsche Namen der Ziele (entschieden nach Sinnfälligkeit): statt der Kurzformen die Aufschrift der deutschen Symbole (UNRIC), damit Überschrift
+  und Symbol übereinstimmen wie in den übrigen fünf Sprachen. Geändert: 6, 7, 8, 9, 11, 12, 13, 16, 17 (z. B. „Sauberes Wasser“ →
+  „Sauberes Wasser und Sanitäreinrichtungen“). Ziel 12 nach dem Symbol „Nachhaltige/r Konsum und Produktion“; der Seitentext von UNRIC schreibt
+  „Nachhaltiger Konsum und Produktion“. Die Schlüssel in `sprachen_d/*.json` sind entsprechend umbenannt, die Übersetzungen unverändert.
+- `seite/stand-d/sdg/LIESMICH.md`: Regel und Fundorte.
+
+**Abgleich der Namen in `sprachen_d/*.json` (en, fr, es, it, pl) mit der Aufschrift der Symbole:** alle 85 gleich, keine Änderung.
+- EN, FR: alle 17 Symbole auf un.org/sustainabledevelopment gelesen.
+- ES: Symbole 1–16 auf un.org gelesen; Symbol 17 lädt dort nicht, nach Seitentext („Alianzas para lograr los objetivos“).
+- IT: Liste auf unric.org/it; Symbole 14 und 15 einzeln gelesen („La vita sott’acqua“, „La vita sulla terra“; der Seitentext lässt „La“ weg).
+- PL: Symbole 1–12 auf der Seite von UNIC Warsaw; 13–17 dort abgeschnitten, nach SDG-Portal der Regierung (gov.pl, 13–15) und Bericht des
+  Ministeriums für Entwicklung und Technologie (2025, 16–17) – Sekundärquellen.
+- Abweichungen der Seitentexte vom Symbol (nicht übernommen): FR 12 Übersicht „durables“ (Symbol „responsables“), ES 12 Übersicht „consumos“
+  (Schreibfehler der Seite), IT 14/15 ohne Artikel.
+
+**Nicht erledigt:** Die Symboldateien sind nicht abgelegt. Der Download aus der Arbeitsumgebung ist gesperrt (Proxy, HTTP 403 für unric.org;
+der Auslieferungsserver `e4k4c4x9.delivery.rocketcdn.me` und `www.un.org` sind nicht freigegeben). Bis dahin zeigen alle sechs Fassungen
+Nummernfelder (R45).
+
+**Datenquelle:** keine neue (Webseiten der Vereinten Nationen, UNRIC, UNIC Warsaw, gov.pl; gelesen am 21.12.2026).
+
+**Bewegte Zahl:** keine (Darstellung).
+
+**Wodurch aufgefallen:** Auftrag der Initiative; die Kurzformen der deutschen Namen beim Abgleich mit UNRIC.
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
