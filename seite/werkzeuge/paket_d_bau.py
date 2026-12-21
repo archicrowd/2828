@@ -5,6 +5,7 @@ Stellt zusammen, was auf dem Server die Seiten von Stand C ersetzt:
   de.html, en.html, fr.html, it.html, es.html, pl.html   aus seite/stand-d/<sprache>-hochladen.html (stand_d_bau.py, stand_d_sprachen.py;
                      ohne Vorentwurf-Hinweis, Impressum wie bisher, Schriften aus fonts/ auf dem Server)
   sdg/SDG<n><SPRACHE>.jpg   die offiziellen Symbole der 17 Ziele je Sprache, soweit in seite/stand-d/sdg/ vorhanden
+  index.html         Weiterleitung nach Browsersprache, sonst Englisch (aus paket_bau.index_html)
   LIESMICH-HOCHLADEN.txt
 Nicht im Paket: fonts/ (liegt auf dem Server; geprüft wird, dass die Seiten nur dort vorhandene Schriften verlangen).
 
@@ -18,7 +19,7 @@ from pathlib import Path
 
 W = Path(__file__).resolve().parents[2]
 SDG = W / "seite" / "stand-d" / "sdg"
-VERSION = "v5.9.2"
+VERSION = "v5.9.3"
 SPRACHEN = ("de", "en", "fr", "it", "es", "pl")
 ZIEL = Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "paket-stand-d" / "seite"
 SCHRIFTEN_ALT = W / "seite" / "stand-a-national" / "de.html"
@@ -45,9 +46,16 @@ def main() -> int:
             if (SDG / n).exists():
                 shutil.copy2(SDG / n, ZIEL / "sdg" / n)
         fehlen[sp] = [n for n in verlangt if not (SDG / n).exists()]
+    # index.html: Weiterleitung nach Browsersprache, sonst Englisch (wie Stand C, paket_bau.index_html)
+    import importlib.util as _u
+    _sp = _u.spec_from_file_location("paket_bau", W / "seite" / "werkzeuge" / "paket_bau.py")
+    _pb = _u.module_from_spec(_sp)
+    _sp.loader.exec_module(_pb)
+    (ZIEL / "index.html").write_text(_pb.index_html(), encoding="utf-8")
     (ZIEL / "LIESMICH-HOCHLADEN.txt").write_text(
         f"Das Goldene Drittel – Webseite Stand D in sechs Sprachen ({VERSION})\n\n"
-        "1. de.html, en.html, fr.html, it.html, es.html und pl.html ersetzen die bisherigen Dateien im Wurzelverzeichnis der Seite.\n"
+        "1. index.html, de.html, en.html, fr.html, it.html, es.html und pl.html ersetzen die bisherigen Dateien im Wurzelverzeichnis der Seite\n"
+        "   (index.html leitet nach der Sprache des Browsers weiter, sonst auf en.html; ohne Cookies).\n"
         "2. Ordner sdg/ neben die Seiten hochladen (Symbole der 17 Ziele je Sprache, unverändert: SDG<n>DE.jpg, SDG<n>EN.jpg usw.).\n"
         "3. fonts/ bleibt auf dem Server unverändert.\n"
         "4. Die Zahlen der Sprachfassungen stammen aus der Länderrechnung (stand_d_laender, Prüfrechnung); en zeigt das Mittel der 30 Staaten\n"

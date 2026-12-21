@@ -6582,6 +6582,18 @@ Nummernfelder (R45).
 
 **Wodurch aufgefallen:** Freigabe und Auftrag der Initiative.
 
+### v5.9.3 — Upload-Paket mit index.html (Weiterleitung nach Browsersprache)
+
+**Art der Änderung: PATCH (Werkzeug).** 21. Dezember 2026.
+
+**Anlass:** Hinweis der Initiative: Im Paket v5.9.2 fehlte die Startseite `index.html`.
+
+**Umsetzung:** `seite/werkzeuge/paket_d_bau.py` legt `index.html` ins Paket, erzeugt mit `paket_bau.index_html` wie in Stand C (v3.22.1). Die Seite leitet nach der Sprache des Browsers auf de/en/fr/it/es/pl.html weiter, sonst auf en.html. Sie setzt keine Cookies und zeigt ohne JavaScript die sechs Sprachlinks. Die LIESMICH-Datei nennt die Datei.
+
+**Datenquelle:** keine. **Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Hinweis der Initiative beim Hochladen.
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung
