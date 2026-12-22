@@ -6594,6 +6594,24 @@ Nummernfelder (R45).
 
 **Wodurch aufgefallen:** Hinweis der Initiative beim Hochladen.
 
+### v5.10.0 — Kurzfassung Stand D als PDF (R34, erster Teil)
+
+**Art der Änderung: MINOR (neues Dokument).** 22. Dezember 2026.
+
+**Anlass:** Hinweis der Initiative: Die Anhänge der Webseite (Konzept, Kurzfassung, Working Paper) beschreiben noch Stand C (Fassung 4.68 vom 24.10.2026 bzw. Working Paper v4.104). Entscheidung der Initiative: alle drei Dokumente auf Stand D (Weg 3). Reihenfolge: Kurzfassung (v5.10.0), Konzept (v5.11.0), Working Paper (v5.12.0); danach verweisen die Seiten auf die neuen Dateien.
+
+**Umsetzung:**
+- Neu `dokumente/werkzeuge/konzept_d_bau.js` (docx, Modus `--kurz`) → `dokumente/stand-d/Goldenes-Drittel-Kurzfassung-Stand-D.docx` und `.pdf` (zwei Seiten).
+- Inhalt nach `projekt/Kurzfassung-Stand-D-2026-12-19.md`, ergänzt um die Länderwerte aus v5.8.0. Jede Zahl stammt aus `stand_d.json`, `zwei_schichten.json`, `haushaltsplan_d.json` und `stand_d_laender.json`.
+- Die Anteile der Haushalte mit mehr stehen mit einer Nachkommastelle (84,0 / 60,5 %). Die Fassung vom 19.12. rundete uneinheitlich: 60,5 → „60 von 100“, aber 94,8 → „95 von 100“.
+- Die Seiten verweisen noch auf die Dateien von Stand C; die Umstellung folgt, wenn alle drei Dokumente vorliegen.
+
+**Geprüft:** PDF angesehen (zwei Seiten, Tabellen vollständig); Zahlen gegen die Ergebnisdateien und gegen die deutsche Seite.
+
+**Datenquelle:** keine neue. **Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Hinweis der Initiative (Anhänge veraltet).
+
 ---
 
 ## 4 | Korrekturen, Fortsetzung
