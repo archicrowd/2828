@@ -3,7 +3,8 @@
 // Aufruf aus dem Repository-Wurzelordner: NODE_PATH=/opt/npm-tools/node_modules node dokumente/werkzeuge/konzept_d_bau.js --kurz
 // Danach: soffice --headless --convert-to pdf --outdir dokumente/stand-d dokumente/stand-d/<datei>.docx
 // Vorgänger Stand C: konzept33-bau.js (Fassung 4.68, archiviert in dokumente/entwurf/).
-const VERSION = 'v5.10.0', DATUM = '22. Dezember 2026';
+const VERSION = KURZ_VERSION(), DATUM = '22. Dezember 2026';
+function KURZ_VERSION() { return process.argv.includes('--kurz') ? 'v5.10.0' : 'v5.11.0'; }   // Kurzfassung unverändert seit v5.10.0
 const KURZ = process.argv.includes('--kurz');
 const d = require('docx');
 const {Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType, Footer, PageNumber, LevelFormat} = d;
@@ -36,7 +37,7 @@ const tab = (cols, rows, {hl = {}} = {}) => {
   const ws = cols.map(x => x.w), s = ws.reduce((x, y) => x + y, 0);
   return new Table({columnWidths: ws, width: {size: s, type: WidthType.DXA}, rows: [
     new TableRow({tableHeader: true, children: cols.map(x => zelle(x.t, {w: x.w, b: true, fill: grau, al: x.al}))}),
-    ...rows.map((r, i) => new TableRow({children: r.map((t, j) => zelle(t, {w: ws[j], b: !!hl[i], fill: hl[i] ? akz : undefined, al: cols[j].al}))}))]});
+    ...rows.map((r, i) => new TableRow({cantSplit: true, children: r.map((t, j) => zelle(t, {w: ws[j], b: !!hl[i], fill: hl[i] ? akz : undefined, al: cols[j].al}))}))]});
 };
 const Q = t => P([[t, false, true]], {sz: 18, sp: 200});
 const RT = AlignmentType.RIGHT;
@@ -96,7 +97,7 @@ const kurz = [
   P('Das Konzept wird offen entwickelt. Jede Rechnung ist nachprüfbar (Skripte MIT, Texte und Ergebnisse CC BY 4.0), jeder Fehler wird im Logbuch geführt. Eingeladen sind alle, nicht nur Fachleute.'),
 ];
 
-const inhalt = KURZ ? kurz : (() => { throw new Error('Das Konzept Stand D folgt mit v5.11.0; bitte --kurz verwenden.'); })();
+const inhalt = KURZ ? kurz : require('./konzept_d_text.js')({SD, ZS, HP, LD, lies, de, eu, pr, vzeu, BSP, P, H1, H2, L, tab, Q, RT, run, W, Paragraph, Table, TableRow, TableCell, WidthType, ShadingType, VERSION, DATUM});
 const doc = new Document({
   creator: 'Initiative 28:28', title: `Das Goldene Drittel – ${KURZ ? 'Kurzfassung' : 'Konzept'} (Stand D, ${VERSION})`,
   styles: {default: {document: {run: {font: F, size: 21}}},

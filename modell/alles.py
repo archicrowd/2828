@@ -120,6 +120,7 @@ STUFEN = [
     ("Webseite: Wohin das Geld fließt, heute ↔ Goldenes Drittel (sechs Sprachen)", ["seite/werkzeuge/geldfluss_bau.py"]),
     ("Forschungsseite (docs/, GitHub Pages): Themen, Prüfungen, Zahlen zum Zitieren", ["seite/werkzeuge/forschung_bau.py"]),
     ("Working Paper (englisch, aus den Ergebnisdateien; PDF-Stand)", ["dokumente/werkzeuge/working_paper_bau.py"]),
+    ("Kurzfassung und Konzept Stand D gegen Rechnung (PDF, N81)", ["modell/pruefe_dokumente_d.py"]),
     ("Gesamtkonzept gegen Rechnung", ["modell/pruefe_konzept.py"]),
     ("Textentwurf gegen Rechnung", ["modell/pruefe_konzept.py", "--entwurf"]),
     ("Kennzahlen gegen Ergebnisdateien (KENNZAHLEN.md)", ["modell/pruefe_kennzahlen.py"]),

@@ -6614,6 +6614,29 @@ Nummernfelder (R45).
 
 ---
 
+### v5.11.0 — Konzept Stand D als PDF, mit philosophischen Beiträgen (R34, zweiter Teil)
+
+**Art der Änderung: MINOR (neues Dokument, neue Prüfstufe).** 22. Dezember 2026.
+
+**Anlass:** Weg 3 (siehe v5.10.0). Gliederung von der Initiative bestätigt mit dem Auftrag: „Füge den methodischen Ansätzen und Beschreibungen auch jeweils einen kurzen philosophischen Beitrag bei.“
+
+**Umsetzung:**
+- Neu `dokumente/werkzeuge/konzept_d_text.js` (Inhalt), eingebunden von `konzept_d_bau.js` (ohne `--kurz`) → `dokumente/stand-d/Goldenes-Drittel-Konzept-Stand-D.docx` und `.pdf` (zehn Seiten, Entwurf zur Freigabe).
+- Gliederung: 1 Warum ein neues System, 2 Zeitplan und zwei Ebenen, 3 Grundsystem, 4 Dividendenpaket, 5 nationale Altlastenverwaltung, 6 Finanzierung, 7 Was bei den Menschen ankommt, 8 Andere Länder, 9 Die 17 Ziele und die Gemeinschaft der Staaten, 10 Was noch offen ist, 11 Quellen.
+- Je Abschnitt 1 bis 10 ein Kasten „Gedanke“: Arendt und Simon, Subsidiarität und Popper, Smith und George, Paine, Jonas, Aristoteles, Rawls, Smith und Sen, Kant und Ostrom, Popper. Alle Beiträge stehen **sinngemäß und verkürzt**, nicht wörtlich zitiert. Die Stellenangaben (Kapitel, Paragraf) sind aus dem Gedächtnis gesetzt und **an den Ausgaben zu prüfen** (Annahme). Jeder Kasten benennt, wo der Gedanke an Grenzen stößt oder wofür er nur als Maßstab dient.
+- Zahlen ausschließlich aus `stand_d.json`, `zwei_schichten.json`, `haushaltsplan_d.json`, `stand_d_laender.json`, `altvermoegen.json`, `arbeit_im_alter.json`, `grundsystem_regeln.json`, `treffgenauigkeit.json`.
+- Tabellen und Kästen brechen nicht mehr über Seiten (`cantSplit`); die Kurzfassung wurde mit diesem Werkzeug neu gebaut, Inhalt unverändert (v5.10.0).
+- Neue Stufe `modell/pruefe_dokumente_d.py` in `alles.py`: sucht im PDF-Text der Kurzfassung 13 und des Konzepts 15 Kernwerte (Paket, Baranteil, fester Anteil, Deckel, Haushalte mit mehr, Gesamtlast, Länderpakete, q, Jahr unter 60 %). Fehlt einer, ist das Dokument veraltet. Damit ist N81 von „offen“ auf „ok“ gesetzt.
+- Quellenangaben gegen die Parameterdateien geprüft: Eurostat-Fundstellen auf die tatsächlich verwendeten Tabellen beschränkt; Automatisierungsliteratur mit Acemoglu (2024, NBER WP 32487) und Filippucci, Gal, Schief (OECD 2024) nach `modell/dynamik33.toml`.
+
+**Geprüft:** zehn Seiten angesehen (keine leeren Felder, kein „undefined“, Tabellen vollständig); `pruefe_dokumente_d.py` ohne Befund.
+
+**Datenquelle:** keine neue. **Bewegte Zahl:** keine.
+
+**Wodurch aufgefallen:** Hinweis der Initiative (Anhänge veraltet).
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
