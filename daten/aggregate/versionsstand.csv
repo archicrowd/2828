@@ -69,7 +69,7 @@ daten/aggregate/sdg_kennzahlen.json,v4.67,v4.97,9b2f851,ja
 daten/aggregate/sozial_laender.json,v4.3,v4.97,9b2f851,ja
 daten/aggregate/sozialschutz.json,v3.42,v4.61,6aa05b6,ja
 daten/aggregate/staatenauswahl.json,v4.75,v4.97,9b2f851,ja
-daten/aggregate/stand_d.json,v5.5.0,v5.5.0,ac23501,nein
+daten/aggregate/stand_d.json,v5.5.0,v5.12.0,Arbeitsstand,ja
 daten/aggregate/stand_d_laender.json,v5.8.0,v5.8.0,f52eca1,nein
 daten/aggregate/stellschrauben.json,v4.103,v4.105,ff6c77c,ja
 daten/aggregate/struktur_vergleich.json,v4.99,v4.99,7b16284,nein

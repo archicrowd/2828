@@ -1,4 +1,4 @@
-# Projektsteuerung TAX 28:28 (Stand v5.9.2, 21. Dezember 2026)
+# Projektsteuerung TAX 28:28 (Stand v5.12.0, 22. Dezember 2026)
 
 Maßgeblich ist das private Repository `archicrowd/2828` (main). Der Projektraum „2525" spiegelt Logbuch
 Band I bis III und diese Anleitung; der Abgleich geschieht von Hand.
@@ -25,8 +25,10 @@ Autorin des Konzepts: Initiative 28:28 (Name nur im Impressum der Webseite). Liz
   - v5.9 Webseite in sechs Sprachen auf Stand D (`seite/werkzeuge/stand_d_sprachen.py`, Übersetzungen in `seite/werkzeuge/sprachen_d/`).
   - v5.9.2 Webseite von der Initiative freigegeben (21.12.2026); englische Symbole der 17 Ziele auf allen sechs Fassungen.
   - v5.9.1 Symbole der 17 Ziele: fehlt in einer Sprache eines, alle 17 englisch; deutsche Namen nach UNRIC; Namen aller Sprachen an der Quelle geprüft.
+  - v5.10–v5.12 Dokumente Stand D: Kurzfassung (2 Seiten), Konzept mit philosophischen Beiträgen (10 Seiten), Working Paper englisch (8 Seiten) in `dokumente/stand-d/`; Prüfstufe `modell/pruefe_dokumente_d.py`; Seiten verlinken die neuen Dateien, Paket mit `dokumente/`; Korrektur 103 (Dividende ohne Wachstumsschub nicht gedeckt: tragbar 21,2 % statt 23,4 %, Entscheidung E38 offen).
 - **Offen** (Logbuch Band III, Abschnitt 7):
-  - R34 Dokumente auf Stand D (Konzept, Working Paper, Forschungsseite; Webseite in sechs Sprachen seit v5.9.0 auf Stand D);
+  - E38 Regel für den festen Anteil, wenn der Wachstumsschub ausbleibt (Korrektur 103);
+  - R34 Forschungsseite und DOI auf Stand D (nach der Nachprüfung; Kurzfassung, Konzept, Working Paper seit v5.12.0 auf Stand D);
   - R46 Länderrechnung Stand D vertiefen;
   - R36 Rest im Haushalt DE;
   - R38 Treffgenauigkeit;

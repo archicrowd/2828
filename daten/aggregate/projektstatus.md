@@ -1,6 +1,6 @@
 # Projektstatus (erzeugt von projekt/pruefe_projekt.py)
 
-Modellstand v4.104 · höchste Korrekturnummer 102 · 769 Dateien im Repository
+Modellstand v4.104 · höchste Korrekturnummer 103 · 773 Dateien im Repository
 
 ## Bausteine
 
@@ -124,6 +124,7 @@ Modellstand v4.104 · höchste Korrekturnummer 102 · 769 Dateien im Repository
 | N79 | B31 Drittel-System | B31 Drittel-System | offen |
 | N80 | B31 Drittel-System | B31 Drittel-System | offen |
 | N81 | B31 Drittel-System | B31 Drittel-System | ok |
+| N82 | B31 Drittel-System | B31 Drittel-System | ok |
 
 ## Ergebnis dieses Laufs
 

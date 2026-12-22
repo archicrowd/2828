@@ -163,6 +163,7 @@
   },
   "ohne_ki": {
    "anteil_tragbar_pct": 21.2,
+   "ruecklage_min_pct_bip": -6.36,
    "drittel_erreicht": null,
    "anteil_2060": 23.4
   }

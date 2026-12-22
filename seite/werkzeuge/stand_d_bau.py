@@ -434,7 +434,7 @@ S = S[:i] + verteilung + '<div hidden class="stand-c-alt">' + S[i:j] + "</div>\n
 treppe = "".join(f'<li style="--h:{v / 40 * 100:.0f}%"><span>{de(v, 1)} %</span><em>{j_}</em></li>' for j_, v in fs)
 zwischen('<h2>Die Transformationsdividende im Wandel</h2>', '<details class="mehr" open>',
          f'''<h2>Die Dividende sinkt nie – sie wächst mit dem Fortschritt</h2>
-    <p class="lede">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} im Monat. Eine Rücklage gleicht schwache Jahre aus, damit sie nie sinkt. Wenn Automatisierung, weniger Bürokratie und ein Markt ohne Grenzen die Wirtschaft stärken, steigt der Anteil – {f'ein Drittel des Grundbedarfs wird um {g["drittel_erreicht"]} erreicht, 2060 sind es {eur(p60["bar_erwachsen"])}.' if g["drittel_erreicht"] else f'bis 2060 auf {de(g["fortschritt"][-1][1], 1)} % des Grundbedarfs, das sind {eur(p60["bar_erwachsen"])} im Monat.'} Bleibt dieser Fortschritt aus, bleibt die Dividende gesichert, aber ohne Anstieg.</p>
+    <p class="lede">Die Dividende ist ein fester Anteil des Grundbedarfs: zum Start {de(g["anteil_fest_pct"], 1)} %, {eur(p28["bar_erwachsen"])} im Monat. Eine Rücklage gleicht schwache Jahre aus, damit sie nie sinkt. Wenn Automatisierung, weniger Bürokratie und ein Markt ohne Grenzen die Wirtschaft stärken, steigt der Anteil – {f'ein Drittel des Grundbedarfs wird um {g["drittel_erreicht"]} erreicht, 2060 sind es {eur(p60["bar_erwachsen"])}.' if g["drittel_erreicht"] else f'bis 2060 auf {de(g["fortschritt"][-1][1], 1)} % des Grundbedarfs, das sind {eur(p60["bar_erwachsen"])} im Monat.'} Bleibt dieser Fortschritt aus, reicht die Rücklage für den festen Anteil nicht: Nach der Rechnung für Deutschland wären dann {de(SD["grundsystem"]["ohne_ki"]["anteil_tragbar_pct"], 1)} % des Grundbedarfs tragbar statt {de(SD["grundsystem"]["anteil_fest_pct"], 1)} %. Welche Regel für diesen Fall gilt, ist noch offen.</p>
     <div class="chart-card"><div class="unit">Fester Anteil der Dividende am Grundbedarf</div><ol class="treppe" aria-label="Anteil am Grundbedarf je Jahr">{treppe}</ol>
     <p class="fineprint">Rechnung der Initiative (Stand D), Kaufkraft 2026. Der Anteil steigt nach der Fortschrittsregel, wenn die Rücklage drei Jahre über ihrem Ziel liegt. Angenommen ist ein Wachstumsschub durch Automatisierung in der Spanne der Literatur (Acemoglu 2024 bis OECD 2024).</p></div>
     ''', inklusiv=False)
@@ -545,6 +545,16 @@ zwischen('<div><h4>Impressum und Datenschutz</h4><p>', '</p></div>',
 zwischen('<p class="verstamp">', '</p>', '<p class="verstamp">Modellstand <b>Stand D · ' + VERSION + ' · Vorentwurf</b></p>')
 ersetze("Die internen Prüfungen erfassen den Modellstand bis v4.42; die Änderungen seither werden nachgeprüft.",
         "Die internen Prüfungen erfassen den Modellstand bis v4.42; Stand D wird vor der Veröffentlichung geprüft.")
+
+# ---------------------------------------------------------------- Anhänge: Dokumente Stand D (v5.12.0; vorher Stand C)
+import subprocess as _sp
+_wp = W / "dokumente" / "stand-d" / "Golden-Third-Working-Paper-Stand-D.pdf"
+_wp_seiten = int(next(z.split()[-1] for z in _sp.run(["pdfinfo", str(_wp)], capture_output=True, text=True).stdout.splitlines() if z.startswith("Pages:")))
+for _alt, _neu in (('href="dokumente/TAX-Drittel-Kurzfassung.pdf"', 'href="dokumente/Goldenes-Drittel-Kurzfassung-Stand-D.pdf"'),
+                   ('href="dokumente/TAX-Drittel-Konzept.pdf"', 'href="dokumente/Goldenes-Drittel-Konzept-Stand-D.pdf"'),
+                   ('href="https://archicrowd.github.io/goldenes-drittel/downloads/Golden-Third-Working-Paper.pdf"', 'href="dokumente/Golden-Third-Working-Paper-Stand-D.pdf"'),
+                   ('Ziele, Modell, Ergebnisse und Zielkonflikte, 14 Seiten (englisch).', f'Regeln, Modell, Ergebnisse und offene Fragen, {_wp_seiten} Seiten (englisch).')):
+    ersetze(_alt, _neu)
 
 # ---------------------------------------------------------------- Grundlagen und 17 Ziele nach vorn (Initiative, 20.12.2026): vor „Das große Erbe“
 _a = S.index('<h3 class="sub-h">Abgeleitet aus den Verträgen der Vereinten Nationen</h3>')

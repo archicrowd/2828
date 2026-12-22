@@ -125,7 +125,8 @@ def main():
                               dynamik={j: e["dynamik"][j]["bip_pct"] for j in JAHRE_AUSWEIS if j in e["dynamik"]},
                               dynamik_2045_kanaele=e["dynamik"]["2045"]["kanaele"],
                               mit_diw_vermoegen=dict(anteil_tragbar_pct=e_diw["anteil_tragbar_pct"]),
-                              ohne_ki=dict(anteil_tragbar_pct=e_ohne_ki["anteil_tragbar_pct"], drittel_erreicht=next((f_["jahr"] for f_ in e_ohne_ki["fortschritt"] if f_["anteil_pct"] >= 33.3), None),
+                              ohne_ki=dict(anteil_tragbar_pct=e_ohne_ki["anteil_tragbar_pct"], ruecklage_min_pct_bip=e_ohne_ki["ruecklage_min_pct_bip"],   # Korrektur 103
+                                           drittel_erreicht=next((f_["jahr"] for f_ in e_ohne_ki["fortschritt"] if f_["anteil_pct"] >= 33.3), None),
                                            anteil_2060=e_ohne_ki["paket"].get("2060", {}).get("anteil_grundbedarf_pct"))),
              altlastendienst=alt, haushalte=hh, gesamtlast_pct_bip=last,
              hinweis="Prozent des BIP; Euro je Monat, 2028, Kaufkraft 2026, Deutschland (Ausgaben im Mischland der zehn Staaten). Haushalte mit dem Steuersystem "

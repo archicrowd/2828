@@ -6637,6 +6637,29 @@ Nummernfelder (R45).
 
 ---
 
+### v5.12.0 — Dokumente Stand D zur Veröffentlichung: Working Paper, Korrektur 103, Seitenlinks, Paket
+
+**Art der Änderung: MINOR (neues Dokument, Korrektur, neue Prüfstufe).** 22. Dezember 2026.
+
+**Anlass:** Freigabe des Konzepts durch die Initiative mit dem Auftrag: „Alles perfekt, arbeite es für die Veröffentlichung fertig durch.“
+
+**Umsetzung:**
+- **Working Paper Stand D** (englisch, acht Seiten): neu `dokumente/werkzeuge/working_paper_d_bau.py` → `dokumente/stand-d/Golden-Third-Working-Paper-Stand-D.html` und `.pdf`. Jede Zahl aus den Ergebnisdateien; Abschnitte: Einleitung, normativer Hintergrund (die philosophischen Positionen des Konzepts in Kurzform), Regeln, Modell und Daten, Ergebnisse Deutschland mit Empfindlichkeit, andere Staaten, Grenzen, Prüfstand; Anhang mit 14 Zahlen zum Zitieren samt Ergebnisdatei und Schlüssel. Neue Stufe in `alles.py` (PDF-Stand). Der Prüfwert des PDF-Stands lässt die Zahl der Stufen und Korrekturen aus, damit eine neue Stufe das PDF nicht jedes Mal veraltet macht; das PDF ist nach jeder neuen Korrektur von Hand neu zu bauen. Working Paper Stand C, Forschungsseite und DOI bleiben bis zum Abschluss der Nachprüfung unverändert (R34, R6).
+- **Korrektur 103** (siehe Abschnitt 4): Die Aussage, die Dividende bleibe ohne Wachstumsschub „gesichert“, deckt die Rechnung nicht. `stand_d.py` weist jetzt `grundsystem.ohne_ki.ruecklage_min_pct_bip` aus (−6,36 % BIP). Webseite (sechs Sprachen), Konzept, Kurzfassung und Working Paper berichtigt; neue offene Entscheidung **E38**: Welche Regel gilt, wenn der Wachstumsschub ausbleibt (niedrigerer Startanteil, Ausgleich aus anderen Einnahmen oder ein Anteil, der in diesem Fall sinken darf)?
+- **Stellenangaben der philosophischen Beiträge** geprüft (Sekundärquellen im Netz): Quadragesimo anno Nr. 79 (Subsidiarität) bestätigt; Simon, Boston Review Oktober/November 2000, Schätzung „mindestens etwa 90 %“ des Einkommens aus gesellschaftlichem Kapital bestätigt und im Text präzisiert (vorher „der größte Teil“); Aristoteles mit Bekker-Zählung 1130b30–1132b20 statt Kapitelzählung; Jonas' Imperativ S. 36 (Ausgabe 1984); Rawls §§ 11–13, 24; Popper, Poverty of Historicism, Abschnitt 21; Smith Buch V, Kap. 2, Teil 2 (vier Grundsätze) und Art. 4 (Leinenhemd); Kant: Erster und Zweiter Definitivartikel. Die Angaben zu Smith, Kant und Popper folgen den üblichen Zitierweisen und sind nicht einzeln an einer Ausgabe geprüft; das Konzept sagt das. Literaturangaben Acemoglu (2024; auch Economic Policy, doi:10.1093/epolic/eiae042) und Filippucci, Gal, Schief (2024; OECD Artificial Intelligence Papers 29, doi:10.1787/b524a072-en) vervollständigt.
+- **Konzept und Kurzfassung** auf v5.12.0: Freigabevermerk („freigegeben am 22.12.2026, Korrektur 103 danach eingearbeitet“), Korrektur 103, E38 in Abschnitt 10.1.
+- **Seiten:** Die Anhänge verlinken jetzt `dokumente/Goldenes-Drittel-Kurzfassung-Stand-D.pdf`, `dokumente/Goldenes-Drittel-Konzept-Stand-D.pdf` und `dokumente/Golden-Third-Working-Paper-Stand-D.pdf` (vorher Stand C und Working Paper v4.104 auf der Forschungsseite); Beschreibung des Working Paper mit Seitenzahl aus dem PDF, in fünf Sprachen übersetzt (maschinell).
+- **Paket** `Webseite-v5.12.0.zip` mit Ordner `dokumente/`; `paket_d_bau.py` bricht ab, wenn eine verlinkte Datei fehlt (Nahtstelle N82).
+- `modell/pruefe_dokumente_d.py` prüft auch das Working Paper (15 Werte in englischer Schreibweise) und den Wert ohne Wachstumsschub.
+
+**Geprüft:** alle Seiten der drei PDF angesehen; Browserprüfung der sechs Fassungen zum Hochladen aus dem Paket (1280 und 400 px): keine Fehler, kein waagrechtes Scrollen, 34/34 Symbole, alle drei Dokumentlinks antworten mit 200.
+
+**Datenquelle:** keine neue. **Bewegte Zahl:** keine geltende Zahl; neu ausgewiesen Rücklage ohne Wachstumsschub −6,36 % BIP (Korrektur 103).
+
+**Wodurch aufgefallen:** Gegenprüfung der Aussagen beim Schreiben des Working Paper (Korrektur 103); Auftrag der Initiative (Veröffentlichung).
+
+---
+
 ## 4 | Korrekturen, Fortsetzung
 
 Neu ab v3.8: die Nummern 47 bis 61. **Nächste freie Nummer: 62.** Die Nummern 31 bis 41 sind
@@ -6689,6 +6712,7 @@ besetzt (Band I). Punkt B1 ist seit v3.12 Korrektur 52.
 | 100 | `neustart_altlastendienst.toml` und Papiere v4.107 (Grundsystem „mit allen Hebeln 28,5–29,9 %“) und v4.109 (Empfehlung E25 (a) „rund 29–30 %“): Label +2 Punkte als verfügbarer Hebel mit Verweis auf die Grenze „höchstens +2“ (v4.103) | Die +2 Punkte sind seit v4.97 (Label 7/13/19/27) ausgeschöpft. Ohne Label: Nicht-Arbeit 44 % und Vermögensteuer 2 % ab 1 Mio. € tragen 25,6–27,3 %; V2 (Beschluss) trägt 23,7 % (`stand_d.json`). Papiere mit Hinweis versehen | Zusammenführen der Hebel für Stand D, v5.0.0 |
 | 101 | `stand_d.py` (Anteilsrente q) | q wurde auf drei Stellen gerundet statt abgerundet; mit dem Besitzstand am Boden (v5.5) verfehlte die gerundete Quote das Ziel „unter 60 % BIP bis 2098“ um ein Jahr (2099). Jetzt abgerundet (auch `altvermoegen.py`); q 0,931 → 0,930 | `pruefe_stand_d.py`, v5.5.0 |
 | 102 | `forschung_bau.py` (Zahl der Korrekturen), daraus Working Paper und Forschungsseite (Modell-Repository, seit v5.5.0) | Die Zählung las jede Tabellenzeile des Logbuchs mit einer Zahl in der ersten Spalte, darunter „| 2060 | …“ im Eintrag v5.5.0; Working Paper und Forschungsseite nannten „2060 Korrekturen“. Jetzt nur die Korrekturtabellen (Abschnitt 4); richtig 101, mit dieser 102 | beim Bau der PDFs (Ursache der wiederkehrenden Meldung „PDF veraltet“ war die Zahl der Stufen; dabei fiel die Zahl der Korrekturen auf), v5.8.0 |
+| 103 | Webseite Stand D (`stand_d_bau.py`, sechs Sprachen), Konzept und Kurzfassung Stand D (v5.10.0/v5.11.0) | Aussage „Bleibt dieser Fortschritt aus, bleibt die Dividende gesichert, aber ohne Anstieg“ (Konzept: „bleibt die Dividende gesichert, steigt aber nicht“). Die Rechnung deckt sie nicht: Ohne den Beitrag der Automatisierung (ki_pp = 0) wären 21,2 % des Grundbedarfs tragbar statt des festen Anteils von 23,4 %; mit dem festen Anteil fiele die Rücklage im Pfad auf −6,36 % BIP. `stand_d.py` weist den Wert jetzt aus (`grundsystem.ohne_ki.ruecklage_min_pct_bip`); Texte berichtigt, Regel für diesen Fall offen (E38) | Gegenprüfung der Aussagen beim Schreiben des Working Paper Stand D, v5.12.0 |
 | 84 | `DATENZUGANG.md`, Prüfmappe, Forschungsseite, Working Paper: Repository „privat, Zugang auf Anfrage“; Webseite: Datum des Modellstands fest „18. Oktober 2026“ seit v4.8 | Repository seit 02.11.2026 öffentlich; Datum aus dem Logbuch je Version | Prüfbericht 4 (B28, B29); Vorschau der Webseite (v4.65) |
 | 83 | Forschungsseite v4.56/v4.57 (deutsch und englisch, Übersicht und Kit): „bisher 81 Korrekturen“, „68 Stufen“, beide von Hand geschrieben | 82 Korrekturen (Korrektur 82 in v4.56), 69 Stufen; seit v4.58 aus den Korrekturtabellen des Logbuchs und aus `modell/alles.py` gelesen | Rückmeldung der intern veranlassten Prüfung vom 01.11.2026 („Korrekturlog bei 81“), Gegenprobe gegen das Logbuch (v4.58) |
 | 82 | `DATENZUGANG.md`, Prüfmappe: Repository „öffentlich“ (Stand 24.10.2026) | am 01.11.2026 privat; Zugang für Prüfende auf Anfrage | Abfrage der Repository-Einstellungen für GitHub Pages (v4.56) |

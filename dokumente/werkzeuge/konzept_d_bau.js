@@ -4,7 +4,7 @@
 // Danach: soffice --headless --convert-to pdf --outdir dokumente/stand-d dokumente/stand-d/<datei>.docx
 // Vorgänger Stand C: konzept33-bau.js (Fassung 4.68, archiviert in dokumente/entwurf/).
 const VERSION = KURZ_VERSION(), DATUM = '22. Dezember 2026';
-function KURZ_VERSION() { return process.argv.includes('--kurz') ? 'v5.10.0' : 'v5.11.0'; }   // Kurzfassung unverändert seit v5.10.0
+function KURZ_VERSION() { return process.argv.includes('--kurz') ? 'v5.12.0' : 'v5.12.0'; }   // Kurzfassung unverändert seit v5.10.0
 const KURZ = process.argv.includes('--kurz');
 const d = require('docx');
 const {Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType, Footer, PageNumber, LevelFormat} = d;
@@ -61,7 +61,7 @@ const kurz = [
   H2('Zwei Ebenen'),
   P([['1. Das Grundsystem, gleich in jedem Teilnehmerstaat', true]], {sp: 60}),
   L([['Steuern: ', true], ['Arbeit höchstens ⅓; Einkünfte ohne Arbeit 40 %; Boden 2 % des Bodenwerts, nicht auf Mieten umlegbar, Stundung ab 65; Vermögen 1,5 % ab 1 Mio. € je Haushalt; Konsum nach Label 7 / 13 / 19 / 27 %, Schädliches ⅓; CO₂ 150 € je Tonne.']]),
-  L([['Dividende: ', true], [`jeden Monat ohne Antrag, ${eu(p28.bar_erwachsen)} je Erwachsenem und ${eu(p28.bar_kind)} je Kind. Zusammen mit Gesundheit, Pflege und Absicherung ergibt das ein Paket von ${eu(p28.gesamt_erwachsen)} (Kind ${eu(p28.gesamt_kind)}). Sie ist ein fester Anteil des Grundbedarfs (${pr(g.anteil_fest_pct)}), sinkt nie und steigt mit dem Fortschritt: ein Drittel um ${g.drittel_erreicht}, dann ${eu(p60.bar_erwachsen)}.`]]),
+  L([['Dividende: ', true], [`jeden Monat ohne Antrag, ${eu(p28.bar_erwachsen)} je Erwachsenem und ${eu(p28.bar_kind)} je Kind. Zusammen mit Gesundheit, Pflege und Absicherung ergibt das ein Paket von ${eu(p28.gesamt_erwachsen)} (Kind ${eu(p28.gesamt_kind)}). Sie ist ein fester Anteil des Grundbedarfs (${pr(g.anteil_fest_pct)}), sinkt nie und steigt mit dem Fortschritt: ein Drittel um ${g.drittel_erreicht}, dann ${eu(p60.bar_erwachsen)}. Das setzt einen Wachstumsschub durch Automatisierung voraus; ohne ihn wären nach der Rechnung nur ${pr(g.ohne_ki.anteil_tragbar_pct)} tragbar, und die Regel für diesen Fall ist offen.`]]),
   L([['Grundauskommen für alle mit denselben Regeln: ', true], ['Von jedem selbst verdienten Euro bleibt mindestens die Hälfte, in jedem Alter. Der Grundbedarf schließt die Mehrkosten durch den CO₂-Preis ein. Hohe Wohnkosten tragen die Kommunen.']]),
   L([['Keine Sonderregeln nach Alter oder Status: ', true], ['keine Sozialabgaben auf den Lohn, keine Minijob-Grenzen, Einzelbesteuerung.']]),
   P([['2. Die Altlast, in jedem Land eigens und begrenzt', true]], {sp: 60}),
